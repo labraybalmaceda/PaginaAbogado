@@ -4,38 +4,43 @@ const post: Post = {
     slug: 'cesion-de-derechos-hereditarios',
     title: 'Cesión de derechos hereditarios: qué revisar antes de vender la parte de la herencia',
     metaTitle: 'Cesión de derechos hereditarios en Chile: qué revisar',
-    description: 'Vender la parte de una herencia en Chile antes de la partición: la forma que exige la ley, los riesgos y el impuesto que hay que revisar antes de firmar la cesión.',
-    excerpt: 'Alguien ofrece comprar la parte de la herencia, o hace falta vender la cuota sin esperar la partición. Antes de firmar, esto es lo que hay que revisar.',
+    description: 'Vender la parte de una herencia en Chile antes de la partición: la forma que exige la ley, los riesgos y el impuesto que conviene revisar antes de firmar.',
+    excerpt: 'Alguien ofrece comprar la parte de la herencia, o hace falta vender la cuota sin esperar la partición. Antes de firmar, esto es lo que conviene revisar.',
     date: '2026-10-28',
+    updated: '2026-12-01',
     service: 'civil',
     blocks: [
         {
             type: 'summary',
-            text: 'Puedes vender tu cuota de una herencia a otra persona mediante una cesión de derechos hereditarios, que debe constar en escritura pública (art. 1801 del Código Civil). Lo que se cede es la cuota de participación en la herencia, no bienes determinados.',
+            text: 'La cuota de una herencia puede venderse a otra persona mediante una cesión de derechos hereditarios, que debe constar en escritura pública (art. 1801 del Código Civil). Lo que se cede es la cuota de participación en la herencia, no bienes determinados, y quien la cede sin especificar los bienes responde solo de su calidad de heredero (art. 1909 del Código Civil).',
         },
         {
             type: 'p',
-            text: 'Falleció un familiar cercano y la herencia lleva años sin repartirse. Los herederos no se ponen de acuerdo para vender la casa o el terreno, o tú necesitas liquidez hoy y no puedes esperar la partición. Del otro lado, alguien se ofrece a comprarte tu parte. Esa operación se llama cesión de derechos hereditarios y sirve a quien quiere salir de una herencia sin esperar el reparto. Asesoramos a quienes desean comprar y vender su cuota hereditaria en Puerto Varas, en Puerto Montt y en la Región de Los Lagos.',
+            text: 'Cuando una herencia lleva tiempo sin repartirse y los herederos no alcanzan acuerdo para vender la casa o el terreno, alguno de ellos puede necesitar liquidez sin esperar la partición. Del otro lado, un tercero ofrece comprar esa parte. Esa operación es la cesión de derechos hereditarios.',
+        },
+        {
+            type: 'p',
+            text: 'Lo que sigue revisa, para herederos y compradores de Puerto Varas, Puerto Montt y la Región de Los Lagos, qué exige la ley y qué riesgo asume cada parte.',
         },
         {
             type: 'h2',
-            text: '¿Qué estás vendiendo: tu parte de la herencia o un bien concreto?',
+            text: '1. Qué se vende: la parte de la herencia, no un bien concreto',
         },
         {
             type: 'p',
-            text: 'Estás vendiendo tu cuota, es decir, el derecho a una fracción de todo lo que deja el difunto, como la mitad, un tercio o un quinto (art. 951 del Código Civil). No vendes la casa ni el auto: vendes tu porcentaje sobre el conjunto de bienes, derechos y deudas.',
+            text: 'Se vende la cuota, es decir, el derecho a una fracción de todo lo que deja el difunto, como la mitad, un tercio o un quinto (art. 951 del Código Civil). No se vende la casa ni el auto, sino el porcentaje sobre el conjunto de bienes, derechos y deudas transmisibles.',
         },
         {
             type: 'p',
-            text: 'Con la cesión de derechos hereditarios el comprador no recibe un bien específico, recibe el derecho a lo que a ti te corresponda al repartir.',
+            text: 'El comprador, llamado cesionario, no recibe un bien específico, sino el derecho a lo que corresponda al cedente en la partición.',
         },
         {
-            type: 'h2',
-            text: '¿Basta un contrato privado o necesitas escritura pública?',
+            type: 'h3',
+            text: 'Contrato privado o escritura pública',
         },
         {
             type: 'p',
-            text: 'Necesitas escritura pública.',
+            text: 'La cesión se otorga por escritura pública. Mientras esa escritura no exista, la venta de la cuota no se reputa perfecta ante la ley (art. 1801, inciso 2):',
         },
         {
             type: 'quote',
@@ -44,37 +49,69 @@ const post: Post = {
             citeUrl: 'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8719804',
         },
         {
-            type: 'h2',
-            text: '¿Conviene tener la posesión efectiva antes de ceder?',
-        },
-        {
             type: 'p',
-            text: 'Es recomendable tramitarla antes de ceder. Sin ella, ni tú ni los demás herederos pueden vender o hipotecar un inmueble de la herencia, porque la ley exige antes inscribir la posesión efectiva (art. 688 del Código Civil).',
-        },
-        {
-            type: 'p',
-            text: 'Si el fallecido no dejó testamento y el fallecido tenía domicilio Chile, que será la mayoría de los casos, la posesión efectiva se tramita en el Registro Civil; en los demás casos, ante el tribunal (art. 1 de la Ley 19.903). Quien compre y quiera después usar los inmuebles tendrá que completar esos trámites.',
+            text: 'En consecuencia, un contrato privado entre cedente y comprador no basta para transferir la cuota.',
         },
         {
             type: 'h2',
-            text: '¿Cómo se hace una cesión de derechos hereditarios, paso a paso?',
+            text: '2. ¿Conviene tener la posesión efectiva antes de ceder?',
+        },
+        {
+            type: 'p',
+            text: 'Conviene tramitarla antes de ceder. Mientras no se practiquen las inscripciones de la posesión efectiva, ningún heredero puede vender ni hipotecar un inmueble de la herencia (art. 688 del Código Civil). La cesión recae sobre la cuota, pero el comprador necesitará esas inscripciones para disponer después de los inmuebles.',
+        },
+        {
+            type: 'p',
+            text: 'Si el difunto no dejó testamento y la sucesión se abrió en Chile, la [posesión efectiva](/blog/posesion-efectiva-herencia) se pide al Registro Civil; en las demás, al tribunal (art. 1 de la Ley 19.903). De ahí que la posesión efectiva inscrita sea el primer antecedente que conviene pedir al cedente.',
+        },
+        {
+            type: 'h2',
+            text: '3. Cómo se hace una cesión de derechos hereditarios, paso a paso',
+        },
+        {
+            type: 'p',
+            text: 'La cesión pasa por tres pasos:',
         },
         {
             type: 'list',
             items: [
-                'Revisa los antecedentes: el testamento (si existe), el certificado de defunción, el inventario de bienes y la posesión efectiva, si ya se tramitó. Ten claro además cuál fue el último domicilio del difunto, porque la sucesión se abre ahí y se rige por la ley de ese domicilio (art. 955).',
-                'Redacta el documento de cesión: debe decir quién cede, qué cuota cede, a quién y en qué condiciones, y otorgarse por escritura pública (art. 1801).',
-                'Cumple las formalidades según los bienes: si hay inmuebles, deben cumplirse las inscripciones del art. 688 para que los herederos puedan disponer de ellos. Si hay otros herederos o una comunidad sobre la propiedad, avísales antes de firmar.',
-                'Apóyate en un abogado civil: evita errores de redacción, requisitos omitidos y consecuencias que nadie previó.',
+                'Determinar la cuota del cedente según el testamento o la ley, y el último domicilio del difunto, porque la sucesión se abre ahí y se rige por la ley de ese domicilio (art. 955 del Código Civil).',
+                'Redactar la escritura: quién cede, qué cuota, a quién, por qué precio y en qué condiciones. Salvo pacto en contrario, la cesión comprende también las cuotas que acrezcan a la cedida (art. 1910).',
+                'Otorgar la escritura en una notaría y, si hay inmuebles, completar las inscripciones de la posesión efectiva.',
             ],
         },
         {
-            type: 'h2',
-            text: 'Si vendes tu cuota: ¿de qué respondes?',
+            type: 'h3',
+            text: 'Qué conviene reunir antes de firmar',
         },
         {
             type: 'p',
-            text: 'Si cedes a cambio de un precio y sin detallar qué bienes componen tu cuota, no garantizas cuánto valen los bienes ni que la herencia esté libre de deudas.',
+            text: 'Estos antecedentes permiten comprobar la cuota, los inmuebles y las deudas antes de ir a la notaría:',
+        },
+        {
+            type: 'list',
+            items: [
+                'Certificado de defunción del difunto y, si existe, el testamento.',
+                'Resolución o decreto de posesión efectiva y su inscripción, si ya se tramitó.',
+                'Certificados de dominio vigente y de hipotecas y gravámenes de cada inmueble de la herencia.',
+                'Lista de las deudas conocidas del difunto y comprobante de pago del impuesto a la herencia, si ya se pagó.',
+            ],
+        },
+        {
+            type: 'p',
+            text: 'Con esos documentos, el precio puede fijarse sobre el valor comprobado de la cuota.',
+        },
+        {
+            type: 'h2',
+            text: '4. De qué responde el cedente y qué riesgos asume el comprador',
+        },
+        {
+            type: 'h3',
+            text: 'Si se vende la cuota',
+        },
+        {
+            type: 'p',
+            text: 'Quien cede a cambio de un precio, sin detallar qué bienes componen la cuota, no responde de cuánto valen los bienes ni de que la herencia esté libre de deudas:',
         },
         {
             type: 'quote',
@@ -83,54 +120,53 @@ const post: Post = {
             citeUrl: 'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8719927',
         },
         {
-            type: 'h2',
-            text: 'Si compras una cuota: ¿qué riesgos asumes?',
+            type: 'p',
+            text: 'Sin ese detalle, el riesgo sobre el valor de la herencia pasa al comprador.',
+        },
+        {
+            type: 'h3',
+            text: 'Si se compra una cuota',
         },
         {
             type: 'p',
-            text: 'Compras un derecho cuyo valor real no conoces del todo. Los herederos representan al difunto en sus derechos y también en sus obligaciones (art. 1097), y las deudas se dividen entre ellos a prorrata de sus cuotas (art. 1354). Antes de pagar, revisa estos puntos:',
+            text: 'Quien compra adquiere un derecho cuyo valor real no se conoce del todo y que incluye una parte de las deudas, porque estas se dividen entre los herederos a prorrata de sus cuotas (art. 1354). Antes de pagar, conviene revisar:',
         },
         {
             type: 'list',
             items: [
                 'Si las deudas del difunto pueden superar el valor de los bienes.',
                 'Si los inmuebles tienen hipotecas, embargos u otros gravámenes.',
-                'Si existen otros herederos que no figuran en la posesión efectiva. Quien pruebe su derecho puede reclamar su parte con la acción de petición de herencia (arts. 1264 y 1269).',
-                'Si la cuota que te venden es realmente la que le corresponde al cedente según el testamento o la ley.',
+                'Si la cuota ofrecida es la que corresponde al cedente según el testamento o la ley.',
+                'Si existen otros herederos que no figuran en la posesión efectiva. Quien pruebe su derecho puede reclamar su parte con la acción de petición de herencia, que expira en diez años (arts. 1264 y 1269).',
             ],
         },
         {
-            type: 'h2',
-            text: '¿Hay impuesto a la herencia y quién lo paga?',
-        },
-        {
             type: 'p',
-            text: 'Si compras, revisa que el impuesto a la herencia esté pagado: si el cedente no lo pagó, tú también respondes de declararlo y pagarlo dentro de dos años (art. 50 de la Ley 16.271).',
+            text: 'Si aparece un heredero omitido, el comprador puede recibir menos de lo que pagó.',
         },
         {
             type: 'h2',
-            text: '¿Qué pasa con los demás herederos después de que cedes?',
+            text: '5. Impuesto a la herencia: quién lo paga',
         },
         {
             type: 'p',
-            text: 'Quien compra tu cuota puede pedir la partición e intervenir en ella igual que tú (art. 1320). Además, nadie está obligado a permanecer en la indivisión, salvo que los herederos hayan pactado lo contrario, pacto que no puede pasar de cinco años aunque se puede renovar (art. 1317). En la práctica, los demás herederos tendrán que negociar con el comprador del derecho de herencia.',
+            text: 'La cesión no extingue el impuesto a la herencia, que debe declararse y pagarse dentro de dos años contados desde que la asignación se defiere (art. 50 de la Ley 16.271). Por regla general, la asignación se defiere al fallecer el causante; si el llamamiento es condicional, al cumplirse la condición (art. 956 del Código Civil).',
+        },
+        {
+            type: 'p',
+            text: 'Si el cedente no declaró ni pagó el impuesto, la misma ley hace responsable al cesionario de declararlo y pagarlo. De ahí que el comprobante de pago sea un antecedente que conviene pedir antes de firmar.',
         },
         {
             type: 'h2',
-            text: '¿Qué conviene reunir antes de firmar?',
+            text: '6. Los demás herederos después de la cesión',
         },
         {
             type: 'p',
-            text: 'Una cesión bien hecha parte con todos los antecedentes a mano. Reúne esto antes de ir a la notaría, tanto si vendes como si compras:',
+            text: 'Quien compra la cuota puede pedir la partición e intervenir en ella con el mismo derecho que el cedente (art. 1320). Ningún heredero está obligado a permanecer en la indivisión, salvo pacto en contrario, y ese pacto no puede exceder de cinco años, aunque puede renovarse (art. 1317).',
         },
         {
-            type: 'list',
-            items: [
-                'Certificado de defunción del difunto y, si existe, el testamento.',
-                'Resolución o decreto de posesión efectiva y su inscripción, si ya se tramitó.',
-                'Certificados de dominio vigente y de hipotecas y gravámenes de cada inmueble de la herencia.',
-                'Lista de las deudas conocidas del difunto y comprobante del impuesto a la herencia, si ya se pagó.',
-            ],
+            type: 'p',
+            text: 'El efecto práctico es que los demás herederos negociarán el reparto con el comprador y, si no hay acuerdo, este puede promover el [juicio de partición](/blog/juicio-de-particion-herederos-sin-acuerdo).',
         },
         {
             type: 'h2',
@@ -139,21 +175,23 @@ const post: Post = {
         {
             type: 'list',
             items: [
-                'Un heredero que no figuraba en la posesión efectiva puede reclamar su parte, y el comprador corre ese riesgo.',
-                'Si el cedente no pagó el impuesto a la herencia, el comprador también responde.',
-                'Quien compra la cuota puede pedir la partición, así que los demás herederos negociarán con él.',
-                'Tramita e inscribe la posesión efectiva: sin eso los herederos no pueden vender ni hipotecar los inmuebles (art. 688).',
+                'Otorgar la cesión por escritura pública.',
+                'Tramitar e inscribir la posesión efectiva antes de ceder.',
+                'Comprobar la cuota del cedente y si existen otros herederos.',
+                'Revisar las deudas del difunto y los gravámenes de cada inmueble antes de pagar.',
+                'Pedir el comprobante de pago del impuesto a la herencia antes de firmar.',
+                'Prever que el comprador podrá pedir la partición.',
             ],
         },
         {
             type: 'p',
-            text: 'En Labra & Balmaceda Abogados revisamos herencias y cesiones de derechos para personas de Puerto Varas, Puerto Montt y toda la Región de Los Lagos. Antes de firmar, o antes de pagar, pide que un abogado revise la posesión efectiva, los inmuebles y las deudas, y redacte la escritura con cada riesgo repartido.',
+            text: 'En Labra & Balmaceda Abogados asesoramos a herederos y compradores de Puerto Varas, Puerto Montt y la Región de Los Lagos en la revisión de la posesión efectiva, los inmuebles y las deudas, y en la redacción de la escritura. Quien esté por vender o comprar una cuota hereditaria puede agendar una consulta con el estudio.',
         },
     ],
     faq: [
         {
             question: '¿Puedo vender mi parte de la herencia si aún no tengo la posesión efectiva?',
-            answer: 'Lo recomendable es tramitarla antes de ceder. Para vender o hipotecar inmuebles de la herencia, los herederos deben inscribir antes la posesión efectiva y las inscripciones especiales que exige la ley (art. 688 del Código Civil), y sin eso el comprador no podrá disponer de ellos.',
+            answer: 'Depende de qué se transfiera. La ley impide disponer de un inmueble de la herencia mientras no se practiquen las inscripciones de la posesión efectiva (art. 688 del Código Civil), y la cesión recae sobre la cuota, no sobre un inmueble determinado. Aun así, lo recomendable es tramitarla antes: acredita la calidad de heredero, que es de lo que responde el cedente, y el comprador la necesitará para disponer de los inmuebles.',
         },
         {
             question: '¿La cesión de derechos hereditarios debe hacerse por escritura pública?',
@@ -161,11 +199,11 @@ const post: Post = {
         },
         {
             question: '¿Se paga impuesto por ceder derechos hereditarios?',
-            answer: 'Ceder no te libera del impuesto a la herencia, que se declara y se paga dentro de dos años desde que se defiere la asignación. Si el cedente no lo pagó, el comprador también responde (art. 50 de la Ley 16.271). Otros efectos tributarios del precio dependen de cada caso: consúltalos con un abogado antes de firmar.',
+            answer: 'Depende del impuesto. El impuesto a la herencia se declara y se paga dentro de dos años desde que se defiere la asignación (art. 50 de la Ley 16.271), lo que por regla general ocurre al fallecer el causante. Ceder no extingue ese impuesto y, si el cedente no lo pagó, responde el cesionario. La notaría puede autorizar la escritura de cesión sin el comprobante de pago (art. 54 de la Ley 16.271). El efecto del precio en el impuesto a la renta depende de cada caso.',
         },
         {
             question: '¿Qué diferencia hay entre ceder derechos hereditarios y vender un inmueble heredado?',
-            answer: 'Son operaciones distintas. En la cesión vendes tu cuota sobre toda la herencia. En la venta del inmueble vendes un bien concreto, para lo cual debe estar inscrita la posesión efectiva (art. 688), y si lo vende uno solo antes de la partición, el bien puede terminar adjudicado a otro heredero (art. 1344).',
+            answer: 'En la cesión se vende la cuota sobre toda la herencia; en la venta del inmueble, un bien concreto. Para vender el inmueble deben estar practicadas las inscripciones de la posesión efectiva (art. 688). Si un heredero vende por sí solo un bien antes de la partición y ese bien se adjudica a otro heredero, se procede como en la venta de cosa ajena (art. 1344).',
         },
     ],
 };

@@ -5,112 +5,132 @@ const post: Post = {
     title: 'No te pagan la pensión de alimentos: la ley tiene cómo obligarlos a pagar',
     metaTitle: 'Cómo cobrar una pensión de alimentos impaga en Chile',
     description:
-        '¿No te pagan la pensión de alimentos? Conoce las herramientas legales para cobrarla en Chile: retención de impuestos, fondos de AFP, arresto y arraigo.',
+        'Cómo cobrar una pensión de alimentos impaga en Chile: retención de cuentas bancarias y de impuestos, fondos de la AFP, arresto nocturno y arraigo.',
     excerpt:
-        'Tener una pensión fijada por el tribunal y recibirla todos los meses son dos cosas distintas. Estas son las herramientas que efectivamente hacen que el dinero llegue.',
+        'Tener una pensión fijada por el tribunal y recibirla todos los meses son dos cosas distintas. Estas son las herramientas que la ley entrega para cobrar la deuda.',
     date: '2026-07-20',
+    updated: '2026-12-03',
     service: 'familia',
     blocks: [
-        { type: 'summary', text: 'Si no te pagan la pensión de alimentos, el tribunal liquida la deuda y puede ordenar la retención de las cuentas bancarias del deudor y de su devolución de impuestos. Si eso no alcanza, la deuda puede pagarse con sus fondos de la AFP. Además, el deudor queda inscrito en el Registro Nacional de Deudores de Pensiones de Alimentos y puede sufrir arresto nocturno y arraigo nacional.' },
         {
-            type: 'p',
-            text: 'La pensión se fijó hace años. Al principio pagó, más o menos al día. Después empezaron los atrasos, las excusas. Y en algún momento, simplemente dejó de pagar.',
+            type: 'summary',
+            text: 'Si no se paga la pensión de alimentos, el tribunal liquida la deuda y, a petición de parte, ordena retener los fondos bancarios del deudor y su devolución de impuestos ([art. 16 de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720751)). Si esos fondos no alcanzan y se adeudan tres pensiones, procede el pago con fondos de la AFP. Se suman el arresto nocturno, el arraigo y la inscripción en el Registro Nacional de Deudores.',
         },
         {
             type: 'p',
-            text: 'Mientras tanto, ¿quién puso el colegio, la comida, la ropa, el médico, los útiles? Tú.',
+            text: 'La pregunta por el cobro aparece, por regla general, cuando la pensión fijada en un juicio de alimentos o en un [divorcio de mutuo acuerdo](/blog/divorcio-de-mutuo-acuerdo) deja de pagarse. Los gastos del niño, niña o adolescente quedan entonces a cargo de quien tiene su cuidado personal.',
         },
         {
             type: 'p',
-            text: 'Si te sientes identificado, esto es lo primero que necesitas saber: la deuda de pensión de alimentos no se borra ni se perdona sola, y la ley da herramientas concretas para cobrarla. No estás obligado a seguir absorbiendo tú solo lo que le corresponde pagar a la otra parte. Se tramita ante el Tribunal de Familia, y en el estudio nos hacemos cargo de todo el proceso por ti, para clientes de Puerto Varas, Puerto Montt y toda la Región de Los Lagos.',
+            text: 'La deuda no se extingue por el solo paso del tiempo: su prescripción comienza a contarse cuando el alimentario cumple 21 años ([art. 19 bis de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=10285897)). El cobro se tramita ante el tribunal que fijó la pensión o ante el del nuevo domicilio del alimentario (art. 11).',
         },
         { type: 'h2', text: 'Paso previo: la deuda se calcula y queda registrada' },
         {
             type: 'p',
-            text: 'Antes de cobrar, el tribunal liquida la deuda: determina exactamente cuánto se debe, mes por mes, con reajustes e intereses. Ese monto es el que se persigue. El sistema busca de oficio el patrimonio del deudor, revisando sus cuentas e ingresos.',
+            text: 'Antes de cobrar, el tribunal liquida la deuda: determina cuánto se adeuda, pensión por pensión. Los juzgados de familia practican esa liquidación de oficio cada mes y la notifican a las partes, que pueden objetarla dentro de tercero día ([art. 12 de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720747)). Los alimentos adeudados devengan, además, el interés corriente para operaciones reajustables (art. 17). De ahí que convenga revisar cada liquidación: su monto es el que persiguen todas las medidas siguientes.',
         },
         { type: 'h2', text: '1. Retención de las cuentas bancarias del deudor' },
         {
             type: 'p',
-            text: 'El primer mecanismo, y el más directo, es ir por su dinero. El tribunal puede ordenar a los bancos que retengan y transfieran los fondos que el deudor tenga en sus cuentas, hasta cubrir el monto de la deuda.',
+            text: 'Existiendo pensiones impagas, el juez ordena, a petición de parte, retener los fondos del alimentante en cuentas bancarias u otros instrumentos financieros. Debe resolver en cinco días hábiles ([art. 16 de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720751)).',
         },
         {
             type: 'p',
-            text: 'En la práctica funciona como un embargo sobre sus cuentas: se detecta el dinero, se congela y se traspasa a una cuenta del tribunal para pagarte. Si el deudor tiene sueldo depositado, ahorros o inversiones, este es el camino más rápido para recuperar lo adeudado.',
+            text: 'Si no se conocen esas cuentas, el tribunal investiga el patrimonio del deudor en los sistemas de la Comisión para el Mercado Financiero y del Servicio de Impuestos Internos, y ordena pagar con lo que encuentre (art. 19 quáter). El alimentario no necesita, entonces, saber en qué banco tiene fondos el deudor.',
         },
         { type: 'h2', text: '2. Retención de la devolución de impuestos' },
         {
             type: 'p',
-            text: '¿El deudor recibe devolución de impuestos? Ese dinero también se puede retener.',
-        },
-        {
-            type: 'p',
-            text: 'La Tesorería General de la República está obligada a revisar si la persona debe pensión de alimentos antes de devolverle un solo peso. Si aparece como deudor, y se solicita, se retiene de su devolución el monto adeudado.',
+            text: 'A petición de parte, el juez ordena a la Tesorería General de la República retener en marzo de cada año, de la devolución de impuestos del deudor, lo adeudado (art. 16 N° 1). Si el deudor figura en el Registro Nacional de Deudores, la Tesorería debe además retener lo adeudado sin necesidad de esa orden, hasta el total de la devolución ([art. 30 de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=10285916)). La retención se repite así cada año mientras la inscripción esté vigente.',
         },
         { type: 'h2', text: '3. Si eso no alcanza: los fondos de la AFP' },
         {
             type: 'p',
-            text: 'Cuando el deudor no tiene fondos suficientes en sus cuentas bancarias para cubrir la deuda, la ley habilita un paso más fuerte: pagar la deuda con sus fondos de la AFP.',
+            text: 'Cuando el alimentante no tiene fondos bancarios o estos no alcanzan, la deuda puede pagarse con su cuenta de capitalización individual de cotizaciones obligatorias en la AFP. Es un procedimiento extraordinario, que exige tres pensiones adeudadas, continuas o discontinuas ([art. 19 quinquies de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=10363535)).',
         },
         {
             type: 'p',
-            text: 'Es un mecanismo excepcional y subsidiario, opera cuando los anteriores no resultan y existe una deuda acumulada de varias mensualidades.',
+            text: 'El pago no puede exceder del 50 %, 80 % o 90 % del saldo, según los años que falten al deudor para la edad de pensión de vejez. Tampoco procede si ya percibe pensión de vejez o invalidez (art. 19 sexies). Antes de pedirlo, conviene acreditar que la retención bancaria no bastó.',
         },
-        { type: 'h2', text: '4. Cuando el dinero no aparece: los apremios' },
+        { type: 'h2', text: '4. Los apremios: arresto nocturno y arraigo' },
         {
             type: 'p',
-            text: '¿Y si el deudor esconde su patrimonio? Ahí la ley pasa a presionar directamente sobre su libertad.',
+            text: 'Si el alimentante deja de pagar una o más pensiones, el tribunal debe imponerle arresto nocturno, entre las 22 y las 6 horas, hasta por quince días ([art. 14 de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720749)). Puede repetirlo hasta el pago íntegro y, si el deudor persiste después de dos periodos, decretar arresto hasta por quince días, ampliable a treinta.',
+        },
+        {
+            type: 'quote',
+            text: 'En las situaciones contempladas en este artículo, el juez dictará también orden de arraigo en contra del alimentante, la que permanecerá vigente hasta que se efectúe el pago de lo adeudado.',
+            cite: 'Art. 14 de la Ley 14.908',
+            citeUrl: 'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720749',
+        },
+        {
+            type: 'p',
+            text: 'El apremio y el arraigo pueden suspenderse si el deudor justifica que carece de medios para pagar.',
+        },
+        { type: 'h2', text: '5. El Registro Nacional de Deudores de Pensiones de Alimentos' },
+        {
+            type: 'p',
+            text: 'Cada mes, practicada la liquidación, el tribunal ordena inscribir en el Registro Nacional de Deudores al alimentante que cumpla esta condición:',
+        },
+        {
+            type: 'quote',
+            text: 'Que adeuden, total o parcialmente, al menos tres mensualidades consecutivas de alimentos provisorios o definitivos, o cinco discontinuas.',
+            cite: 'Art. 22, letra b), de la Ley 14.908',
+            citeUrl: 'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=10285902',
+        },
+        {
+            type: 'p',
+            text: 'La orden se notifica junto con la liquidación, y si esta omite pensiones y no se objeta dentro de tercero día, se tiene por aprobada (art. 24). La inscripción vigente produce, entre otros, estos efectos (arts. 28 a 33):',
         },
         {
             type: 'list',
             items: [
-                'Arresto nocturno: el tribunal puede ordenar que el deudor sea detenido durante la noche por un período que se puede prolongar. Muchos deudores que "no tenían cómo pagar" encuentran la forma cuando enfrentan el arresto.',
-                'Arraigo nacional: junto con el arresto, se decreta la prohibición de salir del país.',
+                'Pasaporte: el Registro Civil rechaza la solicitud.',
+                'Licencia de conducir: la municipalidad no da curso al trámite.',
+                'Créditos de 50 UF o más: la entidad financiera retiene hasta el 50 % del crédito para pagar la deuda.',
+                'Venta de un vehículo o de un inmueble: se retiene hasta el 50 % del precio.',
             ],
         },
-        { type: 'h2', text: 'Y además: el Registro Nacional de Deudores' },
         {
             type: 'p',
-            text: 'Sumado a todo lo anterior, quien no paga queda inscrito en el Registro Nacional de Deudores de Pensiones de Alimentos. Estar en ese registro trae consecuencias concretas: complica renovar el pasaporte y la licencia de conducir, retiene dinero al vender un auto o una propiedad y bloquea ciertos créditos.',
+            text: 'La inscripción se cancela con el pago íntegro o con un acuerdo de pago aprobado por el tribunal.',
         },
-        { type: 'h2', text: 'En resumen' },
+        { type: 'h2', text: 'Puntos clave sobre el cobro de la pensión de alimentos' },
         {
-            type: 'p',
-            text: 'Si dejaron de pagarte la pensión, no estás sin opciones. Al contrario: hoy la ley tiene más mecanismos que nunca para cobrar. Cuentas bancarias, devolución de impuestos, fondos de la AFP, arresto, arraigo y el Registro de Deudores forman una red pensada para que el que debe, pague.',
-        },
-        {
-            type: 'p',
-            text: 'La diferencia entre que estos mecanismos funcionen rápido o se arrastren por meses está en cómo se lleva el proceso y cómo te asesoras: en pedir cada medida en el momento correcto, en mantener la deuda actualizada mes a mes y en no cometer los errores que dan al deudor la excusa para dilatar.',
-        },
-        {
-            type: 'p',
-            text: 'Por eso, antes de dar cualquier paso, asesórate con un abogado. Es lo que marca la diferencia entre recuperar lo que te deben o quedarte esperando.',
+            type: 'list',
+            items: [
+                'Revisar cada liquidación mensual y objetarla a tiempo si omite pensiones.',
+                'Solicitar la retención bancaria y la de la devolución de impuestos.',
+                'Pedir el pago con fondos de la AFP si se adeudan tres pensiones y los fondos bancarios no alcanzan.',
+                'Requerir el arresto nocturno y el arraigo si el incumplimiento persiste.',
+                'Verificar, si el alimentante es trabajador dependiente, que la resolución ordene al empleador retener la pensión (art. 8).',
+            ],
         },
         {
             type: 'p',
-            text: 'Tramitamos el cobro de tu pensión de alimentos ante el Tribunal de Familia, de principio a fin, para clientes de Puerto Montt, Puerto Varas y el resto de la Región de Los Lagos. Perseguimos sus cuentas, su devolución de impuestos, sus fondos de la AFP y, si hace falta, solicitamos el arresto y el arraigo.',
+            text: 'En Labra & Balmaceda Abogados asesoramos a alimentarios y a quienes los tienen a su cuidado, en Puerto Varas, Puerto Montt y la Región de Los Lagos, en el cobro de pensiones de alimentos. Quien tenga pensiones impagas puede agendar una consulta con el estudio.',
         },
     ],
     faq: [
         {
             question: '¿Puedo cobrar pensiones atrasadas de hace muchos años?',
             answer:
-                'En general sí. Según el [artículo 19 bis de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=10285897), el plazo de prescripción solo comienza a correr cuando el alimentario cumple veintiún años, y desde ahí son tres años para la acción ejecutiva más dos como ordinaria. Deudas antiguas suelen seguir siendo cobrables.',
+                'Sí. La acción ejecutiva de cobro prescribe en tres años y se convierte en ordinaria por dos años más, pero el plazo solo comienza a contarse cuando el alimentario cumple 21 años ([art. 19 bis de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=10285897)). En consecuencia, las pensiones impagas durante la infancia pueden cobrarse años después, con el interés corriente que devengan.',
         },
         {
-            question: '¿Puedo sacar dinero de la AFP del deudor?',
+            question: '¿Se puede pagar la deuda de alimentos con los fondos de la AFP del deudor?',
             answer:
-                'Es posible, pero no es el primer paso. La ley lo trata como procedimiento extraordinario: hay que haber intentado antes el cobro en cuentas bancarias y que estas sean inexistentes o insuficientes, y deben adeudarse mensualidades.',
+                'Sí, pero solo de forma extraordinaria. Se requieren tres pensiones adeudadas, continuas o discontinuas, y que el alimentante no tenga fondos en cuentas bancarias o instrumentos financieros, o que estos no alcancen ([art. 19 quinquies de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=10363535)). El pago tiene un tope de 50 %, 80 % o 90 % del saldo, según la edad del alimentante, y no procede si este ya recibe pensión de vejez o invalidez.',
         },
         {
             question: '¿Puedo impedir que salga del país?',
             answer:
-                'Sí. El juez debe dictar orden de arraigo cada vez que decreta un arresto, y también puede decretarla como medida cautelar si hay motivo fundado para pensar que el alimentante se ausentará.',
+                'Sí. Cada vez que decreta un arresto por no pago, el juez debe dictar también orden de arraigo, que se mantiene hasta el pago de lo adeudado (art. 14 de la Ley 14.908). Además, si hay motivo fundado para estimar que el alimentante se ausentará del país, el juez le exige una caución, como una hipoteca o una prenda, y decreta el arraigo mientras no la rinda (art. 10).',
         },
         {
             question: 'Dice que está sin trabajo, ¿igual tiene que pagar?',
             answer:
-                'Sí. La ley presume que el padre o la madre tienen los medios para dar alimentos y fija un mínimo del 40% del ingreso mínimo mensual por un hijo, o 30% por cada hijo si son dos o más. Además el tribunal puede investigar el patrimonio real oficiando al Servicio de Impuestos Internos, a los bancos y a las AFP.',
+                'Sí. Cuando un hijo menor de edad pide alimentos a su padre o madre, la ley presume que el alimentante tiene los medios para darlos. La pensión mínima es el 40 % del ingreso mínimo remuneracional según la edad del alimentante, o el 30 % por cada hijo si son dos o más ([art. 3 de la Ley 14.908](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720738)). El juez puede rebajarla solo si el alimentante justifica que carece de medios, y para verificarlo puede pedir antecedentes al Servicio de Impuestos Internos, a los bancos y a las AFP (art. 5).',
         },
     ],
 };
