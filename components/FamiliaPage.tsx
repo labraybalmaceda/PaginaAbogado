@@ -6,10 +6,6 @@ import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 
 const FamiliaPage: React.FC = () => {
-    const handleCTA = () => {
-        window.history.pushState({}, '', '/#consulta');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-    };
 
     const faqs = [
         {
@@ -90,11 +86,9 @@ const FamiliaPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<>Abogado de <span className="font-bold text-brand-gold">Familia</span> en Puerto Varas y Puerto Montt</>}>
+            <ServiceShell title={<>Derecho de <span className="font-bold text-brand-gold">Familia</span></>}>
 
-                        <ContactCTA source="Landing Familia" />
-
-                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 mt-12">
+                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>
                                 Los juicios de familia son distintos a cualquier otro: las decisiones del tribunal afectan directamente la vida cotidiana de personas que van a seguir relacionándose entre sí, especialmente cuando hay hijos.
                             </p>
@@ -125,9 +119,7 @@ const FamiliaPage: React.FC = () => {
                         <RelatedPosts service="familia" />
 
                         <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <button onClick={handleCTA} className="w-full sm:w-auto px-10 py-4 text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] rounded-md bg-brand-black text-white hover:bg-brand-gold transition-colors duration-300 mx-auto block">
-                                Solicitar consulta
-                            </button>
+                            <ContactCTA source="Landing Familia" />
                         </div>
             </ServiceShell>
         </>

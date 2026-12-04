@@ -11,6 +11,7 @@
 /abogado-corporativo-puerto-montt   /index.html  200
 /abogado-inmobiliario-puerto-montt  /index.html  200
 /abogado-administrativo-puerto-montt  /index.html  200
+/abogado-laboral-puerto-montt  /index.html  200
 /asesoria-legal-empresas-puerto-montt   /index.html  200
 /gracias                            /index.html  200
 /privacidad                         /index.html  200
@@ -20,4 +21,5 @@
 /en/litigation                      /index.html  200
 /en/insolvency                      /index.html  200
 /en/real-estate-and-construction    /index.html  200
+/en/labor-law                      /index.html  200
 /*                                  /404.html    404

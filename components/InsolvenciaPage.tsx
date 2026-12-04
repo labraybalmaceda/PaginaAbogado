@@ -10,10 +10,6 @@ const LEY_21563 = 'https://www.bcn.cl/leychile/navegar?idNorma=1191960';
 const LEY_20416 = 'https://www.bcn.cl/leychile/navegar?idNorma=1010668';
 
 const InsolvenciaPage: React.FC = () => {
-    const handleCTA = () => {
-        window.history.pushState({}, '', '/#consulta');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-    };
 
     const faqs = [
         {
@@ -102,11 +98,9 @@ const InsolvenciaPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Abogado de <span className="font-bold text-brand-gold">Derecho Concursal</span> para empresas en Puerto Varas y Puerto Montt</>}>
+            <ServiceShell title={<><span className="font-bold text-brand-gold">Derecho Concursal</span> para empresas</>}>
 
-                        <ContactCTA source="Landing Insolvencia" />
-
-                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 mt-12">
+                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>El derecho concursal establece las reglas aplicables cuando una empresa enfrenta una situación de insolvencia que le impide cumplir sus obligaciones. La <a href={LEY_20720} target="_blank" rel="noopener noreferrer" className={linkClass}>legislación concursal</a> contempla dos vías: la reorganización, orientada a preservar la empresa cuando su negocio sigue siendo viable, y la liquidación, destinada a realizar sus bienes de manera ordenada y pagar a los acreedores según sus preferencias legales cuando ya no lo es.</p>
                             <p>Asesoramos a empresas deudoras y a empresas acreedoras que requieren hacer valer sus créditos dentro de un procedimiento concursal. Cada asesoría comienza con un diagnóstico de la situación de la empresa: el monto y la composición de sus deudas, los bienes comprometidos en garantía, los juicios ejecutivos en curso y su eventual calificación como micro o pequeña empresa. Ese análisis determina el procedimiento adecuado y los plazos que deben observarse.</p>
                         </div>
@@ -142,9 +136,7 @@ const InsolvenciaPage: React.FC = () => {
                         <RelatedPosts service="insolvencia" />
 
                         <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <button onClick={handleCTA} className="w-full sm:w-auto px-10 py-4 text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] rounded-md bg-brand-black text-white hover:bg-brand-gold transition-colors duration-300 mx-auto block">
-                                Solicitar consulta
-                            </button>
+                            <ContactCTA source="Landing Insolvencia" />
                         </div>
             </ServiceShell>
         </>

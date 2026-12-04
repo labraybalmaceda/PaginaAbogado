@@ -39,7 +39,7 @@ const cases: CaseType[] = [
     {
         title: 'Incumplimiento Contractual',
         situation: 'Un proveedor no entregó lo pactado en un contrato comercial, o un cliente de la empresa dejó de pagar lo convenido.',
-        approach: 'Analizamos el contrato y la prueba disponible, procuramos una solución extrajudicial y, si no se alcanza, presentamos la demanda.',
+        approach: 'Se intenta primero un acuerdo con la contraparte y, si no prospera, la demanda se prepara sobre el contrato y la prueba disponible.',
         links: [
             { text: 'Qué hacer ante un incumplimiento de contrato', href: '/blog/incumplimiento-de-contrato', kind: 'articulo' },
             { text: 'Cómo cobrar una factura, un pagaré o un cheque', href: '/blog/juicio-ejecutivo-cobro-de-deudas', kind: 'articulo' },
@@ -52,7 +52,7 @@ const cases: CaseType[] = [
     {
         title: 'Constitución de Sociedades',
         situation: 'Dos o más socios van a formar una empresa y deben decidir qué tipo de sociedad conviene y qué dejar por escrito entre ellos.',
-        approach: 'Determinamos el tipo de sociedad que corresponde, redactamos el estatuto y regulamos la salida de un socio y la solución de los desacuerdos entre ellos.',
+        approach: 'Elección del tipo de sociedad y redacción del estatuto, con reglas para la salida de un socio y para resolver los desacuerdos entre ellos.',
         links: [
             { text: 'Cómo constituir una empresa en Chile', href: '/blog/como-constituir-una-empresa-en-chile', kind: 'articulo' },
             { text: 'Área de Derecho Corporativo', href: '/abogado-corporativo-puerto-montt', kind: 'area' },
@@ -65,7 +65,7 @@ const cases: CaseType[] = [
     {
         title: 'Reestructuración Societaria',
         situation: 'La empresa creció o cambió de socios y su estructura societaria ya no responde a su situación actual: empresas relacionadas, régimen tributario por revisar y retiro de utilidades sin criterio definido.',
-        approach: 'Analizamos la estructura vigente, el régimen tributario y el retiro de utilidades, regulamos la relación entre las empresas relacionadas y representamos a la empresa ante la Dirección del Trabajo.',
+        approach: 'Revisión de la estructura vigente, del régimen tributario y del retiro de utilidades; regulación de la relación entre las empresas relacionadas y representación ante la Dirección del Trabajo.',
         links: [
             { text: 'Asesoría legal mensual para empresas', href: '/asesoria-legal-empresas-puerto-montt', kind: 'area' },
             { text: 'Área de Derecho Corporativo', href: '/abogado-corporativo-puerto-montt', kind: 'area' },
@@ -78,7 +78,7 @@ const cases: CaseType[] = [
     {
         title: 'No Pago de Rentas',
         situation: 'El arrendatario de un local comercial, o de una de las propiedades de un mismo dueño, adeuda varias rentas y no restituye el inmueble.',
-        approach: 'Revisamos el contrato, determinamos lo adeudado y seleccionamos el procedimiento judicial que corresponde para recuperar el inmueble y cobrar las rentas.',
+        approach: 'Se calcula lo adeudado según el contrato y se demanda la restitución del inmueble y el cobro de las rentas por el procedimiento que corresponda.',
         links: [
             { text: 'Qué hacer si el arrendatario no paga', href: '/blog/arrendatario-no-se-quiere-ir-que-hacer', kind: 'articulo' },
             { text: 'Área de Arriendos', href: '/abogado-arriendo-puerto-montt', kind: 'area' },
@@ -91,7 +91,7 @@ const cases: CaseType[] = [
     {
         title: 'Liquidación de la Empresa Deudora',
         situation: 'La empresa no puede continuar su actividad ni pagar sus deudas, y sus socios necesitan poner término a la operación conforme a la ley.',
-        approach: 'Representamos a la empresa deudora en el procedimiento concursal de liquidación, desde la presentación ante el tribunal hasta la realización de sus activos.',
+        approach: 'Representación de la empresa deudora ante el tribunal en el procedimiento concursal de liquidación, hasta la realización de sus activos.',
         links: [
             { text: 'Liquidación de empresas: Derecho Concursal', href: '/abogado-insolvencia-puerto-montt', kind: 'area' },
         ],
@@ -184,7 +184,7 @@ const Flecha: React.FC<{ lado: 'izq' | 'der'; onClick: () => void }> = ({ lado, 
     <button
         type="button"
         onClick={onClick}
-        aria-label={lado === 'izq' ? 'Caso anterior' : 'Caso siguiente'}
+        aria-label={lado === 'izq' ? 'Materia anterior' : 'Materia siguiente'}
         className="flex items-center justify-center w-12 h-12 rounded-full border border-brand-gold/60 text-brand-gold hover:bg-brand-gold hover:text-white transition duration-300 cursor-pointer"
     >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -203,13 +203,12 @@ const Testimonials: React.FC = () => {
     return (
         <section id="testimonios" className="py-20 sm:py-28 bg-gray-50/50 overflow-hidden">
             <div className="container mx-auto px-4 sm:px-6">
+                {/* Sin subtítulo: repetía el título. */}
                 <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-brand-black uppercase tracking-tight font-baskerville not-italic">
-                        Materias <span className="text-brand-gold">de trabajo</span>
+                    <div className="w-10 h-px bg-brand-gold mx-auto mb-6" aria-hidden="true" />
+                    <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold mb-6 text-brand-black tracking-tight font-baskerville not-italic">
+                        Materias de trabajo
                     </h2>
-                    <p className="text-base sm:text-lg text-gray-500 leading-relaxed font-medium">
-                        Materias en que asesoramos y la forma en que se abordan.
-                    </p>
                 </div>
 
                 {/* Escenario: todas las tarjetas comparten la misma celda; la profundidad la dan las transformaciones. */}
@@ -223,7 +222,7 @@ const Testimonials: React.FC = () => {
                         if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
                     }}
                     {...drag.bind}
-                    className={`grid [perspective:1800px] [--shift:90%] md:[--shift:58%] touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50 rounded-3xl ${
+                    className={`grid [--shift:90%] md:[--shift:58%] touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50 rounded-3xl ${
                         drag.dragging ? 'cursor-grabbing' : 'md:cursor-grab'
                     }`}
                 >
@@ -234,10 +233,10 @@ const Testimonials: React.FC = () => {
                         // Mientras se arrastra, todo el carrusel sigue al puntero.
                         const follow = `translateX(${drag.dx}px)`;
                         const transform = isActive
-                            ? `${follow} translateX(0) scale(1) rotateY(0deg)`
+                            ? `${follow} translateX(0) scale(1)`
                             : isSide
-                                ? `${follow} translateX(calc(${off} * var(--shift))) scale(0.8) rotateY(${off * -14}deg)`
-                                : `${follow} translateX(0) scale(0.6) rotateY(0deg)`;
+                                ? `${follow} translateX(calc(${off} * var(--shift))) scale(0.8)`
+                                : `${follow} translateX(0) scale(0.6)`;
                         return (
                             <div
                                 key={c.title}
@@ -270,7 +269,7 @@ const Testimonials: React.FC = () => {
                                 key={c.title}
                                 type="button"
                                 onClick={() => setActive(i)}
-                                aria-label={`Ver caso ${i + 1} de ${n}: ${c.title}`}
+                                aria-label={`Ver materia ${i + 1} de ${n}: ${c.title}`}
                                 aria-current={i === active}
                                 className="py-2 cursor-pointer"
                             >

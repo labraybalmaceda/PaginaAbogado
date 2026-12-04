@@ -47,13 +47,15 @@ const FAQ: React.FC = () => {
     return (
         <section id="faq" className="py-20 sm:py-28 bg-gray-50">
             <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+                {/* 4 preguntas (decisión del 2026-12-03). Se quitaron «¿Es posible comunicarse directamente
+                    con los abogados?» (repetía la tarjeta «Comunicación directa») y «¿Qué incluye el
+                    presupuesto?» (repetía la pregunta 1 y la tarjeta «Transparencia», que ahora
+                    menciona los gastos de terceros). La pregunta 1 queda como está (bitácora, sección 6). */}
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-black uppercase tracking-tight font-baskerville not-italic mb-6">
-                        Preguntas <span className="text-brand-gold">Frecuentes</span>
+                    <div className="w-10 h-px bg-brand-gold mx-auto mb-6" aria-hidden="true" />
+                    <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-brand-black tracking-tight font-baskerville not-italic mb-6">
+                        Preguntas Frecuentes
                     </h2>
-                    <p className="text-gray-500 font-medium max-w-2xl mx-auto">
-                        Honorarios, plazos y forma de trabajo del estudio.
-                    </p>
                 </div>
 
                 <div className="space-y-5">
@@ -63,8 +65,8 @@ const FAQ: React.FC = () => {
                         <p>Si usted decide continuar, se le entrega un <strong>presupuesto por escrito</strong> según la materia y el alcance del encargo, con los honorarios y los gastos asociados.</p>
                     </FAQItem>
 
-                    <FAQItem question="2. ¿Qué documentos se deben llevar a la primera consulta?">
-                        <p className="mb-4">Conviene llevar los antecedentes disponibles. Si no se cuenta con ellos, se indica cuáles reunir.</p>
+                    <FAQItem question="2. ¿Qué documentos conviene preparar para la primera consulta?">
+                        <p className="mb-4">Los que se indican abajo, según la materia. Si falta alguno, en la consulta se indica cuáles reunir.</p>
                         <div className="grid sm:grid-cols-2 gap-4 text-xs">
                             <div className="bg-gray-50 p-3 rounded-lg">
                                 <p className="font-bold text-brand-black mb-1 uppercase tracking-wider">Corporativo y reestructuración</p>
@@ -102,14 +104,6 @@ const FAQ: React.FC = () => {
                         <p>Sí. La atención se concentra en Puerto Montt y Puerto Varas, y también se tramitan causas en otras comunas de la región, según el asunto.</p>
                     </FAQItem>
 
-                    <FAQItem question="5. ¿Es posible comunicarse directamente con los abogados?">
-                        <p>Sí. Cada cliente trata directamente con el abogado a cargo, por WhatsApp o por teléfono, y es informado de cada etapa relevante del asunto.</p>
-                    </FAQItem>
-
-                    <FAQItem question="6. ¿Qué incluye el presupuesto? ¿Hay gastos aparte?">
-                        <p>Los honorarios se informan por escrito antes de iniciar el trabajo.</p>
-                        <p className="mt-2">Pueden existir además <strong>gastos de terceros</strong>, según el asunto: receptor judicial, notaría, copias, publicaciones o certificados. Estos costos se detallan antes de avanzar.</p>
-                    </FAQItem>
                 </div>
             </div>
         </section>

@@ -93,22 +93,16 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
         return { '@context': 'https://schema.org', '@graph': graph };
     }, [d, url]);
 
-    const handleCTA = () => {
-        window.history.pushState({}, '', '/en#consulta');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-    };
 
     // Mismas clases que las páginas de servicio en español (ronda 3: líneas finas y aire).
     const h2 = 'relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold';
-    const intro = 'space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 mt-12';
+    const intro = 'space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700';
     const bloque = 'border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2';
 
     return (
         <>
             <Seo title={d.seoTitle} description={d.seoDescription} path={d.path} jsonLd={jsonLd} />
             <ServiceShell title={<>{d.h1Before}<span className="font-bold text-brand-gold">{d.h1Gold}</span>{d.h1After}</>}>
-                <ContactCTA source={d.contactSource} />
-
                 <div className={intro}>
                     {d.intro.map((p, i) => <p key={i}>{renderLinks(p)}</p>)}
                 </div>
@@ -144,9 +138,7 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
                 </p>
 
                 <div className="mt-10 pt-10 border-t border-gray-200 text-center">
-                    <button onClick={handleCTA} className="w-full sm:w-auto px-10 py-4 text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] rounded-md bg-brand-black text-white hover:bg-brand-gold transition-colors duration-300 mx-auto block">
-                        Request a consultation
-                    </button>
+                    <ContactCTA source={d.contactSource} />
                 </div>
             </ServiceShell>
         </>

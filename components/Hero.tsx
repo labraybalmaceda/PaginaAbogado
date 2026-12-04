@@ -8,13 +8,13 @@ const BUTTON_TILT = 8;
 
 const TEXTOS = {
     es: {
-        h1: <>Abogados en <span className="text-brand-gold font-light whitespace-nowrap">Puerto Varas</span> y <span className="text-brand-gold font-light whitespace-nowrap">Puerto Montt</span>.</>,
+        h1: <>Abogados en <span className="font-light whitespace-nowrap">Puerto Varas</span> y <span className="font-light whitespace-nowrap">Puerto Montt</span>.</>,
         frase: 'Asesoría legal para empresas y personas en el sur de Chile.',
         cta: 'Agendar Consulta',
         whatsapp: 'WhatsApp directo',
     },
     en: {
-        h1: <>Lawyers in <span className="text-brand-gold font-light whitespace-nowrap">Puerto Varas</span> and <span className="text-brand-gold font-light whitespace-nowrap">Puerto Montt</span>.</>,
+        h1: <>Lawyers in <span className="font-light whitespace-nowrap">Puerto Varas</span> and <span className="font-light whitespace-nowrap">Puerto Montt</span>.</>,
         frase: 'Legal counsel for companies and individuals in southern Chile.',
         cta: 'Book a Consultation',
         whatsapp: 'WhatsApp',
@@ -65,7 +65,7 @@ const Hero: React.FC<HeroProps> = ({ lang: langProp, bottom }) => {
 
                     <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center items-center">
                         <DepthCard rounded="rounded-md" className="w-full sm:w-auto" maxTilt={BUTTON_TILT}>
-                            <a href="#consulta" className="inline-flex w-full sm:w-auto px-10 py-5 text-sm sm:text-base font-bold uppercase tracking-widest rounded-md bg-brand-gold hover:bg-yellow-700 text-white transition duration-300 items-center justify-center" onClick={(e) => { handleScrollClick(e); trackCTAClick(conIdioma('Hero CTA Principal', lang)); }}>
+                            <a href="#consulta" className="inline-flex w-full sm:w-auto px-10 py-5 text-sm sm:text-base font-bold uppercase tracking-widest rounded-md glass-light border border-white/25 text-white hover:bg-white/20 hover:border-white/40 transition duration-300 items-center justify-center" onClick={(e) => { handleScrollClick(e); trackCTAClick(conIdioma('Hero CTA Principal', lang)); }}>
                                 <span style={depthLayerStyle}>{t.cta}</span>
                             </a>
                         </DepthCard>

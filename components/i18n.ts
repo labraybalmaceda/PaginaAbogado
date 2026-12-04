@@ -1,11 +1,11 @@
 // Idioma por ruta, sin librerías de i18n.
-// El sitio está en español; solo la portada y 4 páginas de empresa tienen versión
+// El sitio está en español; solo la portada y las páginas de empresa tienen versión
 // en inglés. Este archivo es la única lista de esas páginas: la usan App.tsx (rutas),
 // Seo.tsx (hreflang y lang), Header (selector ES · EN) y Footer.
 
 export type Lang = 'es' | 'en';
 
-export type EnServiceKey = 'corporate' | 'counsel' | 'litigation' | 'insolvency' | 'realestate';
+export type EnServiceKey = 'corporate' | 'counsel' | 'litigation' | 'insolvency' | 'realestate' | 'labor';
 
 /** Pares español ↔ inglés. Si una página no está aquí, no tiene traducción. */
 export const PAGE_PAIRS: { es: string; en: string }[] = [
@@ -15,6 +15,7 @@ export const PAGE_PAIRS: { es: string; en: string }[] = [
     { es: '/abogado-civil-puerto-montt', en: '/en/litigation' },
     { es: '/abogado-insolvencia-puerto-montt', en: '/en/insolvency' },
     { es: '/abogado-inmobiliario-puerto-montt', en: '/en/real-estate-and-construction' },
+    { es: '/abogado-laboral-puerto-montt', en: '/en/labor-law' },
 ];
 
 /** Rutas en inglés de las páginas de servicio, con su clave. */
@@ -24,6 +25,7 @@ export const EN_SERVICE_ROUTES: Record<string, EnServiceKey> = {
     '/en/litigation': 'litigation',
     '/en/insolvency': 'insolvency',
     '/en/real-estate-and-construction': 'realestate',
+    '/en/labor-law': 'labor',
 };
 
 const EN_PATHS = new Set(PAGE_PAIRS.map((p) => p.en));

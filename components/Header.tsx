@@ -26,6 +26,7 @@ const AREAS_ES = [
     { path: '/abogado-insolvencia-puerto-montt', label: 'Derecho Concursal', track: 'Insolvencia' },
     { path: '/abogado-inmobiliario-puerto-montt', label: 'Inmobiliario y Construcción', track: 'Inmobiliario' },
     { path: '/abogado-administrativo-puerto-montt', label: 'Administrativo y Regulatorio', track: 'Administrativo' },
+    { path: '/abogado-laboral-puerto-montt', label: 'Derecho Laboral', track: 'Laboral' },
     { path: '/abogado-arriendo-puerto-montt', label: 'Arriendos', track: 'Arriendos' },
     { path: '/abogado-familia-puerto-montt', label: 'Derecho de Familia', track: 'Familia' },
 ];
@@ -36,6 +37,7 @@ const AREAS_EN = [
     { path: '/en/litigation', label: 'Civil and Commercial Litigation', track: 'Civil EN' },
     { path: '/en/insolvency', label: 'Insolvency Law', track: 'Insolvencia EN' },
     { path: '/en/real-estate-and-construction', label: 'Real Estate and Construction', track: 'Inmobiliario EN' },
+    { path: '/en/labor-law', label: 'Labor Law', track: 'Laboral EN' },
 ];
 
 const TEXTOS = {

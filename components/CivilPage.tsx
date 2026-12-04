@@ -6,10 +6,6 @@ import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 
 const CivilPage: React.FC = () => {
-    const handleCTA = () => {
-        window.history.pushState({}, '', '/#consulta');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-    };
 
     const faqs = [
         {
@@ -90,11 +86,9 @@ const CivilPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<>Abogado de <span className="font-bold text-brand-gold">Litigios Civiles y Comerciales</span> en Puerto Varas y Puerto Montt</>}>
+            <ServiceShell title={<><span className="font-bold text-brand-gold">Litigios Civiles y Comerciales</span></>}>
 
-                        <ContactCTA source="Landing Civil" />
-
-                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 mt-12">
+                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>Representamos a empresas y personas en litigios civiles, comerciales y constitucionales, y en arbitrajes domésticos e internacionales: cobro de créditos y juicios ejecutivos, responsabilidad contractual y extracontractual, indemnización de perjuicios, herencias y particiones, y recuperación de inmuebles ocupados sin título. Actuamos tanto por la parte demandante como por la demandada.</p>
                             <p>Cada litigio parte por una evaluación de su conveniencia: la prueba disponible, el tiempo que puede tomar el proceso y la existencia de bienes que permitan hacer efectiva la sentencia. Una sentencia favorable que no se puede cobrar no resuelve el problema del cliente.</p>
                         </div>
@@ -127,9 +121,7 @@ const CivilPage: React.FC = () => {
                         <RelatedPosts service="civil" />
 
                         <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <button onClick={handleCTA} className="w-full sm:w-auto px-10 py-4 text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] rounded-md bg-brand-black text-white hover:bg-brand-gold transition-colors duration-300 mx-auto block">
-                                Solicitar consulta
-                            </button>
+                            <ContactCTA source="Landing Civil" />
                         </div>
             </ServiceShell>
         </>

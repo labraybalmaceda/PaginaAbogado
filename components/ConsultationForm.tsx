@@ -50,6 +50,7 @@ const areaOptions = [
     { value: "Insolvencia", es: "Derecho Concursal", en: "Insolvency" },
     { value: "Inmobiliario", es: "Inmobiliario y Construcción", en: "Real estate & construction" },
     { value: "Administrativo", es: "Administrativo y Regulatorio", en: "Administrative & regulatory" },
+    { value: "Laboral", es: "Derecho Laboral", en: "Employment law" },
     { value: "Arriendo", es: "Arriendo", en: "Leases" },
     { value: "Familia", es: "Familia", en: "Family" },
     { value: "Otro", es: "Otro", en: "Other" },
@@ -69,7 +70,7 @@ const TEXTOS = {
             telefono: 'Teléfono / WhatsApp',
             consentimiento: 'Política de Privacidad',
         } as { [key: string]: string },
-        titulo: <>Consulta <span className="text-brand-gold">inicial</span></>,
+        titulo: <>Consulta inicial</>,
         paso: (n: number, total: number) => `Paso ${n} de ${total}`,
         pasosAria: 'Pasos del formulario',
         pasoAria: (n: number, label: string, done: boolean) => `Paso ${n}: ${label}${done ? ' (completado, volver)' : ''}`,
@@ -128,7 +129,7 @@ const TEXTOS = {
             telefono: 'Phone / WhatsApp',
             consentimiento: 'Privacy Policy',
         } as { [key: string]: string },
-        titulo: <>Initial <span className="text-brand-gold">consultation</span></>,
+        titulo: <>Initial consultation</>,
         paso: (n: number, total: number) => `Step ${n} of ${total}`,
         pasosAria: 'Form steps',
         pasoAria: (n: number, label: string, done: boolean) => `Step ${n}: ${label}${done ? ' (completed, go back)' : ''}`,
@@ -371,7 +372,8 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                 <div className="bg-white p-6 sm:p-12 rounded-3xl shadow-2xl border border-gray-100 relative">
 
                     <div className="text-center mb-8 sm:mb-10">
-                        <h2 className="text-3xl sm:text-4xl font-bold text-brand-black font-baskerville uppercase tracking-tight not-italic">
+                        <div className="w-10 h-px bg-brand-gold mx-auto mb-6" aria-hidden="true" />
+                        <h2 className="text-3xl sm:text-4xl font-bold text-brand-black font-baskerville tracking-tight not-italic">
                             {t.titulo}
                         </h2>
                     </div>

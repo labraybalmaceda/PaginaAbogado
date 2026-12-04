@@ -35,4 +35,9 @@ export const SERVICES: Record<ServiceKey, { label: string; path: string; cta: st
         path: '/abogado-inmobiliario-puerto-montt',
         cta: 'Consultar por mi proyecto inmobiliario',
     },
+    laboral: {
+        label: 'Derecho Laboral',
+        path: '/abogado-laboral-puerto-montt',
+        cta: 'Revisar el cumplimiento laboral de mi empresa',
+    },
 };

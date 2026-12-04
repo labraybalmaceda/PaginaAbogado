@@ -2,10 +2,10 @@ import React from 'react';
 import FadeInUp from './FadeInUp';
 import { trackServiceClick } from '../services/tracking';
 import { navigateTo } from './blogUtils';
-import DepthCard, { depthLayerStyle } from './DepthCard';
 import type { Lang } from './i18n';
+import DepthCard, { depthLayerStyle } from './DepthCard';
 
-// Tarjetas de Áreas de Práctica: blancas, sin íconos, con inclinación leve (DepthCard)
+// Tarjetas de Áreas de Práctica: blancas, sin íconos, con inclinación muy leve (DepthCard, 1°)
 // y sin brillo en los bordes. El botón lleva a la página del servicio.
 // `trackingId` = nombre de seguimiento de siempre; no cambiar.
 
@@ -34,26 +34,25 @@ const AREAS: Record<Lang, Area[]> = {
             trackingId: 'Derecho Corporativo'
         },
         {
-            title: 'Asesoría Mensual',
-            path: '/asesoria-legal-empresas-puerto-montt',
-            promise: 'Un abogado externo para el día a día de la empresa, con un tope de costo mensual.',
+            title: 'Derecho Laboral',
+            path: '/abogado-laboral-puerto-montt',
+            promise: 'Contratos, jornada y prevención del acoso, y defensa del empleador ante la Inspección del Trabajo y los tribunales.',
             services: [
-                'Consultas Legales Permanentes',
-                'Contratos, Acuerdos y Negociaciones',
-                'Asesoría en Riesgos Laborales y Tributarios',
-                'Cobro de Créditos de la Empresa: Facturas y Pagarés'
+                'Contratos de Trabajo y Reglamento Interno',
+                'Jornada de Trabajo y Ley Karin',
+                'Término de la Relación Laboral y Finiquitos',
+                'Fiscalizaciones y Juicios Laborales'
             ],
-            ctaText: 'Ver Asesoría Mensual',
-            trackingId: 'Asesoria Mensual'
+            ctaText: 'Ver Derecho Laboral',
+            trackingId: 'Laboral'
         },
         {
             title: 'Litigios Civiles y Comerciales',
             path: '/abogado-civil-puerto-montt',
             promise: 'Contratos, cobros y conflictos patrimoniales, desde la negociación hasta la ejecución de la sentencia.',
             services: [
-                'Incumplimiento de Contrato / Cobros',
+                'Incumplimiento de Contrato e Indemnización de Perjuicios',
                 'Juicios Ejecutivos y Embargos',
-                'Indemnizaciones de Perjuicios',
                 'Arbitrajes Domésticos e Internacionales',
                 'Acciones Constitucionales'
             ],
@@ -78,8 +77,7 @@ const AREAS: Record<Lang, Area[]> = {
             path: '/abogado-inmobiliario-puerto-montt',
             promise: 'Compraventas, arriendos comerciales y obras: revisar antes de firmar y defender cuando hay conflicto.',
             services: [
-                'Compraventa y Promesa de Compraventa',
-                'Estudio de Títulos',
+                'Compraventa, Promesa y Estudio de Títulos',
                 'Arriendos Comerciales',
                 'Contratos de Construcción',
                 'Litigios por Incumplimiento y Defectos de Construcción'
@@ -100,6 +98,19 @@ const AREAS: Record<Lang, Area[]> = {
             ctaText: 'Ver Administrativo y Regulatorio',
             trackingId: 'Administrativo'
         },
+        {
+            title: 'Asesoría Mensual',
+            path: '/asesoria-legal-empresas-puerto-montt',
+            promise: 'Un abogado externo para el día a día de la empresa.',
+            services: [
+                'Consultas Legales Permanentes',
+                'Contratos, Acuerdos y Negociaciones',
+                'Asesoría en Riesgos Laborales y Tributarios',
+                'Cobro de Créditos de la Empresa: Facturas y Pagarés'
+            ],
+            ctaText: 'Ver Asesoría Mensual',
+            trackingId: 'Asesoria Mensual'
+        },
     ],
     en: [
         {
@@ -116,26 +127,25 @@ const AREAS: Record<Lang, Area[]> = {
             trackingId: 'Derecho Corporativo EN'
         },
         {
-            title: 'Monthly Legal Counsel',
-            path: '/en/monthly-legal-counsel',
-            promise: 'An outside lawyer for the day-to-day of the company, with a monthly cost cap.',
+            title: 'Labor Law',
+            path: '/en/labor-law',
+            promise: 'Employment contracts, working hours and harassment prevention, and defense of the employer before the Labor Inspectorate and the courts.',
             services: [
-                'Ongoing Legal Advice',
-                'Contracts, Agreements and Negotiations',
-                'Advice on Labor and Tax Risks',
-                'Collection of Company Receivables: Invoices and Promissory Notes'
+                'Employment Contracts and Internal Regulations',
+                'Working Hours and Ley Karin',
+                'Termination of Employment and Settlements',
+                'Inspections and Labor Lawsuits'
             ],
-            ctaText: 'Monthly Legal Counsel',
-            trackingId: 'Asesoria Mensual EN'
+            ctaText: 'Labor Law',
+            trackingId: 'Laboral EN'
         },
         {
             title: 'Civil and Commercial Litigation',
             path: '/en/litigation',
             promise: 'Contracts, collections and property disputes, from negotiation to enforcement of the judgment.',
             services: [
-                'Breach of Contract / Collections',
+                'Breach of Contract and Damages',
                 'Enforcement Proceedings and Attachments',
-                'Damages Claims',
                 'Domestic and International Arbitration',
                 'Constitutional Actions'
             ],
@@ -160,8 +170,7 @@ const AREAS: Record<Lang, Area[]> = {
             path: '/en/real-estate-and-construction',
             promise: 'Sales, commercial leases and building works: review before signing and defense when there is a dispute.',
             services: [
-                'Sale and Promissory Agreements',
-                'Title Review',
+                'Sales, Promissory Agreements and Title Review',
                 'Commercial Leases',
                 'Building Contracts',
                 'Litigation for Breach and Construction Defects'
@@ -169,21 +178,34 @@ const AREAS: Record<Lang, Area[]> = {
             ctaText: 'Real Estate and Construction',
             trackingId: 'Inmobiliario EN'
         },
+        {
+            title: 'Monthly Legal Counsel',
+            path: '/en/monthly-legal-counsel',
+            promise: "An outside lawyer for the company's day-to-day affairs.",
+            services: [
+                'Ongoing Legal Advice',
+                'Contracts, Agreements and Negotiations',
+                'Advice on Labor and Tax Risks',
+                'Collection of Company Receivables: Invoices and Promissory Notes'
+            ],
+            ctaText: 'Monthly Legal Counsel',
+            trackingId: 'Asesoria Mensual EN'
+        },
     ],
 };
 
 const TEXTOS = {
     es: {
-        titulo: <>Áreas de <span className="text-brand-gold">Práctica</span></>,
+        titulo: <>Áreas de Práctica</>,
     },
     en: {
-        titulo: <>Practice <span className="text-brand-gold">Areas</span></>,
+        titulo: <>Practice Areas</>,
     },
 };
 
 const PracticeAreaCard: React.FC<Area> = ({ title, promise, services, ctaText, trackingId, path }) => (
     <FadeInUp>
-        <DepthCard>
+        <DepthCard maxTilt={1} parallax={1}>
             <div className="relative bg-white p-8 rounded-2xl border border-gray-200 flex flex-col h-full">
                 <div className="flex flex-col h-full" style={depthLayerStyle}>
                     <h3 className="text-xl font-bold mb-2 text-brand-black text-center font-baskerville not-italic">
@@ -227,12 +249,13 @@ const PracticeAreas: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
         <section id="practicas" className="py-20 sm:py-28 bg-white overflow-hidden">
             <div className="container mx-auto px-4 sm:px-6">
                 <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand-black uppercase tracking-tight font-baskerville not-italic">
+                    <div className="w-10 h-px bg-brand-gold mx-auto mb-6" aria-hidden="true" />
+                    <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-brand-black tracking-tight font-baskerville not-italic">
                         {t.titulo}
                     </h2>
                 </div>
 
-                {/* 5 tarjetas (también en inglés): 3 columnas en PC; la última fila queda centrada. */}
+                {/* 7 tarjetas en español y 6 en inglés, cada una con 4 materias: 3 columnas en PC; la última fila queda centrada. */}
                 <div className="flex flex-wrap justify-center gap-8">
                     {areas.map((area) => (
                         <div key={area.path} className="grid w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]">

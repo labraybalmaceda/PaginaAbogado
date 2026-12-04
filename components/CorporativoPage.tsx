@@ -6,10 +6,6 @@ import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 
 const CorporativoPage: React.FC = () => {
-    const handleCTA = () => {
-        window.history.pushState({}, '', '/#consulta');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-    };
 
     const faqs = [
         {
@@ -86,13 +82,11 @@ const CorporativoPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<>Abogado de <span className="font-bold text-brand-gold">Derecho Corporativo</span> en Puerto Varas y Puerto Montt</>}>
+            <ServiceShell title={<><span className="font-bold text-brand-gold">Derecho Corporativo</span></>}>
 
-                        <ContactCTA source="Landing Corporativo" />
-
-                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 mt-12">
+                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>Una estructura societaria inadecuada genera costos significativos en etapas posteriores. La figura legal que se opta para constituir una sociedad, lo que dice el estatuto y lo que quedó sin escribir en el pacto de socios definen qué pasa cuando entra un inversionista, cuando un socio quiere salir o cuando el negocio se paraliza. Asesoramos a empresas y emprendedores de Puerto Varas, Puerto Montt y el resto de la Región de Los Lagos desde la constitución hasta la venta.</p>
-                            <p>Para las empresas que necesitan un abogado de forma permanente, y no solo para un trámite, ofrecemos una <a href="/asesoria-legal-empresas-puerto-montt" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/asesoria-legal-empresas-puerto-montt'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition">asesoría legal mensual para empresas</a>.</p>
+                            <p>Para las empresas que necesitan un abogado de forma permanente, y no solo para un trámite, ofrecemos una <a href="/asesoria-legal-empresas-puerto-montt" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/asesoria-legal-empresas-puerto-montt'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition">asesoría legal mensual para empresas</a>. Las materias laborales de la empresa se tratan en el área de <a href="/abogado-laboral-puerto-montt" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/abogado-laboral-puerto-montt'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition">Derecho Laboral para empresas</a>.</p>
                         </div>
                         
                         <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Materias que cubrimos</h2>
@@ -117,9 +111,7 @@ const CorporativoPage: React.FC = () => {
                         <RelatedPosts service="corporativo" />
 
                         <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <button onClick={handleCTA} className="w-full sm:w-auto px-10 py-4 text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] rounded-md bg-brand-black text-white hover:bg-brand-gold transition-colors duration-300 mx-auto block">
-                                Solicitar consulta
-                            </button>
+                            <ContactCTA source="Landing Corporativo" />
                         </div>
             </ServiceShell>
         </>

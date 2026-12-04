@@ -6,17 +6,19 @@ import { useDragSwipe } from './useDragSwipe';
 
 // Franja de vidrio montada sobre el borde inferior de la foto del hero: muestra un
 // artículo del blog a la vez y cambia cada 10 segundos.
-// Orden (decisión del 19-11): primero los de empresa (corporativo e insolvencia),
+// Orden (decisión del 19-11): primero los de empresa (corporativo e insolvencia), luego laboral,
 // después civil y arriendos; cada grupo del más nuevo al más antiguo. Sin tope.
 // Los artículos de Familia no se promocionan aquí.
 const INTERVALO_MS = 10000;
 
 const GRUPO_EMPRESA = new Set(['corporativo', 'insolvencia', 'inmobiliario']);
+const GRUPO_LABORAL = new Set(['laboral']);
 const GRUPO_SIGUIENTE = new Set(['civil', 'arriendos']);
 
 // indexablePosts ya viene del más nuevo al más antiguo: filtrar conserva ese orden.
 const destacados = [
     ...indexablePosts.filter((p) => GRUPO_EMPRESA.has(p.service)),
+    ...indexablePosts.filter((p) => GRUPO_LABORAL.has(p.service)),
     ...indexablePosts.filter((p) => GRUPO_SIGUIENTE.has(p.service)),
 ];
 
@@ -117,20 +119,9 @@ const BlogDestacados: React.FC = () => {
 
                 {hayVarios && (
                     <div className="flex items-center justify-between gap-4 mt-6 sm:mt-8 md:pl-[3.75rem] lg:pl-[4.75rem]">
-                        <div className="flex gap-1 sm:gap-2">
-                        {destacados.map((post, i) => (
-                            <button
-                                key={post.slug}
-                                type="button"
-                                onClick={() => setActual(i)}
-                                aria-label={`Ver artículo ${i + 1} de ${destacados.length}`}
-                                aria-current={i === actual}
-                                className="py-2 cursor-pointer"
-                            >
-                                <span className={`block h-0.5 w-4 sm:w-8 transition-colors duration-300 ${i === actual ? 'bg-[#BF8F0A]' : 'bg-white/25 hover:bg-white/50'}`}></span>
-                            </button>
-                        ))}
-                        </div>
+                        <span className="text-xs tracking-[0.2em] text-white/60 tabular-nums" aria-live="polite">
+                            {String(actual + 1).padStart(2, '0')} / {String(destacados.length).padStart(2, '0')}
+                        </span>
                         <div className="flex gap-3 md:hidden">
                             <Flecha lado="izq" onClick={() => ir(-1)} className="flex" />
                             <Flecha lado="der" onClick={() => ir(1)} className="flex" />

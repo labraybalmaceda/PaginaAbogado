@@ -18,6 +18,7 @@ const ETIQUETA_CORTA: Record<ServiceKey, string> = {
     insolvencia: 'Concursal',
     corporativo: 'Corporativo',
     inmobiliario: 'Inmobiliario',
+    laboral: 'Laboral',
 };
 
 /** Minúsculas y sin tildes, para que "particion" encuentre "partición". */
@@ -113,12 +114,12 @@ const BlogIndex: React.FC = () => {
             <main className="overflow-hidden">
                 <PageHero
                     eyebrow="Publicaciones"
-                    title="Blog legal: Arriendos, Sociedades, herencias, incumplimientos contractuales."
+                    title="Análisis jurídico para empresas y socios."
                     image="/fondo-articulo-blog.jpg"
                     imageClass="bg-position-[30%_center] md:bg-center"
                 >
                     <p className="mt-5 text-[15px] sm:text-lg text-white/85 leading-relaxed">
-                        Explicamos los problemas que más nos consultan y tramitamos en la Región de Los Lagos: Incumplimientos contractuales e indemnizaciones, arriendos que no se pagan, divorcios, herencias que nadie logra repartir.
+                        Criterios y guías de derecho corporativo, laboral, concursal e inmobiliario, para empresas y socios de la Región de Los Lagos.
                     </p>
                 </PageHero>
 
