@@ -83,6 +83,11 @@
   status = 200
 
 [[redirects]]
+  from = "/abogado-laboral-puerto-montt"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
   from = "/asesoria-legal-empresas-puerto-montt"
   to = "/index.html"
   status = 200
@@ -124,6 +129,11 @@
 
 [[redirects]]
   from = "/en/real-estate-and-construction"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/en/labor-law"
   to = "/index.html"
   status = 200
 

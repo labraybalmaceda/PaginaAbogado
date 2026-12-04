@@ -1,6 +1,6 @@
 import type { EnServiceKey } from '../../components/i18n';
 
-// Versión en inglés de 4 páginas de servicio (decisión de Renato, 19-11-2026).
+// Versión en inglés de las páginas de servicio para empresas (decisiones de Renato del 19-11-2026 y del 28-11-2026).
 // Es una traducción FIEL de la página en español vigente: no agrega normas, plazos,
 // cifras ni credenciales. Los nombres chilenos se dejan en español, con la traducción
 // entre paréntesis la primera vez. Si cambia la página en español, hay que cambiar
@@ -61,7 +61,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         seoDescription: 'Corporate law attorneys in Puerto Varas and Puerto Montt, Chile: incorporation of companies, shareholder agreements, contracts and disputes between partners.',
         h1Before: '',
         h1Gold: 'Corporate Law',
-        h1After: ' Attorneys in Puerto Varas and Puerto Montt',
+        h1After: '',
         serviceName: 'Corporate Law',
         serviceDescription: 'Corporate law attorneys in Puerto Varas and Puerto Montt, Chile: incorporation of companies, shareholder agreements, commercial contracts and purchase and sale of companies.',
         areaServed: LOS_LAGOS,
@@ -114,7 +114,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         seoDescription: 'Outside lawyer for companies and SMEs, billed by the hour with a monthly cap: contracts, labor, tax risks and collections. Puerto Montt, Puerto Varas and all of Chile.',
         h1Before: '',
         h1Gold: 'Ongoing Legal Counsel',
-        h1After: ' for Companies in Puerto Montt and Puerto Varas',
+        h1After: ' for Companies',
         serviceName: 'Ongoing legal counsel for companies',
         serviceDescription: 'Outside lawyer for companies, SMEs and individuals with businesses under a monthly agreement: ongoing advice, contracts, negotiations, labor and tax risks, corporate housekeeping, collection of receivables and lawsuits. Fees by hours worked, with a monthly cap and a detailed statement every month.',
         areaServed: [
@@ -174,7 +174,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         seoDescription: 'Civil and commercial litigation lawyers in Puerto Varas and Puerto Montt, Chile: inheritances, probate, partition proceedings, precario actions and damages claims.',
         h1Before: '',
         h1Gold: 'Civil and Commercial Litigation',
-        h1After: ' Attorneys in Puerto Varas and Puerto Montt',
+        h1After: '',
         serviceName: 'Civil and Commercial Litigation',
         serviceDescription: 'Civil and commercial litigation lawyers in Puerto Varas and Puerto Montt, Chile.',
         areaServed: LOS_LAGOS,
@@ -239,7 +239,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         seoDescription: 'Insolvency law for companies in Puerto Montt and Puerto Varas, Chile: reorganization, liquidation, procedures for SMEs and representation of creditors.',
         h1Before: '',
         h1Gold: 'Insolvency Law',
-        h1After: ' Attorneys for Companies in Puerto Varas and Puerto Montt',
+        h1After: ' for Companies',
         serviceName: 'Insolvency Law',
         serviceDescription: 'Insolvency law attorneys for companies in Puerto Varas and Puerto Montt, Chile: reorganization and liquidation of companies, simplified procedures for micro and small companies and representation of creditors.',
         areaServed: LOS_LAGOS,
@@ -312,7 +312,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         seoDescription: 'Real estate and construction law in Puerto Montt and Puerto Varas, Chile: sales, promissory agreements, title review, commercial leases and building contracts.',
         h1Before: '',
         h1Gold: 'Real Estate and Construction',
-        h1After: ' Attorneys in Puerto Varas and Puerto Montt',
+        h1After: '',
         serviceName: 'Real Estate and Construction Law',
         serviceDescription: 'Real estate and construction law in Puerto Montt and Puerto Varas, Chile: sales, promissory agreements, title review, commercial leases and building contracts.',
         areaServed: LOS_LAGOS,
@@ -372,6 +372,88 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             {
                 question: 'What is the deadline to bring a claim for construction defects?',
                 answer: 'The Ley General de Urbanismo y Construcciones (General Law on Urban Planning and Construction) sets different periods depending on the type of defect: claims are time-barred after ten years if the faults or defects affect the load-bearing structure of the property, after five years if they affect the building elements or the installations, and after three years if they affect the finishes. Defects that are not comparable to those cases are time-barred after five years. The periods run from the final acceptance of the works by the Dirección de Obras Municipales, except for the three-year period, which runs from the registration of the property in the buyer\u2019s name at the Conservador de Bienes Raíces (Real Estate Registry).',
+            },
+        ],
+    },
+    labor: {
+        key: 'labor',
+        path: '/en/labor-law',
+        esPath: '/abogado-laboral-puerto-montt',
+        seoTitle: 'Labor and Employment Lawyers for Companies in Puerto Montt',
+        seoDescription: 'Labor law for companies in Puerto Montt and Puerto Varas, Chile: contracts, finiquitos, Ley Karin, subcontracting, labor inspections and defense in labor lawsuits.',
+        h1Before: '',
+        h1Gold: 'Labor Law',
+        h1After: ' for Companies',
+        serviceName: 'Labor Law for Companies',
+        serviceDescription: 'Labor law for companies in Puerto Montt and Puerto Varas, Chile: contracts, finiquitos, Ley Karin, subcontracting, labor inspections and defense in labor lawsuits.',
+        areaServed: LOS_LAGOS,
+        breadcrumbName: 'Labor Law for Companies',
+        contactSource: 'Landing Laboral EN',
+        intro: [
+            'We advise employers, on an ongoing basis or on specific matters, on the company’s labor matters: the documents that govern the relationship with employees, compliance with legal obligations and the defense before the Dirección del Trabajo (Labor Directorate) and the courts.',
+            'The work starts with a review of the company’s employment contracts, internal regulations and records against the regulations in force. When a complaint, an inspection or a lawsuit arises, the defense is prepared on the basis of that same documentation.',
+            'Companies that require ongoing legal support can review the [legal counsel for companies](/en/monthly-legal-counsel) service. The company’s corporate and contractual matters are handled in the [Corporate Law](/en/corporate-law) area.',
+        ],
+        sectionsTitle: 'Matters for employers',
+        sections: [
+            {
+                heading: 'Employment contracts and internal regulations.',
+                body: 'Drafting and review of employment contracts and their annexes according to the position and the work arrangement. Preparation or updating of the reglamento interno de orden, higiene y seguridad (internal rules on order, health and safety).',
+            },
+            {
+                heading: 'Working hours and attendance control.',
+                body: 'Organization of shifts, schedules and overtime, and review of the attendance recording system, including the adjustments required by the gradual reduction of the working week.',
+            },
+            {
+                heading: 'Terminations and reorganizations.',
+                body: 'Analysis of the ground for termination that applies, drafting of the notice letter, calculation of severance and other outstanding payments, and drafting of the finiquito (settlement agreement). In a merger, a division, a change of ownership or another reorganization of the company, analysis of its effects on the employment contracts and on the employees’ rights.',
+            },
+            {
+                heading: 'Workplace harassment, sexual harassment and violence at work (Ley Karin).',
+                body: 'Design or review of the prevention protocol and of the complaint procedure. Once a complaint is received, advice on the protective measures, on the choice between an internal investigation and referral of the matter to the Inspección del Trabajo (Labor Inspectorate), and on the internal investigation through to its conclusions.',
+            },
+            {
+                heading: 'Contractors and temporary staffing agencies.',
+                body: 'Review of contracts with contractors under the régimen de subcontratación (subcontracting arrangement) and of contratos de puesta a disposición (placement agreements) with empresas de servicios transitorios (temporary staffing agencies). It covers the liabilities that the law assigns to the contracting company and the control and protection mechanisms against breaches by the contractor.',
+            },
+            {
+                heading: 'Inspections and complaints before the Dirección del Trabajo.',
+                body: 'Assistance to the employer during the inspection, in delivering the documents requested by the Inspección del Trabajo and at the conciliation hearings (comparendos de conciliación) on complaints filed by employees. If a fine is imposed, the resolution is analyzed in order to choose, as appropriate, between administrative reconsideration, the substitution available to micro and small companies and a challenge before the Juzgado de Letras del Trabajo (Labor Court).',
+            },
+            {
+                heading: 'Dismissal claims and claims for unpaid entitlements.',
+                body: 'Representation of the employer in lawsuits for unjustified, improper or unwarranted dismissal, for nulidad del despido (nullity of the dismissal) based on unpaid social security contributions, and for the payment of wages, overtime, annual leave and other entitlements.',
+            },
+            {
+                heading: 'Protection of fundamental rights and other actions.',
+                body: 'Defense of the employer in the tutela de derechos fundamentales (protection of fundamental rights) procedure, in which the employee claims that a decision of the company infringed their fundamental rights or amounted to a discriminatory act or to retaliation. Under that same procedure, the defense covers complaints of anti-union practices or of unfair practices in collective bargaining, including those brought by the Inspección del Trabajo. It also covers lawsuits seeking a declaration that services contracted under another arrangement were an employment relationship.',
+            },
+        ],
+        extraTitle: 'Preventive labor review',
+        extra: [
+            {
+                heading: 'Purpose of the review.',
+                body: 'The preventive labor review examines the company’s documents and practices in labor matters when no complaint or inspection is under way. The matters covered are set when the review is commissioned, and what is delivered depends on each of them.',
+            },
+            {
+                heading: 'Hiring.',
+                body: 'Examination of employment contracts and their annexes, of services contracted on a fee basis (honorarios) and of contracts with contractors or temporary staffing agencies. The annexes and clauses that require adjustment are delivered already drafted.',
+            },
+            {
+                heading: 'Working hours and pay.',
+                body: 'Comparison of shifts, overtime agreements and the attendance record with the statutory working hours in force, and review of payslips and of the payment of social security contributions. A written report is delivered that links each discrepancy to the legal obligation from which it arises.',
+            },
+            {
+                heading: 'Internal rules and policies.',
+                body: 'Review of the reglamento interno de orden, higiene y seguridad, of the Ley Karin protocol, of the company’s labor policies and of its controls to prevent infringements. Those texts are delivered with the required amendments, and any missing policies are drafted.',
+            },
+            {
+                heading: 'Termination of contracts.',
+                body: 'Analysis of the template notice letters and finiquitos used by the company, and of how the payment of social security contributions is verified before each dismissal. The adjusted templates are delivered.',
+            },
+            {
+                heading: 'Training.',
+                body: 'Together with the review or separately, the firm provides training to management and human resources teams on the employer’s labor obligations, including those under Ley Karin.',
             },
         ],
     },

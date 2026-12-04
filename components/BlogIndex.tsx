@@ -18,6 +18,7 @@ const ETIQUETA_CORTA: Record<ServiceKey, string> = {
     insolvencia: 'Concursal',
     corporativo: 'Corporativo',
     inmobiliario: 'Inmobiliario',
+    laboral: 'Laboral',
 };
 
 /** Minúsculas y sin tildes, para que "particion" encuentre "partición". */

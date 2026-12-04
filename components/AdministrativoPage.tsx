@@ -18,10 +18,6 @@ const TITLE = 'Abogado Administrativo y Regulatorio en Puerto Montt';
 const DESCRIPTION = 'Derecho administrativo y regulatorio en Puerto Montt y Puerto Varas: denuncias por la Ley de Pesca y Acuicultura, procedimientos de la Dirección General de Aguas, contencioso administrativo y mercados regulados.';
 
 const AdministrativoPage: React.FC = () => {
-    const handleCTA = () => {
-        window.history.pushState({}, '', '/#consulta');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-    };
 
     const schemaData = {
       "@context": "https://schema.org",
@@ -71,10 +67,8 @@ const AdministrativoPage: React.FC = () => {
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Abogado de Derecho <span className="font-bold text-brand-gold">Administrativo y Regulatorio</span> en Puerto Varas y Puerto Montt</>}>
-                <ContactCTA source="Landing Administrativo" />
-
-                <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 mt-12">
+            <ServiceShell title={<>Derecho <span className="font-bold text-brand-gold">Administrativo y Regulatorio</span></>}>
+                <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                     <p>Representamos a empresas y personas ante los organismos que fiscalizan y sancionan actividades reguladas, y en los procedimientos y reclamaciones judiciales que siguen a sus decisiones. En la Región de Los Lagos, esto alcanza en particular a la acuicultura, la pesca y el uso de las aguas.</p>
                     <p>Un procedimiento administrativo se define en buena parte en sus primeras etapas: el descargo, la prueba que se acompaña y los plazos de impugnación, que suelen ser breves. Por eso conviene que el abogado intervenga desde que se recibe la denuncia o la notificación, y no una vez que la resolución está firme.</p>
                 </div>
@@ -101,9 +95,7 @@ const AdministrativoPage: React.FC = () => {
                 </div>
 
                 <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                    <button onClick={handleCTA} className="w-full sm:w-auto px-10 py-4 text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] rounded-md bg-brand-black text-white hover:bg-brand-gold transition-colors duration-300 mx-auto block">
-                        Solicitar consulta
-                    </button>
+                    <ContactCTA source="Landing Administrativo" />
                 </div>
             </ServiceShell>
         </>

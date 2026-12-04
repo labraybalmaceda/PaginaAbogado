@@ -26,6 +26,7 @@ const STATIC_ROUTES = [
     { path: '/abogado-corporativo-puerto-montt', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.8' },
     { path: '/abogado-inmobiliario-puerto-montt', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.8' },
     { path: '/abogado-administrativo-puerto-montt', lastmod: '2026-11-23', changefreq: 'monthly', priority: '0.8' },
+    { path: '/abogado-laboral-puerto-montt', lastmod: '2026-11-26', changefreq: 'monthly', priority: '0.8' },
     { path: '/asesoria-legal-empresas-puerto-montt', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.8' },
     { path: '/privacidad', lastmod: '2026-10-01', changefreq: 'yearly', priority: '0.3' },
     // Versión en inglés (portada y 4 páginas de empresa).
@@ -35,6 +36,7 @@ const STATIC_ROUTES = [
     { path: '/en/litigation', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.6' },
     { path: '/en/insolvency', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.6' },
     { path: '/en/real-estate-and-construction', lastmod: '2026-11-20', changefreq: 'monthly', priority: '0.6' },
+    { path: '/en/labor-law', lastmod: '2026-11-28', changefreq: 'monthly', priority: '0.6' },
 ];
 
 // Pares español - inglés para hreflang (es, en y x-default al español), en las dos versiones.
@@ -46,6 +48,7 @@ const PAGE_PAIRS = [
     { es: '/abogado-civil-puerto-montt', en: '/en/litigation' },
     { es: '/abogado-insolvencia-puerto-montt', en: '/en/insolvency' },
     { es: '/abogado-inmobiliario-puerto-montt', en: '/en/real-estate-and-construction' },
+    { es: '/abogado-laboral-puerto-montt', en: '/en/labor-law' },
 ];
 
 const absoluteUrl = (path) => `${BASE_URL}${path === '/' ? '/' : path}`;

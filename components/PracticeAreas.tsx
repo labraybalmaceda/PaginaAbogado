@@ -100,6 +100,20 @@ const AREAS: Record<Lang, Area[]> = {
             ctaText: 'Ver Administrativo y Regulatorio',
             trackingId: 'Administrativo'
         },
+        {
+            title: 'Derecho Laboral',
+            path: '/abogado-laboral-puerto-montt',
+            promise: 'Contratos, jornada y prevención del acoso, y defensa del empleador ante la Inspección del Trabajo y los tribunales.',
+            services: [
+                'Contratos de Trabajo y Reglamento Interno',
+                'Jornada de Trabajo y Ley Karin',
+                'Término de la Relación Laboral y Finiquitos',
+                'Fiscalizaciones de la Inspección del Trabajo',
+                'Juicios Laborales'
+            ],
+            ctaText: 'Ver Derecho Laboral',
+            trackingId: 'Laboral'
+        },
     ],
     en: [
         {

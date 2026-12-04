@@ -18,10 +18,6 @@ const PATH = '/asesoria-legal-empresas-puerto-montt';
 const URL = `https://labraybalmaceda.cl${PATH}`;
 
 const AsesoriaEmpresasPage: React.FC = () => {
-    const handleCTA = () => {
-        window.history.pushState({}, '', '/#consulta');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-    };
 
     const goTo = (path: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault();
@@ -78,11 +74,9 @@ const AsesoriaEmpresasPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<><span className="font-bold text-brand-gold">Asesoría Legal Permanente</span> para empresas en Puerto Montt y Puerto Varas</>}>
+            <ServiceShell title={<><span className="font-bold text-brand-gold">Asesoría Legal Permanente</span> para empresas</>}>
 
-                        <ContactCTA source="Landing Asesoría Mensual" />
-
-                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 mt-12">
+                        <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>La asesoría legal permanente pone a disposición de la empresa un abogado externo integrado a su operación: conoce el negocio, sus contratos y su estructura societaria, y acompaña las decisiones de la administración antes de que se transformen en un riesgo o en un litigio.</p>
                             <p>Asesoramos a empresas y a sus socios en Puerto Montt, Puerto Varas y la Región de Los Lagos en la contratación con clientes y proveedores, la relación con sus trabajadores, las fiscalizaciones y los conflictos que surgen en el curso de su actividad. El convenio cubre todo el trabajo legal de la empresa: el del día a día y también los juicios y las gestiones que van apareciendo.</p>
                         </div>
@@ -99,7 +93,7 @@ const AsesoriaEmpresasPage: React.FC = () => {
                                 <strong>Negociaciones y acuerdos.</strong> Cuando la empresa negocia con un cliente, un proveedor o un socio, revisamos la propuesta de la otra parte, preparamos la respuesta y dejamos redactado lo acordado, incluidos los acuerdos de pago y las transacciones.
                             </p>
                             <p>
-                                <strong>Prevención de riesgos laborales.</strong> Contratos de trabajo y sus anexos, reglamento interno, cartas de amonestación, despidos y finiquitos.
+                                <strong>Prevención de riesgos laborales.</strong> Contratos de trabajo y sus anexos, reglamento interno, cartas de amonestación, despidos y finiquitos. Esta materia se desarrolla en el área de <a href="/abogado-laboral-puerto-montt" onClick={goTo('/abogado-laboral-puerto-montt')} className={linkClass}>Derecho Laboral para empresas</a>.
                             </p>
                             <p>
                                 <strong>Riesgos tributarios.</strong> Revisamos las consecuencias legales de las decisiones con efecto tributario, como los retiros de los socios, los contratos entre empresas relacionadas o la estructura de la sociedad, y las notificaciones del Servicio de Impuestos Internos.
@@ -118,9 +112,7 @@ const AsesoriaEmpresasPage: React.FC = () => {
                         <RelatedPosts service="corporativo" />
 
                         <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <button onClick={handleCTA} className="w-full sm:w-auto px-10 py-4 text-[13px] sm:text-sm font-bold uppercase tracking-[0.2em] rounded-md bg-brand-black text-white hover:bg-brand-gold transition-colors duration-300 mx-auto block">
-                                Solicitar consulta
-                            </button>
+                            <ContactCTA source="Landing Asesoría Mensual" />
                         </div>
             </ServiceShell>
         </>

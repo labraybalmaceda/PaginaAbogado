@@ -50,6 +50,7 @@ const areaOptions = [
     { value: "Insolvencia", es: "Derecho Concursal", en: "Insolvency" },
     { value: "Inmobiliario", es: "Inmobiliario y Construcción", en: "Real estate & construction" },
     { value: "Administrativo", es: "Administrativo y Regulatorio", en: "Administrative & regulatory" },
+    { value: "Laboral", es: "Derecho Laboral", en: "Employment law" },
     { value: "Arriendo", es: "Arriendo", en: "Leases" },
     { value: "Familia", es: "Familia", en: "Family" },
     { value: "Otro", es: "Otro", en: "Other" },

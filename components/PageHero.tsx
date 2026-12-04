@@ -6,7 +6,8 @@ import React from 'react';
 // Modelo: las páginas internas de bye.cl (mucho aire, sin cajas pesadas).
 
 interface PageHeroProps {
-    eyebrow: string;
+    /** Rótulo sobre el H1; sin él, el panel lleva solo el título. */
+    eyebrow?: string;
     title: React.ReactNode;
     /** Lo que va bajo el H1 (fecha de publicación, bajada…). */
     children?: React.ReactNode;
@@ -35,9 +36,11 @@ const PageHero: React.FC<PageHeroProps> = ({
         <div className={`container mx-auto px-4 sm:px-6 ${containerClass}`}>
             {above}
             <header className="glass-light border border-white/15 rounded-2xl px-6 py-8 sm:px-12 sm:py-12 max-w-4xl">
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.3em] text-brand-gold mb-4 sm:mb-5">
-                    {eyebrow}
-                </p>
+                {eyebrow && (
+                    <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.3em] text-brand-gold mb-4 sm:mb-5">
+                        {eyebrow}
+                    </p>
+                )}
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-baskerville tracking-tight not-italic leading-tight text-white">
                     {title}
                 </h1>
