@@ -86,7 +86,7 @@ const FamiliaPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<>Derecho de <span className="font-bold text-brand-gold">Familia</span></>}>
+            <ServiceShell title={<>Derecho de Familia</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>

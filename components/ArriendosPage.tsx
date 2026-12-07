@@ -87,7 +87,7 @@ const ArriendosPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<><span className="font-bold text-brand-gold">Arriendos</span></>}>
+            <ServiceShell title={<>Arriendos</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>Asesoramos a propietarios con varias propiedades, a dueños de locales comerciales y bodegas, y a inmobiliarias. Un arrendatario que deja de pagar o que no restituye el inmueble deja un activo ocupado y sin rentas mientras el proceso judicial avanza. En Labra & Balmaceda llevamos estos casos desde la demanda hasta el lanzamiento.</p>

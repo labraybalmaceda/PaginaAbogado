@@ -181,8 +181,8 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         breadcrumbName: 'Civil and Commercial Litigation',
         contactSource: 'Landing Civil EN',
         intro: [
-            'We represent companies and individuals in civil, commercial and constitutional litigation, and in domestic and international arbitration: debt collection and enforcement proceedings, contractual and non-contractual liability, damages claims, inheritances and partitions, and the recovery of properties occupied without title. We act for both plaintiffs and defendants.',
-            'Every case starts with an assessment of whether litigation makes sense: the available evidence, how long the process may take and whether there are assets that would allow the judgment to be enforced. A favourable judgment that cannot be collected does not solve the client’s problem.',
+            'We represent companies and individuals in civil, commercial and constitutional litigation, and in national and international arbitration: debt collection and enforcement proceedings, contractual and non-contractual liability, damages claims, inheritances and partitions, and the recovery of properties occupied without title. We act for both plaintiffs and defendants.',
+            'Every case starts with an assessment of whether litigation makes sense: the available evidence, how long the process may take and whether the defendant has assets from which the judgment can be enforced. A favourable judgment is worth only what can be collected: for that reason, the defendant’s assets are identified from the outset and, where appropriate, precautionary measures are requested to secure them, so that there is something against which to enforce what the court orders to be paid.',
         ],
         sectionsTitle: 'Matters we cover',
         sections: [
@@ -204,11 +204,11 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Arbitration.',
-                body: 'We represent companies and individuals in domestic and international arbitration, from the appointment of the arbitrator and the proceedings to compliance with the award.',
+                body: 'We represent companies and individuals in national and international arbitration, from the appointment of the arbitrator and the proceedings to compliance with the award.',
             },
             {
                 heading: 'Constitutional actions.',
-                body: 'When an arbitrary or unlawful act affects rights guaranteed by the Constitution, constitutional actions such as the recurso de protección are available. We prepare and handle these actions before the courts of appeal.',
+                body: 'When an arbitrary or unlawful act affects rights guaranteed by the Constitution, there are actions to seek their protection. The most requested in business and property matters are: the recurso de protección (protection writ) for infringement of the right of property (Constitution, art. 19 No. 24), of the freedom to carry on an economic activity (No. 21), of equality before the law (No. 2) or of the right to live in a pollution-free environment (No. 8), for example against arbitrary or unlawful penalties, closures or decisions of the authorities; the inaplicabilidad por inconstitucionalidad (challenge of inapplicability) before the Constitutional Court (art. 93 No. 6), to prevent a statute contrary to the Constitution from being applied in a pending case; and the nulidad de derecho público (public-law nullity, art. 7), against acts of the authorities issued without competence or without following the form required by law. We prepare and handle these actions before the courts of appeal, the Supreme Court and the Constitutional Court.',
             },
         ],
         faqs: [

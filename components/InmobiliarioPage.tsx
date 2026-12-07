@@ -104,7 +104,7 @@ const InmobiliarioPage: React.FC = () => {
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Derecho <span className="font-bold text-brand-gold">Inmobiliario y Construcción</span></>}>
+            <ServiceShell title={<>Derecho Inmobiliario y Construcción</>}>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                     <p>Asesoramos a empresas, inmobiliarias, constructoras y propietarios en las distintas etapas del negocio inmobiliario: la evaluación de un terreno y el estudio de sus títulos, la compraventa, el arriendo comercial y la construcción de un proyecto.</p>
                     <p>Una operación inmobiliaria no se agota en la firma de la escritura. La revisión de los títulos, la negociación de la promesa y la contratación de la obra suponen decisiones con efectos jurídicos y económicos de largo plazo. Por eso conviene que el abogado participe desde la planificación, cuando todavía se pueden ajustar las condiciones, y no recién cuando el contrato ya está redactado. Atendemos operaciones en Puerto Varas, Puerto Montt y el resto de la Región de Los Lagos.</p>
