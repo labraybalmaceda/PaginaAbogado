@@ -98,7 +98,7 @@ const InsolvenciaPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<><span className="font-bold text-brand-gold">Derecho Concursal</span> para empresas</>}>
+            <ServiceShell title={<>Derecho Concursal para empresas</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>El derecho concursal establece las reglas aplicables cuando una empresa enfrenta una situación de insolvencia que le impide cumplir sus obligaciones. La <a href={LEY_20720} target="_blank" rel="noopener noreferrer" className={linkClass}>legislación concursal</a> contempla dos vías: la reorganización, orientada a preservar la empresa cuando su negocio sigue siendo viable, y la liquidación, destinada a realizar sus bienes de manera ordenada y pagar a los acreedores según sus preferencias legales cuando ya no lo es.</p>

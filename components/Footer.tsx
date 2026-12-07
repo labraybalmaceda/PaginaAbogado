@@ -1,5 +1,5 @@
 import React from 'react';
-import { trackNavClick, trackExternalLink, trackWhatsAppConversion } from '../services/tracking';
+import { trackNavClick, trackExternalLink } from '../services/tracking';
 import { currentLang, conIdioma } from './i18n';
 
 // Pie institucional: negro, con logo, áreas, contacto y horario.
@@ -128,13 +128,13 @@ const Footer: React.FC = () => {
                         </ul>
                     </div>
 
-                    {/* Contacto (sin tel: el contacto es por WhatsApp o correo) */}
+                    {/* Contacto: teléfono (llamada directa) y correo. La vía principal es el formulario de consulta. */}
                     <div>
                         <p className={tituloColumna}>{t.contacto}</p>
                         <div className="space-y-4 text-sm">
                             <p>
-                                <span className="block text-brand-gold font-semibold mb-1">WhatsApp</span>
-                                <a href="https://wa.me/56977646224" target="_blank" rel="noopener noreferrer" className="hover:text-white transition" onClick={() => trackWhatsAppConversion(conIdioma('Footer WhatsApp', lang))}>+56 9 7764 6224</a>
+                                <span className="block text-brand-gold font-semibold mb-1">{lang === 'en' ? 'Phone' : 'Teléfono'}</span>
+                                <a href="tel:+56977646224" className="hover:text-white transition">+56 9 7764 6224</a>
                             </p>
                             <p>
                                 <span className="block text-brand-gold font-semibold mb-1">{t.email}</span>

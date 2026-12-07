@@ -82,7 +82,7 @@ const CorporativoPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<><span className="font-bold text-brand-gold">Derecho Corporativo</span></>}>
+            <ServiceShell title={<>Derecho Corporativo</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>Una estructura societaria inadecuada genera costos significativos en etapas posteriores. La figura legal que se opta para constituir una sociedad, lo que dice el estatuto y lo que quedó sin escribir en el pacto de socios definen qué pasa cuando entra un inversionista, cuando un socio quiere salir o cuando el negocio se paraliza. Asesoramos a empresas y emprendedores de Puerto Varas, Puerto Montt y el resto de la Región de Los Lagos desde la constitución hasta la venta.</p>

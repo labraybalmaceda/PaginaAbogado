@@ -102,7 +102,7 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
     return (
         <>
             <Seo title={d.seoTitle} description={d.seoDescription} path={d.path} jsonLd={jsonLd} />
-            <ServiceShell title={<>{d.h1Before}<span className="font-bold text-brand-gold">{d.h1Gold}</span>{d.h1After}</>}>
+            <ServiceShell title={<>{d.h1Before}{d.h1Gold}{d.h1After}</>}>
                 <div className={intro}>
                     {d.intro.map((p, i) => <p key={i}>{renderLinks(p)}</p>)}
                 </div>

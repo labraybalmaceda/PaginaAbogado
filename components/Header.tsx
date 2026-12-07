@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { trackCTAClick, trackNavClick, trackWhatsAppClick } from '../services/tracking';
+import { trackCTAClick, trackNavClick } from '../services/tracking';
 import { indexablePosts } from '../content/blog';
 import { currentLang, homeOf, switchTarget, conIdioma, normalizePath, type Lang } from './i18n';
 
@@ -141,17 +141,6 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
         trackNavClick(to === 'en' ? 'Idioma EN' : 'Idioma ES');
         setIsMenuOpen(false);
         window.scrollTo(0, 0);
-    };
-
-    const clicWhatsApp = () => {
-        if (typeof (window as any).gtag === 'function') {
-            (window as any).gtag('event', 'conversion', {
-                'send_to': 'AW-18229137722/JKXKCOXx5MkcELqiqvRD',
-                'value': 1.0,
-                'currency': 'CLP'
-            });
-        }
-        trackWhatsAppClick(conIdioma('Header Menu', lang));
     };
 
     // Vidrio: siempre en "solid"; en "overlay", al bajar o con el menú abierto.
@@ -315,13 +304,10 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                                     {t.agendar}
                                 </button>
                                 <a
-                                    href="https://wa.me/56977646224"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={clicWhatsApp}
+                                    href="tel:+56977646224"
                                     className="w-full flex items-center justify-center gap-2 bg-white/90 text-brand-black px-4 py-3 rounded-lg font-bold hover:bg-white transition uppercase tracking-widest text-xs mb-4"
                                 >
-                                    WhatsApp +56 9 7764 6224
+                                    {lang === 'en' ? 'Phone' : 'Teléfono'} +56 9 7764 6224
                                 </a>
                                 <div className="mt-auto space-y-1 text-sm">
                                     <a href="mailto:contacto@labraybalmaceda.cl" className="block font-semibold underline-offset-2 hover:underline break-all">contacto@labraybalmaceda.cl</a>

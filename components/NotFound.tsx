@@ -62,11 +62,9 @@ const NotFound: React.FC = () => {
             </div>
 
             <p className="mt-12 text-sm text-gray-500 leading-relaxed">
-                ¿Buscaba algo puntual? Escríbanos por WhatsApp al{' '}
+                ¿Buscaba algo puntual? Llámenos al{' '}
                 <a
-                    href="https://wa.me/56977646224"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="tel:+56977646224"
                     className="text-brand-gold font-bold hover:underline"
                 >
                     +56 9 7764 6224
