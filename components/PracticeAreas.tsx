@@ -53,8 +53,8 @@ const AREAS: Record<Lang, Area[]> = {
             services: [
                 'Incumplimiento de Contrato e Indemnización de Perjuicios',
                 'Juicios Ejecutivos y Embargos',
-                'Arbitrajes Domésticos e Internacionales',
-                'Acciones Constitucionales'
+                'Arbitrajes Nacionales e Internacionales',
+                'Acciones Constitucionales: Protección e Inaplicabilidad'
             ],
             ctaText: 'Ver Litigios',
             trackingId: 'Derecho Civil'
@@ -146,8 +146,8 @@ const AREAS: Record<Lang, Area[]> = {
             services: [
                 'Breach of Contract and Damages',
                 'Enforcement Proceedings and Attachments',
-                'Domestic and International Arbitration',
-                'Constitutional Actions'
+                'National and International Arbitration',
+                'Constitutional Actions: Protection and Inapplicability'
             ],
             ctaText: 'Litigation',
             trackingId: 'Derecho Civil EN'

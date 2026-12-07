@@ -74,7 +74,7 @@ const AsesoriaEmpresasPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<><span className="font-bold text-brand-gold">Asesoría Legal Permanente</span> para empresas</>}>
+            <ServiceShell title={<>Asesoría Legal Permanente para empresas</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>La asesoría legal permanente pone a disposición de la empresa un abogado externo integrado a su operación: conoce el negocio, sus contratos y su estructura societaria, y acompaña las decisiones de la administración antes de que se transformen en un riesgo o en un litigio.</p>

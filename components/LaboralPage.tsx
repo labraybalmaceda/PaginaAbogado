@@ -85,7 +85,7 @@ const LaboralPage: React.FC = () => {
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Derecho <span className="font-bold text-brand-gold">Laboral</span> para Empresas</>}>
+            <ServiceShell title={<>Derecho Laboral para Empresas</>}>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                     <p>Asesoramos al empleador, en forma permanente o puntual, en las materias laborales de la empresa: los documentos que regulan la relación con los trabajadores, el cumplimiento de las obligaciones legales y la defensa ante la Dirección del Trabajo y los tribunales.</p>
                     <p>El trabajo parte por la revisión de los contratos, el reglamento interno y los registros de la empresa, contrastados con la normativa vigente. Cuando existe un reclamo, una fiscalización o una demanda, la defensa se prepara sobre esa misma documentación.</p>

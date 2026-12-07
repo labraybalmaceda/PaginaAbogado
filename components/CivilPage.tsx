@@ -86,11 +86,11 @@ const CivilPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<><span className="font-bold text-brand-gold">Litigios Civiles y Comerciales</span></>}>
+            <ServiceShell title={<>Litigios Civiles y Comerciales</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                            <p>Representamos a empresas y personas en litigios civiles, comerciales y constitucionales, y en arbitrajes domésticos e internacionales: cobro de créditos y juicios ejecutivos, responsabilidad contractual y extracontractual, indemnización de perjuicios, herencias y particiones, y recuperación de inmuebles ocupados sin título. Actuamos tanto por la parte demandante como por la demandada.</p>
-                            <p>Cada litigio parte por una evaluación de su conveniencia: la prueba disponible, el tiempo que puede tomar el proceso y la existencia de bienes que permitan hacer efectiva la sentencia. Una sentencia favorable que no se puede cobrar no resuelve el problema del cliente.</p>
+                            <p>Representamos a empresas y personas en litigios civiles, comerciales y constitucionales, y en arbitrajes nacionales e internacionales: cobro de créditos y juicios ejecutivos, responsabilidad contractual y extracontractual, indemnización de perjuicios, herencias y particiones, y recuperación de inmuebles ocupados sin título. Actuamos tanto por la parte demandante como por la demandada.</p>
+                            <p>Cada litigio parte por una evaluación de su conveniencia: la prueba disponible, el tiempo que puede tomar el proceso y la existencia de bienes del demandado con que se pueda hacer efectiva la sentencia. Una sentencia favorable vale en la medida en que puede cobrarse: por eso, desde el inicio se identifica el patrimonio del demandado y, cuando procede, se piden medidas precautorias para asegurarlo y que exista dónde cobrar lo que se ordene pagar.</p>
                         </div>
                         
                         <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Materias que cubrimos</h2>
@@ -108,10 +108,10 @@ const CivilPage: React.FC = () => {
                                 <strong>Indemnizaciones de perjuicios.</strong> Cuando un incumplimiento contractual o un hecho ilícito causa un daño, la ley permite demandar su reparación. Evaluamos con el cliente si el caso justifica litigar, considerando el monto del daño, la prueba disponible y el tiempo que toma el proceso, antes de recomendar una acción judicial.
                             </p>
                             <p>
-                                <strong>Arbitrajes.</strong> Representamos a empresas y personas en arbitrajes domésticos e internacionales, desde la designación del árbitro y el procedimiento hasta el cumplimiento del laudo.
+                                <strong>Arbitrajes.</strong> Representamos a empresas y personas en arbitrajes nacionales e internacionales, desde la designación del árbitro y el procedimiento hasta el cumplimiento del laudo.
                             </p>
                             <p>
-                                <strong>Acciones constitucionales.</strong> Cuando un acto arbitrario o ilegal afecta derechos que la Constitución garantiza, corresponde recurrir a las acciones constitucionales, como el recurso de protección. Preparamos y tramitamos esas acciones ante las Cortes.
+                                <strong>Acciones constitucionales.</strong> Cuando un acto arbitrario o ilegal afecta derechos que la Constitución garantiza, existen acciones para pedir su protección. Las más requeridas en materia empresarial y patrimonial son: el recurso de protección por afectación del derecho de propiedad (art. 19 N° 24), de la libertad para desarrollar una actividad económica (N° 21), de la igualdad ante la ley (N° 2) o del derecho a vivir en un medio ambiente libre de contaminación (N° 8), por ejemplo frente a sanciones, clausuras o resoluciones arbitrarias o ilegales de la autoridad; la inaplicabilidad por inconstitucionalidad ante el Tribunal Constitucional (art. 93 N° 6), para impedir que una ley contraria a la Constitución se aplique en un juicio en curso; y la nulidad de derecho público (art. 7), contra actos de la autoridad dictados sin competencia o sin respetar la forma que la ley exige. Preparamos y tramitamos estas acciones ante las Cortes de Apelaciones, la Corte Suprema y el Tribunal Constitucional.
                             </p>
                         </div>
 
