@@ -7,7 +7,12 @@ import { isAutomatedAgent } from './automation';
 // - Personas: cerradas. El panel cerrado lleva hidden="until-found", así Ctrl+F encuentra
 //   el texto y el navegador dispara "beforematch", que abre la pregunta. Donde no se
 //   soporta, el panel queda igual cerrado (alto 0) y el texto sigue en el HTML.
-// Con "reducir movimiento" se abre sin animación.
+// Al cerrar, el atributo hidden se pone recién cuando termina la animación de cierre (0,5 s):
+// si se pusiera de inmediato, el texto desaparecería de golpe y solo se vería colapsar el espacio.
+// Con "reducir movimiento" se abre y se cierra sin animación.
+
+// Igual a duration-500 de la fila de la grilla más abajo.
+const CIERRE_MS = 500;
 
 export interface FaqAccordionItem {
     question: string;
@@ -18,19 +23,29 @@ const FaqRow: React.FC<FaqAccordionItem> = ({ question, answer }) => {
     const [open, setOpen] = useState(isAutomatedAgent);
     const panelId = useId();
     const contenido = useRef<HTMLDivElement>(null);
+    const yaMontado = useRef(false);
 
     // hidden="until-found" se pone a mano: React trata "hidden" como booleano.
     useEffect(() => {
         const el = contenido.current;
         if (!el) return;
+        const primera = !yaMontado.current;
+        yaMontado.current = true;
         if (open) {
             el.removeAttribute('hidden');
             return;
         }
-        el.setAttribute('hidden', 'until-found');
+        const ocultar = () => el.setAttribute('hidden', 'until-found');
+        const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let temporizador: number | undefined;
+        if (primera || reducir) ocultar();
+        else temporizador = window.setTimeout(ocultar, CIERRE_MS);
         const abrir = () => setOpen(true);
         el.addEventListener('beforematch', abrir);
-        return () => el.removeEventListener('beforematch', abrir);
+        return () => {
+            window.clearTimeout(temporizador);
+            el.removeEventListener('beforematch', abrir);
+        };
     }, [open]);
 
     return (
