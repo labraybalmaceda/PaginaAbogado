@@ -98,7 +98,6 @@ const TEXTOS = {
         continuar: 'Continuar',
         procesando: 'Procesando...',
         enviar: 'Enviar consulta',
-        pie1: 'Respuesta en 24 horas.',
         errores: {
             nombreRequerido: 'El nombre es requerido.',
             maximo: (n: number) => `Máximo ${n} caracteres.`,
@@ -157,7 +156,6 @@ const TEXTOS = {
         continuar: 'Continue',
         procesando: 'Sending...',
         enviar: 'Send inquiry',
-        pie1: 'Reply within 24 hours.',
         errores: {
             nombreRequerido: 'Name is required.',
             maximo: (n: number) => `Maximum ${n} characters.`,
@@ -599,9 +597,6 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                             </button>
                         </div>
 
-                        <p className="mt-6 text-center text-[11px] text-gray-400 font-bold uppercase tracking-[0.2em]">
-                            {t.pie1}
-                        </p>
                     </form>
                 </div>
             </div>
