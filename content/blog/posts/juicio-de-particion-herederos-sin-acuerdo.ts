@@ -41,7 +41,7 @@ const post: Post = {
         { type: 'h2', text: '3. El juez partidor: quién es y cómo se designa' },
         {
             type: 'p',
-            text: 'La partición es materia de arbitraje forzoso: si los herederos no la hacen por sí mismos, la resuelve un árbitro llamado juez partidor. (art. 227 N° 2 del Código Orgánico de Tribunales y art. 1323 del Código Civil).',
+            text: 'La partición es materia de arbitraje forzoso: si los herederos no la hacen por sí mismos, la resuelve un árbitro llamado juez partidor (art. 227 N° 2 del Código Orgánico de Tribunales).',
         },
         {
             type: 'p',
