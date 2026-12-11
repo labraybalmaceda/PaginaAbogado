@@ -101,7 +101,7 @@ const content = `# Labra & Balmaceda Abogados
 
 Contacto: +56 9 7764 6224 (teléfono y WhatsApp) | contacto@labraybalmaceda.cl
 Horario: lunes a viernes, de 09:00 a 19:00 (hora de Chile).
-Cobertura: Puerto Varas, Puerto Montt, Llanquihue y el resto de la Región de Los Lagos. Atención online en todo el país.
+Cobertura: Puerto Varas, Puerto Montt y el resto de la Región de Los Lagos. Atención online en todo el país.
 
 ## Áreas de práctica
 

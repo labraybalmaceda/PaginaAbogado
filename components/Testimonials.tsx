@@ -38,8 +38,8 @@ const navigateToArticle = (href: string) => {
 const cases: CaseType[] = [
     {
         title: 'Incumplimiento Contractual',
-        situation: 'Un proveedor no entregó lo pactado en un contrato comercial, o un cliente de la empresa dejó de pagar lo convenido.',
-        approach: 'Se intenta primero un acuerdo con la contraparte y, si no prospera, la demanda se prepara sobre el contrato y la prueba disponible.',
+        situation: 'Un proveedor no entregó lo pactado en un contrato, o un cliente de la empresa dejó de pagar lo convenido.',
+        approach: 'Análisis del contrato y de la prueba disponible, requerimiento formal a la contraparte y, de no obtenerse el cumplimiento, interposición de acciones judiciales.',
         links: [
             { text: 'Qué hacer ante un incumplimiento de contrato', href: '/blog/incumplimiento-de-contrato', kind: 'articulo' },
             { text: 'Cómo cobrar una factura, un pagaré o un cheque', href: '/blog/juicio-ejecutivo-cobro-de-deudas', kind: 'articulo' },
@@ -74,6 +74,19 @@ const cases: CaseType[] = [
         label: 'Corporativo',
         image: '/fondo-articulo-blog.jpg',
         imagePosition: '85% center',
+    },
+    {
+        title: 'Capacitación y Asesoría Laboral Preventiva',
+        situation: 'La empresa debe aplicar nuevas obligaciones del empleador para prevenir reclamos y fiscalizaciones.',
+        approach: 'Capacitación de introducción para gerencias, jefaturas y equipos de recursos humanos, y revisión del reglamento interno, del protocolo de prevención y de los contratos, con recomendaciones concretas para la empresa.',
+        links: [
+            { text: 'Ley Karin: obligaciones del empleador', href: '/blog/ley-karin-obligaciones-del-empleador', kind: 'articulo' },
+            { text: 'Derecho Laboral para Empresas', href: '/abogado-laboral-puerto-montt', kind: 'area' },
+        ],
+        tag: 'Laboral',
+        label: 'Derecho Laboral',
+        image: '/foto2.jpg',
+        imagePosition: '70% center',
     },
     {
         title: 'No Pago de Rentas',

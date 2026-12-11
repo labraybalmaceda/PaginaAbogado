@@ -108,6 +108,9 @@ const Seo: React.FC<SeoProps> = ({
         upsertMeta('property', 'og:url', url);
         upsertMeta('property', 'og:type', type);
         upsertMeta('property', 'og:image', image);
+        // Tarjeta para X (Twitter): sin esta etiqueta el enlace se muestra sin imagen grande.
+        // Reutiliza los og:title/description/image de arriba, no hace falta repetirlos.
+        upsertMeta('name', 'twitter:card', 'summary_large_image');
 
         // Las etiquetas de artículo solo aplican al blog: en el resto se quitan
         // para no arrastrarlas al navegar de un artículo a una página normal.

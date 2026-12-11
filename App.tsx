@@ -30,6 +30,57 @@ import EnServicePage from './components/en/EnServicePage';
 import { EN_SERVICE_ROUTES, type EnServiceKey } from './components/i18n';
 import { getPost } from './content/blog';
 
+// Nodo WebPage propio de las páginas que solo traían el grafo global (#estudio, #website).
+// Mismos @id que ya usan las páginas de servicio. Definidos fuera del componente para que
+// el objeto no cambie en cada render (Seo vuelve a inyectar el JSON-LD si cambia la referencia).
+const SITE = 'https://labraybalmaceda.cl';
+const WEBPAGE_HOME = {
+    '@context': 'https://schema.org',
+    '@graph': [{
+        '@type': 'WebPage',
+        '@id': `${SITE}/#webpage`,
+        url: `${SITE}/`,
+        name: 'Abogados en Puerto Varas y Puerto Montt | Labra & Balmaceda',
+        inLanguage: 'es-CL',
+        isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@id': `${SITE}/#estudio` },
+    }],
+};
+const WEBPAGE_EN = {
+    '@context': 'https://schema.org',
+    '@graph': [{
+        '@type': 'WebPage',
+        '@id': `${SITE}/en#webpage`,
+        url: `${SITE}/en`,
+        name: 'Lawyers in Puerto Varas and Puerto Montt, Chile | Labra & Balmaceda',
+        inLanguage: 'en',
+        isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@id': `${SITE}/#estudio` },
+    }],
+};
+const WEBPAGE_PRIVACY = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebPage',
+            '@id': `${SITE}/privacidad#webpage`,
+            url: `${SITE}/privacidad`,
+            name: 'Política de Privacidad | Labra & Balmaceda Abogados',
+            inLanguage: 'es-CL',
+            isPartOf: { '@id': `${SITE}/#website` },
+            breadcrumb: { '@id': `${SITE}/privacidad#breadcrumb` },
+        },
+        {
+            '@type': 'BreadcrumbList',
+            '@id': `${SITE}/privacidad#breadcrumb`,
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE}/` },
+                { '@type': 'ListItem', position: 2, name: 'Política de Privacidad', item: `${SITE}/privacidad` },
+            ],
+        },
+    ],
+};
+
 type Route =
     | { name: 'main' }
     | { name: 'privacy' }
@@ -135,6 +186,7 @@ const App: React.FC = () => {
             title="Política de Privacidad | Labra & Balmaceda Abogados"
             description="Política de privacidad y tratamiento de datos personales de Labra & Balmaceda Abogados."
             path="/privacidad"
+            jsonLd={WEBPAGE_PRIVACY}
         />
         <PrivacyPolicy /><CookieBanner />
     </>;
@@ -185,6 +237,7 @@ const App: React.FC = () => {
                 title="Lawyers in Puerto Varas and Puerto Montt, Chile | Labra & Balmaceda"
                 description="Labra & Balmaceda Abogados: legal counsel for companies and individuals in southern Chile. Corporate, monthly counsel, litigation, insolvency and real estate."
                 path="/en"
+                jsonLd={WEBPAGE_EN}
             />
             <Header />
             <main>
@@ -205,6 +258,7 @@ const App: React.FC = () => {
                 title="Abogados en Puerto Varas y Puerto Montt | Labra & Balmaceda"
                 description="¿Buscas abogados en Puerto Varas? Labra & Balmaceda: Derecho Civil, Familia, Arriendos y Derecho Concursal. Atendemos también en Puerto Montt y Llanquihue."
                 path="/"
+                jsonLd={WEBPAGE_HOME}
             />
             <Header />
             <main>
