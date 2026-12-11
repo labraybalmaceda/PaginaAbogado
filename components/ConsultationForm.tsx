@@ -67,7 +67,7 @@ const TEXTOS = {
             descripcion: 'Descripción del caso',
             nombre: 'Nombre completo',
             email: 'Email',
-            telefono: 'Teléfono / WhatsApp',
+            telefono: 'Teléfono',
             consentimiento: 'Política de Privacidad',
         } as { [key: string]: string },
         titulo: <>Consulta inicial</>,
@@ -86,7 +86,7 @@ const TEXTOS = {
         nombreEj: 'Nombre y Apellido',
         email: 'Email',
         emailEj: 'ejemplo@correo.com',
-        telefono: 'Teléfono / WhatsApp',
+        telefono: 'Teléfono',
         consentimientoAntes: 'He leído la ',
         privacidad: 'Política de Privacidad',
         consentimientoDespues: ' y acepto ser contactado para responder esta consulta.',
@@ -125,7 +125,7 @@ const TEXTOS = {
             descripcion: 'Description of the matter',
             nombre: 'Full name',
             email: 'Email',
-            telefono: 'Phone / WhatsApp',
+            telefono: 'Phone',
             consentimiento: 'Privacy Policy',
         } as { [key: string]: string },
         titulo: <>Initial consultation</>,
@@ -144,7 +144,7 @@ const TEXTOS = {
         nombreEj: 'First and last name',
         email: 'Email',
         emailEj: 'example@email.com',
-        telefono: 'Phone / WhatsApp',
+        telefono: 'Phone',
         consentimientoAntes: 'I have read the ',
         privacidad: 'Privacy Policy (in Spanish)',
         consentimientoDespues: ' and agree to be contacted in response to this inquiry.',
@@ -382,9 +382,6 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold">
                                 {t.paso(step + 1, STEP_FIELDS.length)}
                             </p>
-                            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-black">
-                                {t.pasos[step]}
-                            </p>
                         </div>
                         <ol className="grid grid-cols-3 gap-2" aria-label={t.pasosAria}>
                             {t.pasos.map((label, i) => {
@@ -405,9 +402,6 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                                     className="block h-full rounded-full bg-brand-gold transition-[width] duration-500 ease-out"
                                                     style={{ width: done || current ? '100%' : '0%' }}
                                                 />
-                                            </span>
-                                            <span className={`hidden sm:block mt-2 text-left text-[10px] font-bold uppercase tracking-[0.15em] ${current ? 'text-brand-black' : done ? 'text-brand-gold' : 'text-gray-300'}`}>
-                                                {label}
                                             </span>
                                         </button>
                                     </li>

@@ -33,8 +33,6 @@ const TEXTOS = {
         lugar: 'Puerto Varas y Puerto Montt, Región de Los Lagos',
         horario: 'Horario de atención',
         horas: 'Lunes a viernes: 09:00 a 19:00 hrs',
-        cobertura: 'Zonas de cobertura',
-        otras: 'y otras comunas de la Región de Los Lagos',
         areas: 'Áreas de práctica',
         publicaciones: 'Publicaciones',
         derechos: 'Todos los derechos reservados.',
@@ -47,8 +45,6 @@ const TEXTOS = {
         lugar: 'Puerto Varas and Puerto Montt, Los Lagos Region, Chile',
         horario: 'Office hours',
         horas: 'Monday to Friday: 09:00 to 19:00 (Chile time)',
-        cobertura: 'Coverage',
-        otras: 'and other towns in the Los Lagos Region',
         areas: 'Practice areas',
         publicaciones: 'Publications (in Spanish)',
         derechos: 'All rights reserved.',
@@ -145,15 +141,10 @@ const Footer: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Horario y cobertura */}
+                    {/* Horario */}
                     <div>
                         <p className={tituloColumna}>{t.horario}</p>
-                        <p className="text-sm mb-8">{t.horas}</p>
-                        <p className={tituloColumna}>{t.cobertura}</p>
-                        <p className="text-sm leading-relaxed">
-                            Puerto Varas · Puerto Montt · Llanquihue <br />
-                            <span className="text-xs opacity-70">{t.otras}</span>
-                        </p>
+                        <p className="text-sm">{t.horas}</p>
                     </div>
                 </div>
 
