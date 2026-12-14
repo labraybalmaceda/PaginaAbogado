@@ -106,14 +106,14 @@ const InmobiliarioPage: React.FC = () => {
 
             <ServiceShell title={<>Derecho Inmobiliario y Construcción</>}>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                    <p>Asesoramos a empresas, inmobiliarias, constructoras y propietarios en las distintas etapas del negocio inmobiliario: la evaluación de un terreno y el estudio de sus títulos, la compraventa, el arriendo comercial y la construcción de un proyecto.</p>
-                    <p>Una operación inmobiliaria no se agota en la firma de la escritura. La revisión de los títulos, la negociación de la promesa y la contratación de la obra suponen decisiones con efectos jurídicos y económicos de largo plazo. Por eso conviene que el abogado participe desde la planificación, cuando todavía se pueden ajustar las condiciones, y no recién cuando el contrato ya está redactado. Atendemos operaciones en Puerto Varas, Puerto Montt y el resto de la Región de Los Lagos.</p>
+                    <p>Una operación inmobiliaria se define antes de la escritura: en el estudio de los títulos del terreno, en las condiciones de la promesa y en el contrato de obra. Acompañamos cada una de esas etapas, desde la evaluación del terreno hasta la entrega del proyecto, incluidas la compraventa y el arriendo comercial.</p>
+                    <p>Cada una de esas etapas, sea la evaluación del terreno, el estudio de sus títulos, la negociación de la promesa o la contratación de la obra, supone decisiones con efectos jurídicos y económicos que se prolongan en el tiempo. Por eso la asesoría se integra al proyecto desde su planificación, cuando aún es posible sanear los títulos y ajustar las condiciones, y no se limita a revisar los documentos una vez redactados. Atendemos operaciones en Puerto Varas, Puerto Montt y la Región de Los Lagos.</p>
                 </div>
 
                 <h2 className={h2}>Materias que cubrimos</h2>
                 <div className={lista}>
                     <p>
-                        <strong>Compraventa y promesa de compraventa.</strong> Acompañamos la negociación y el cierre de promesas y compraventas de inmuebles hasta la <a href={CODIGO_CIVIL} target="_blank" rel="noopener noreferrer" className={linkClass}>escritura pública</a>: precio y forma de pago, garantías, plazos y consecuencias del incumplimiento. El objetivo es que el contrato sea sólido en lo jurídico y, a la vez, funcione en la práctica para quienes lo firman.
+                        <strong>Compraventa y promesa de compraventa.</strong> Acompañamos la negociación y el cierre de promesas y compraventas de inmuebles hasta la <a href={CODIGO_CIVIL} target="_blank" rel="noopener noreferrer" className={linkClass}>escritura pública</a>: precio y forma de pago, garantías, plazos y consecuencias del incumplimiento.
                     </p>
                     <p>
                         <strong>Estudio de títulos.</strong> Antes de comprar, prometer o recibir un inmueble en garantía, revisamos sus títulos y antecedentes para detectar gravámenes, prohibiciones, juicios u otras limitaciones que afecten la operación, y proponemos cómo sanearlos antes de la firma.
@@ -128,14 +128,8 @@ const InmobiliarioPage: React.FC = () => {
                         <strong>Regulación urbanística y uso de suelo.</strong> Asesoramos en materias de <a href={LGUC} target="_blank" rel="noopener noreferrer" className={linkClass}>regulación urbanística</a> y uso de suelo: la lectura del plano regulador aplicable, las condiciones de edificación y los permisos de la Dirección de Obras Municipales que inciden en la viabilidad de un proyecto.
                     </p>
                     <p>
-                        <strong>Litigios inmobiliarios y de construcción.</strong> Representamos a demandantes y demandados en conflictos del sector: incumplimiento de promesas, compraventas y contratos de obra, controversias entre promitente comprador y promitente vendedor, reclamos por fallas o defectos de la construcción y problemas en los títulos de dominio.
+                        <strong>Litigios inmobiliarios y de construcción.</strong> Representamos a demandantes y demandados en conflictos del sector: incumplimiento de promesas, compraventas y contratos de obra, controversias entre promitente comprador y promitente vendedor, reclamos por fallas o defectos de la construcción y problemas en los títulos de dominio. Planteado el conflicto, el trabajo comienza por el examen de los documentos firmados, la prueba disponible y los plazos en curso.
                     </p>
-                </div>
-
-                <h2 className={h2}>Cómo trabajamos</h2>
-                <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
-                    <p>El momento más útil para intervenir es antes de firmar: al evaluar el terreno, al negociar la promesa o al redactar el contrato de construcción. En esa etapa todavía se pueden sanear los títulos, ajustar las condiciones y dejar por escrito qué pasa si la otra parte no cumple.</p>
-                    <p>Si el conflicto ya existe, partimos por revisar los documentos firmados, la prueba disponible y los plazos que están corriendo.</p>
                 </div>
 
                 <h2 className={h2}>Preguntas frecuentes</h2>

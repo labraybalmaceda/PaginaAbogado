@@ -84,28 +84,28 @@ const AsesoriaEmpresasPage: React.FC = () => {
                         <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Qué incluye la asesoría mensual</h2>
                         <div className="border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2">
                             <p>
-                                <strong>Consultas legales del día a día.</strong> Las dudas se resuelven con los mismos abogados que ya conocen la empresa, sus contratos y su historia. No hace falta agendar una consulta nueva ni explicar todo desde cero cada vez.
+                                <strong>Consultas legales del día a día.</strong> Las consultas de la empresa son atendidas por los mismos abogados, que conocen su operación, sus contratos y sus antecedentes, lo que permite responder con continuidad y sin reconstruir la información en cada ocasión.
                             </p>
                             <p>
-                                <strong>Contratos y documentos.</strong> Contratos con clientes y proveedores, prestación de servicios, arriendo de local comercial, acuerdos de confidencialidad, términos y condiciones, poderes y cartas formales. Los redactamos o los revisamos antes de la firma, con atención a los plazos, las multas, las garantías y las causales de término.
+                                <strong>Contratos y documentos.</strong> Contratos con clientes y proveedores, prestación de servicios, arriendo de local comercial, acuerdos de confidencialidad, términos y condiciones, poderes y cartas formales. Deben redactarse o revisarse antes de la firma, con atención a los plazos, las multas, las garantías y las causales de término.
                             </p>
                             <p>
-                                <strong>Negociaciones y acuerdos.</strong> Cuando la empresa negocia con un cliente, un proveedor o un socio, revisamos la propuesta de la otra parte, preparamos la respuesta y dejamos redactado lo acordado, incluidos los acuerdos de pago y las transacciones.
+                                <strong>Negociaciones y acuerdos.</strong> Cuando la empresa negocia con un cliente, un proveedor o un socio, debe revisarse la propuesta de la contraparte, prepararse la respuesta y dejarse redactado lo acordado, incluidos los acuerdos de pago y las transacciones.
                             </p>
                             <p>
-                                <strong>Prevención de riesgos laborales.</strong> Contratos de trabajo y sus anexos, reglamento interno, cartas de amonestación, despidos y finiquitos. Esta materia se desarrolla en el área de <a href="/abogado-laboral-puerto-montt" onClick={goTo('/abogado-laboral-puerto-montt')} className={linkClass}>Derecho Laboral para empresas</a>.
+                                <strong>Prevención de riesgos laborales.</strong> Contratos de trabajo y sus anexos, reglamento interno, cartas de amonestación, despidos y finiquitos. Esta materia se desarrolla en el área de <a href="/abogado-laboral-puerto-montt" onClick={goTo('/abogado-laboral-puerto-montt')} className={linkClass}>Derecho Laboral Corporativo</a>.
                             </p>
                             <p>
-                                <strong>Riesgos tributarios.</strong> Revisamos las consecuencias legales de las decisiones con efecto tributario, como los retiros de los socios, los contratos entre empresas relacionadas o la estructura de la sociedad, y las notificaciones del Servicio de Impuestos Internos.
+                                <strong>Riesgos tributarios.</strong> Deben revisarse las consecuencias legales de las decisiones con efecto tributario, como los retiros de los socios, los contratos entre empresas relacionadas o la estructura de la sociedad, y las notificaciones del Servicio de Impuestos Internos.
                             </p>
                             <p>
                                 <strong>Gestión societaria.</strong> Modificaciones de estatutos, entrada y salida de socios, poderes y actas de juntas de accionistas y de directorio. La constitución de sociedades y los pactos de accionistas: <a href="/abogado-corporativo-puerto-montt" onClick={goTo('/abogado-corporativo-puerto-montt')} className={linkClass}>Derecho Corporativo</a>.
                             </p>
                             <p>
-                                <strong>Cobro de créditos de la empresa.</strong> Cartas de cobro y negociación con los clientes que no pagan facturas, pagarés u otras deudas, antes de llegar a juicio. Si con eso no pagan, cobramos en tribunales, por medio de un <a href="/blog/juicio-ejecutivo-cobro-de-deudas" onClick={goTo('/blog/juicio-ejecutivo-cobro-de-deudas')} className={linkClass}>juicio ejecutivo</a>.
+                                <strong>Cobro de créditos de la empresa.</strong> Cartas de cobro y negociación con los clientes que no pagan facturas, pagarés u otras deudas, antes de llegar a juicio. De no mediar pago, el cobro se persigue en tribunales por medio de un <a href="/blog/juicio-ejecutivo-cobro-de-deudas" onClick={goTo('/blog/juicio-ejecutivo-cobro-de-deudas')} className={linkClass}>juicio ejecutivo</a>.
                             </p>
                             <p>
-                                <strong>Demandas y fiscalizaciones a tiempo.</strong> Cuando llega una demanda, una notificación judicial o una citación de la Inspección del Trabajo o del Servicio de Impuestos Internos, la revisamos apenas llega, para que los plazos no corran sin respuesta.
+                                <strong>Demandas y fiscalizaciones a tiempo.</strong> Toda demanda, notificación judicial o citación de la Inspección del Trabajo o del Servicio de Impuestos Internos debe revisarse apenas se recibe, para que los plazos no corran sin respuesta.
                             </p>
                         </div>
 

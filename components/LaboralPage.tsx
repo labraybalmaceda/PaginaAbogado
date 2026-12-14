@@ -23,6 +23,8 @@ import { navigateTo } from './blogUtils';
 // permanente o por asunto, reorganizaciones (art. 4 inc. 2), Ley Karin con la investigación interna
 // (arts. 211-A y 211-C), políticas y controles internos, capacitación, y prácticas desleales en la
 // negociación colectiva (arts. 403 y 407). Verificado en mentat-local el 28-11-2026.
+// 2026-12-14 (pedido de Renato): se quita el rótulo «Materias para el empleador» y la repetición entre la lista
+// de materias y la revisión preventiva; mismas instituciones y mismos entregables.
 // Si cambia esta página, cambiar también la entrada 'labor' de content/en/services.ts.
 
 const PATH = '/abogado-laboral-puerto-montt';
@@ -85,22 +87,19 @@ const LaboralPage: React.FC = () => {
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Derecho Laboral para Empresas</>}>
+            <ServiceShell title={<>Derecho Laboral Corporativo</>}>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                    <p>Asesoramos al empleador, en forma permanente o puntual, en las materias laborales de la empresa: los documentos que regulan la relación con los trabajadores, el cumplimiento de las obligaciones legales y la defensa ante la Dirección del Trabajo y los tribunales.</p>
-                    <p>El trabajo parte por la revisión de los contratos, el reglamento interno y los registros de la empresa, contrastados con la normativa vigente. Cuando existe un reclamo, una fiscalización o una demanda, la defensa se prepara sobre esa misma documentación.</p>
+                    <p>Cada decisión de la empresa sobre sus trabajadores, sea un despido, un cambio de turnos, una reestructuración o la respuesta a una denuncia, tiene un costo que suele conocerse después: indemnizaciones, multas, juicios. Asesoramos esas decisiones antes de que se tomen, en forma permanente o por asunto, y defendemos a la empresa cuando ya hay una fiscalización o una demanda.</p>
+                    <p>El trabajo parte por los documentos: contratos, reglamento interno, registros de asistencia y liquidaciones, contrastados con la normativa vigente. Esa misma base sirve para la defensa si el conflicto llega, porque es lo que se exhibe ante la Inspección del Trabajo y ante el tribunal.</p>
                 </div>
 
-                <h2 className={h2}>Materias para el empleador</h2>
+                <h2 className={h2}>Materias que cubrimos</h2>
                 <div className={lista}>
                     <p>
-                        <strong>Contratos de trabajo y reglamentos internos.</strong> Redacción y revisión de contratos y anexos según el cargo y la modalidad de trabajo, y elaboración o actualización del reglamento interno de orden, higiene y seguridad.
+                        <strong>Contratos, jornada y reglamento interno.</strong> Redacción y revisión de contratos y anexos según el cargo y la modalidad de trabajo; organización de turnos, horarios y horas extraordinarias, y revisión del sistema de registro de asistencia, incluidos los ajustes que exige la reducción gradual de la jornada; y elaboración o actualización del reglamento interno de orden, higiene y seguridad. Sobre la jornada puede consultarse la publicación {link('/blog/jornada-de-40-horas-empleador', 'Jornada de 40 horas: obligaciones del empleador')}.
                     </p>
                     <p>
-                        <strong>Jornada y control de asistencia.</strong> Organización de turnos, horarios y horas extraordinarias, y revisión del sistema de registro de asistencia, incluidos los ajustes que exige la reducción gradual de la jornada. Sobre este punto puede consultarse la publicación {link('/blog/jornada-de-40-horas-empleador', 'Jornada de 40 horas: obligaciones del empleador')}.
-                    </p>
-                    <p>
-                        <strong>Desvinculaciones y reorganizaciones.</strong> Análisis de la causal que corresponde invocar, redacción de la carta de aviso, cálculo de indemnizaciones y demás pagos pendientes, y redacción del finiquito. En una fusión, una división, un cambio de dueño u otra reorganización de la empresa, análisis de sus efectos en los contratos y en los derechos de los trabajadores.
+                        <strong>Desvinculaciones y reorganizaciones.</strong> Análisis de la causal que corresponde invocar, carta de aviso, cálculo de indemnizaciones y demás pagos pendientes, y finiquito, con la verificación previa del pago de cotizaciones. En una fusión, una división, un cambio de dueño u otra reorganización de la empresa, análisis de sus efectos en los contratos y en los derechos de los trabajadores.
                     </p>
                     <p>
                         <strong>Acoso laboral, acoso sexual y violencia en el trabajo (Ley Karin).</strong> Diseño o revisión del protocolo de prevención y del procedimiento de denuncia. Recibida una denuncia, asesoría en las medidas de resguardo, en la elección entre la investigación interna y la remisión de los antecedentes a la Inspección del Trabajo, y en la investigación interna hasta sus conclusiones. Las obligaciones de la empresa se explican en {link('/blog/ley-karin-obligaciones-del-empleador', 'Ley Karin: obligaciones del empleador')}.
@@ -112,7 +111,7 @@ const LaboralPage: React.FC = () => {
                         <strong>Fiscalizaciones y reclamos ante la Dirección del Trabajo.</strong> Asistencia al empleador durante la fiscalización, en la entrega de la documentación que requiere la Inspección del Trabajo y en los comparendos de conciliación por reclamos de trabajadores. Si se aplica una multa, la resolución se analiza para decidir, según corresponda, entre la reconsideración administrativa, la sustitución prevista para la micro y pequeña empresa o la reclamación ante el Juzgado de Letras del Trabajo.
                     </p>
                     <p>
-                        <strong>Juicios por despido y cobro de prestaciones.</strong> Representación del empleador en las demandas por despido injustificado, indebido o improcedente, por nulidad del despido fundada en cotizaciones previsionales impagas y por cobro de remuneraciones, horas extraordinarias, feriado y otras prestaciones.
+                        <strong>Demandas por despido y cobro de prestaciones.</strong> Representación del empleador en las demandas por despido injustificado, indebido o improcedente, por nulidad del despido fundada en cotizaciones previsionales impagas y por cobro de remuneraciones, horas extraordinarias, feriado y otras prestaciones.
                     </p>
                     <p>
                         <strong>Tutela de derechos fundamentales y otras acciones.</strong> Defensa del empleador en el procedimiento de tutela, en que el trabajador alega que una decisión de la empresa lesionó sus derechos fundamentales o constituyó un acto discriminatorio o una represalia. Por ese mismo procedimiento, la defensa comprende las denuncias por prácticas antisindicales o por prácticas desleales en la negociación colectiva, incluidas las que formula la Inspección del Trabajo. Abarca, además, las demandas que piden declarar la existencia de una relación laboral respecto de servicios contratados bajo otra figura.
@@ -121,24 +120,8 @@ const LaboralPage: React.FC = () => {
 
                 <h2 className={h2}>Revisión laboral preventiva</h2>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
-                    <p>La revisión laboral preventiva examina los documentos y las prácticas de la empresa en materia laboral cuando no hay un reclamo ni una fiscalización en curso. Las materias se fijan al encargarla, y lo que se entrega depende de cada una:</p>
-                </div>
-                <div className={`${lista} mt-6`}>
-                    <p>
-                        <strong>Contratación.</strong> Examen de los contratos de trabajo y sus anexos, de los servicios contratados a honorarios y de los contratos con contratistas o empresas de servicios transitorios. Se entregan, ya redactados, los anexos y las cláusulas que requieren ajuste.
-                    </p>
-                    <p>
-                        <strong>Jornada y remuneraciones.</strong> Contraste de los turnos, los pactos de horas extraordinarias y el registro de asistencia con la jornada legal vigente, y revisión de las liquidaciones de remuneraciones y del pago de cotizaciones. Se entrega un informe escrito que vincula cada diferencia con la obligación legal que la origina.
-                    </p>
-                    <p>
-                        <strong>Normas y políticas internas.</strong> Revisión del reglamento interno de orden, higiene y seguridad, del protocolo de la Ley Karin, de las políticas laborales de la empresa y de sus controles para prevenir infracciones. Se entregan esos textos con las modificaciones que corresponden y se redactan las políticas que falten.
-                    </p>
-                    <p>
-                        <strong>Término de contratos.</strong> Análisis de los modelos de carta de aviso y de finiquito que usa la empresa, y de la verificación del pago de cotizaciones antes de cada despido. Se entregan los modelos ajustados.
-                    </p>
-                </div>
-                <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 mt-6">
-                    <p>Con la revisión o por separado, el estudio imparte capacitaciones a gerencias y equipos de recursos humanos sobre las obligaciones laborales del empleador, entre ellas las de la Ley Karin.</p>
+                    <p>Cuando no hay reclamo ni fiscalización en curso, la empresa puede encargar una revisión de sus documentos y prácticas laborales. Las materias se fijan al encargarla: contratos y anexos, servicios contratados a honorarios y contratos con contratistas o empresas de servicios transitorios; turnos, pactos de horas extraordinarias y registro de asistencia frente a la jornada legal vigente; liquidaciones de remuneraciones y pago de cotizaciones; reglamento interno, protocolo de la Ley Karin y demás políticas y controles internos; y los modelos de carta de aviso y de finiquito.</p>
+                    <p>En contratación, normas internas y término de contratos se entregan ya redactados los anexos, textos y modelos que requieren ajuste, y se redactan las políticas que falten. En jornada y remuneraciones se entrega un informe escrito que vincula cada diferencia con la obligación legal que la origina. Con la revisión o por separado, el estudio imparte capacitaciones a gerencias y equipos de recursos humanos sobre las obligaciones laborales del empleador, entre ellas las de la Ley Karin.</p>
                 </div>
 
                 <h2 className={h2}>Servicios relacionados</h2>
