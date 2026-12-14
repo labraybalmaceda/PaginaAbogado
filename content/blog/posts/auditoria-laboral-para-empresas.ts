@@ -20,7 +20,7 @@ const post: Post = {
         { type: 'h2', text: '1. Qué es una auditoría laboral' },
         {
             type: 'p',
-            text: 'Es una revisión de los documentos y las prácticas laborales de la empresa, realizada por iniciativa de esta y asesorada por un abogado, que contrasta lo existente con la normativa vigente. Su resultado es la identificación de las omisiones y el orden en que conviene corregirlas.',
+            text: 'Es una revisión de los documentos y las prácticas laborales de la empresa, realizada por iniciativa de esta y asesorada por un abogado, que contrasta lo existente, con la normativa vigente. Su resultado es la identificación de las omisiones y el orden en que conviene corregirlas.',
         },
         { type: 'h2', text: '2. Qué se revisa' },
         {
