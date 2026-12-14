@@ -17,10 +17,10 @@ const post: Post = {
             type: 'p',
             text: 'En una empresa que contrató personal a lo largo de los años, los documentos laborales se acumulan sin una revisión de conjunto. Los contratos quedan sin actualizar, el reglamento interno es anterior a las últimas reformas y las cotizaciones se pagan con el mismo procedimiento. Las omisiones se conocen, por regla general, cuando un trabajador reclama o la Dirección del Trabajo fiscaliza, y desde entonces la empresa ya no decide cuándo ni cómo corregirlas.',
         },
-        { type: 'h2', text: '1. Qué es una auditoría laboral y qué no es' },
+        { type: 'h2', text: '1. Qué es una auditoría laboral' },
         {
             type: 'p',
-            text: 'Es una revisión de los documentos y las prácticas laborales de la empresa, realizada por iniciativa de esta y asesorada por un abogado, que contrasta lo existente con la normativa vigente. Su resultado es la identificación de las omisiones y el orden en que conviene corregirlas.',
+            text: 'Es una revisión de los documentos y las prácticas laborales de la empresa, realizada por iniciativa de esta y asesorada por un abogado, que contrasta lo existente, con la normativa vigente. Su resultado es la identificación de las omisiones y el orden en que conviene corregirlas.',
         },
         { type: 'h2', text: '2. Qué se revisa' },
         {

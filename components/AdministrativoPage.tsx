@@ -69,29 +69,24 @@ const AdministrativoPage: React.FC = () => {
 
             <ServiceShell title={<>Derecho Administrativo y Regulatorio</>}>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                    <p>Representamos a empresas y personas ante los organismos que fiscalizan y sancionan actividades reguladas, y en los procedimientos y reclamaciones judiciales que siguen a sus decisiones. En la Región de Los Lagos, esto alcanza en particular a la acuicultura, la pesca y el uso de las aguas.</p>
+                    <p>Una denuncia o una resolución sancionatoria de un organismo fiscalizador puede traducirse en multas y medidas que afectan la operación. Intervenimos ante esos organismos y en las reclamaciones judiciales que siguen a sus decisiones; en la Región de Los Lagos, sobre todo en acuicultura, pesca y uso de las aguas.</p>
                     <p>Un procedimiento administrativo se define en buena parte en sus primeras etapas: el descargo, la prueba que se acompaña y los plazos de impugnación, que suelen ser breves. Por eso conviene que el abogado intervenga desde que se recibe la denuncia o la notificación, y no una vez que la resolución está firme.</p>
                 </div>
 
                 <h2 className={h2}>Materias que cubrimos</h2>
                 <div className={lista}>
                     <p>
-                        <strong>Pesca y acuicultura.</strong> Representamos y defendemos a empresas del sector ante denuncias y procedimientos sancionatorios por infracciones a la Ley General de Pesca y Acuicultura: análisis de los cargos, descargos, prueba y reclamaciones posteriores.
+                        <strong>Pesca y acuicultura.</strong> Defensa de empresas del sector ante denuncias y procedimientos sancionatorios por infracciones a la Ley General de Pesca y Acuicultura: análisis de los cargos, descargos, prueba y reclamaciones posteriores.
                     </p>
                     <p>
-                        <strong>Aguas.</strong> Representamos y defendemos a titulares de derechos de agua, empresas y particulares ante denuncias y procedimientos de la Dirección General de Aguas, por ejemplo por obras ejecutadas sin autorización o por incumplimiento de obligaciones de información, y en la impugnación de las multas y medidas que se apliquen.
+                        <strong>Aguas.</strong> Defensa de titulares de derechos de agua, empresas y particulares ante denuncias y procedimientos de la Dirección General de Aguas, por ejemplo por obras ejecutadas sin autorización o por incumplimiento de obligaciones de información, y en la impugnación de las multas y medidas que se apliquen.
                     </p>
                     <p>
-                        <strong>Contencioso administrativo.</strong> Impugnamos actos de la Administración ante la propia autoridad y ante los tribunales: recursos administrativos y las reclamaciones judiciales que la ley contempla en cada caso, para dejar sin efecto resoluciones que afecten a la empresa.
+                        <strong>Contencioso administrativo.</strong> Impugnación de actos de la Administración ante la propia autoridad y ante los tribunales, mediante los recursos administrativos y las reclamaciones judiciales que la ley contempla en cada caso, para dejar sin efecto resoluciones que afecten a la empresa.
                     </p>
                     <p>
-                        <strong>Mercados regulados.</strong> Representamos y defendemos a agentes de mercados regulados, como los de valores, seguros y banca, ante los organismos fiscalizadores: requerimientos de información, fiscalizaciones y procedimientos sancionatorios.
+                        <strong>Mercados regulados.</strong> Defensa de agentes de mercados regulados, como los de valores, seguros y banca, ante los organismos fiscalizadores: requerimientos de información, fiscalizaciones y procedimientos sancionatorios.
                     </p>
-                </div>
-
-                <h2 className={h2}>Cómo trabajamos</h2>
-                <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
-                    <p>Se parte por el acto o la notificación recibida, los plazos que están corriendo y la prueba disponible. Con eso se define la defensa: descargos, solicitud de medidas, recursos administrativos y, cuando corresponde, reclamación judicial.</p>
                 </div>
 
                 <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">

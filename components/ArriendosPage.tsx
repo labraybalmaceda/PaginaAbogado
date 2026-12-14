@@ -90,8 +90,8 @@ const ArriendosPage: React.FC = () => {
             <ServiceShell title={<>Arriendos</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                            <p>Asesoramos a propietarios con varias propiedades, a dueños de locales comerciales y bodegas, y a inmobiliarias. Un arrendatario que deja de pagar o que no restituye el inmueble deja un activo ocupado y sin rentas mientras el proceso judicial avanza. En Labra & Balmaceda llevamos estos casos desde la demanda hasta el lanzamiento.</p>
-                            <p>El plazo depende del tipo de conflicto. Un caso de no pago bajo la <a href={LEY_21461} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley Devuélveme mi Casa</a> puede resolverse en meses. Un juicio con más complejidad como daños al inmueble, vicios del contrato, ocupación sin título, toma más tiempo. Lo primero es saber exactamente de qué tipo de caso se trata.</p>
+                            <p>La ocupación de un inmueble sin pago de renta inmoviliza un activo mientras el proceso judicial avanza, y la pérdida se acumula cuando se trata de varias propiedades, de un local o de una bodega. En Labra & Balmaceda conducimos estos casos desde la demanda hasta el lanzamiento.</p>
+                            <p>La duración depende del tipo de conflicto. Un caso de no pago bajo la <a href={LEY_21461} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley Devuélveme mi Casa</a> puede resolverse en meses. Los juicios de mayor complejidad, como los daños al inmueble, los vicios del contrato o la ocupación sin título, toman más tiempo. La primera tarea es determinar con precisión de qué tipo de caso se trata.</p>
                         </div>
                         
                         <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Materias que cubrimos</h2>
@@ -109,7 +109,7 @@ const ArriendosPage: React.FC = () => {
                                 <strong>Defensa del arrendatario.</strong> También representamos arrendatarios cuando el contrato de arriendo tiene vicios, cuando el arrendador no cumple sus obligaciones de mantenimiento, o cuando el procedimiento de notificación fue defectuoso. Un error en la notificación puede invalidar todo el proceso.
                             </p>
                             <p>
-                                <strong>Revisión y redacción de contratos.</strong> Un contrato de arriendo bien redactado previene la mayoría de los conflictos. Revisamos contratos antes de firmar y redactamos contratos a medida, con las cláusulas de garantía, reajuste de renta y causales de término que correspondan a cada situación.
+                                <strong>Revisión y redacción de contratos.</strong> Un contrato bien redactado previene buena parte de los conflictos. Revisamos contratos antes de firmar y redactamos contratos a medida, con las cláusulas de garantía, reajuste de renta y causales de término que correspondan a cada situación.
                             </p>
                         </div>
 
