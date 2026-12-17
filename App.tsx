@@ -5,7 +5,6 @@ import BlogDestacados from './components/BlogDestacados';
 import PracticeAreas from './components/PracticeAreas';
 import Testimonials from './components/Testimonials';
 import WhyChooseUs from './components/WhyChooseUs';
-import FAQ from './components/FAQ';
 import ConsultationForm from './components/ConsultationForm';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -25,6 +24,7 @@ import AsesoriaEmpresasPage from './components/AsesoriaEmpresasPage';
 import BlogIndex from './components/BlogIndex';
 import BlogPost from './components/BlogPost';
 import NotFound from './components/NotFound';
+import NosotrosPage from './components/NosotrosPage';
 import IntroScreen, { shouldShowIntro } from './components/IntroScreen';
 import EnServicePage from './components/en/EnServicePage';
 import { EN_SERVICE_ROUTES, type EnServiceKey } from './components/i18n';
@@ -94,6 +94,7 @@ type Route =
     | { name: 'laboral' }
     | { name: 'corporativo' }
     | { name: 'asesoria' }
+    | { name: 'nosotros' }
     | { name: 'blog' }
     | { name: 'post'; slug: string }
     | { name: 'en-home' }
@@ -118,6 +119,7 @@ const resolveRoute = (pathname: string): Route => {
         case '/abogado-laboral-puerto-montt': return { name: 'laboral' };
         case '/abogado-corporativo-puerto-montt': return { name: 'corporativo' };
         case '/asesoria-legal-empresas-puerto-montt': return { name: 'asesoria' };
+        case '/nosotros': return { name: 'nosotros' };
         case '/blog': return { name: 'blog' };
         case '/en': return { name: 'en-home' };
     }
@@ -208,6 +210,7 @@ const App: React.FC = () => {
     if (route.name === 'laboral') return <><LaboralPage /><CookieBanner /></>;
     if (route.name === 'corporativo') return <><CorporativoPage /><CookieBanner /></>;
     if (route.name === 'asesoria') return <><AsesoriaEmpresasPage /><CookieBanner /></>;
+    if (route.name === 'nosotros') return <><NosotrosPage /><CookieBanner /></>;
     if (route.name === 'blog') return <><BlogIndex /><CookieBanner /></>;
     if (route.name === 'en-service') return <><EnServicePage key={route.key} serviceKey={route.key} /><CookieBanner /></>;
     if (route.name === 'post') {
@@ -266,7 +269,6 @@ const App: React.FC = () => {
                 <PracticeAreas />
                 <Testimonials />
                 <WhyChooseUs />
-                <FAQ />
                 <ConsultationForm />
             </main>
             <Footer />

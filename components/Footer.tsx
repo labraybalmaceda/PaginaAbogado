@@ -121,6 +121,11 @@ const Footer: React.FC = () => {
                             <li className="pt-3 mt-3 border-t border-white/10">
                                 <a href="/blog" className="hover:text-brand-gold transition" onClick={(e) => { e.preventDefault(); handleNavigate('/blog'); trackNavClick(conIdioma('Footer Blog', lang)); }}>{t.publicaciones}</a>
                             </li>
+                            {lang === 'es' && (
+                                <li>
+                                    <a href="/nosotros" className="hover:text-brand-gold transition" onClick={(e) => { e.preventDefault(); handleNavigate('/nosotros'); trackNavClick('Footer Nosotros'); }}>Nosotros</a>
+                                </li>
+                            )}
                         </ul>
                     </div>
 

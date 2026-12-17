@@ -76,7 +76,7 @@ const Thanks: React.FC = () => {
 
             <footer className="py-10 text-center border-t border-gray-50">
                 <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">
-                    LABRA & BALMACEDA ABOGADOS · 2026
+                    LABRA & BALMACEDA ABOGADOS, 2026
                 </p>
             </footer>
         </div>

@@ -209,7 +209,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                 <div className="flex items-center gap-1 sm:gap-4 shrink-0">
                     <nav aria-label={t.idioma} className="flex items-center text-[11px] sm:text-xs font-bold tracking-[0.2em]">
                         {enlaceIdioma('es')}
-                        <span aria-hidden="true" className="text-white/40 px-0.5">·</span>
+                        <span aria-hidden="true" className="mx-2 h-3 w-px bg-white/40" />
                         {enlaceIdioma('en')}
                     </nav>
                     {!esPortada && <button
@@ -312,7 +312,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                                 <div className="mt-auto space-y-1 text-sm">
                                     <a href="mailto:contacto@labraybalmaceda.cl" className="block font-semibold underline-offset-2 hover:underline break-all">contacto@labraybalmaceda.cl</a>
                                     <p className="text-brand-black/75">{t.horario}</p>
-                                    <p className="text-brand-black/75">Puerto Varas · Puerto Montt · Online</p>
+                                    <p className="text-brand-black/75">Puerto Varas, Puerto Montt y online</p>
                                 </div>
                             </div>
                         </nav>
