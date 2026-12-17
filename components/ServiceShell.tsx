@@ -20,7 +20,13 @@ const ServiceShell: React.FC<ServiceShellProps> = ({ title, children }) => {
             <Header />
 
             <main className="overflow-hidden">
-                <PageHero eyebrow="Puerto Varas · Puerto Montt" title={title} />
+                <PageHero title={title}>
+                    <p className="mt-4 sm:mt-5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.3em] text-brand-gold">
+                        Puerto Varas
+                        {' '}<span aria-hidden="true" className="inline-block align-middle mx-1 h-3 w-px bg-brand-gold/60" />{' '}
+                        Puerto Montt
+                    </p>
+                </PageHero>
 
                 <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20 max-w-5xl">
                     <div className="max-w-[38rem] sm:ml-12">
