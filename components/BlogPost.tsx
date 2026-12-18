@@ -88,7 +88,7 @@ const renderBlock = (block: Block, i: number) => {
                 <blockquote key={i} className="border-l border-brand-gold pl-5 sm:pl-6 my-9">
                     <p className={`font-baskerville italic ${CUERPO}`}>{block.text}</p>
                     {block.cite && (
-                        <cite className="block mt-3 text-[11px] uppercase tracking-[0.2em] text-brand-gold not-italic font-bold">
+                        <cite className="block mt-3 text-[13px] text-brand-gold not-italic font-normal">
                             {block.citeUrl ? (
                                 <a href={block.citeUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
                                     {block.cite}
@@ -103,7 +103,7 @@ const renderBlock = (block: Block, i: number) => {
         case 'summary':
             return (
                 <div key={i} className="border-l-2 border-brand-gold pl-5 sm:pl-6 my-9">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-brand-gold mb-2">En resumen</p>
+                    <p className="text-[13px] font-normal text-brand-gold mb-2">En resumen</p>
                     <p className={CUERPO}>{renderInline(block.text)}</p>
                 </div>
             );
@@ -134,7 +134,7 @@ const ConsultaCta: React.FC<{ post: Post; className: string }> = ({ post, classN
             <a
                 href="/#consulta"
                 onClick={(e) => { e.preventDefault(); navigateTo('/#consulta'); }}
-                className="flex-1 sm:flex-none text-center px-6 py-3.5 sm:px-8 text-[13px] font-bold uppercase tracking-widest rounded-md bg-brand-gold text-brand-black hover:bg-white transition-colors duration-300"
+                className="flex-1 sm:flex-none text-center px-6 py-3.5 sm:px-8 text-[13px] font-normal rounded-md bg-brand-gold text-brand-black hover:bg-white transition-colors duration-300"
             >
                 Agendar con un abogado
             </a>
@@ -142,7 +142,7 @@ const ConsultaCta: React.FC<{ post: Post; className: string }> = ({ post, classN
                 href="https://wa.me/56977646224"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 sm:flex-none px-6 py-3.5 sm:px-8 text-[13px] font-bold uppercase tracking-widest rounded-md border border-white/30 text-white hover:bg-white/10 transition-colors duration-300 flex items-center justify-center gap-2"
+                className="flex-1 sm:flex-none px-6 py-3.5 sm:px-8 text-[13px] font-normal rounded-md border border-white/30 text-white hover:bg-white/10 transition-colors duration-300 flex items-center justify-center gap-2"
                 onClick={() => {
                     if (typeof (window as any).gtag === 'function') {
                         (window as any).gtag('event', 'conversion', {

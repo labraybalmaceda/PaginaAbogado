@@ -41,15 +41,15 @@ const DOCUMENTOS = [
 const FAQS = [
     {
         question: '¿Cuánto cuesta una asesoría legal?',
-        text: 'La primera consulta se solicita mediante el formulario del sitio. En ella se revisa el caso y se informan las alternativas disponibles, los documentos necesarios y los pasos siguientes. Si usted decide continuar, se le entrega un presupuesto por escrito según la materia y el alcance del encargo, con los honorarios y los gastos asociados.',
+        text: 'La primera consulta se solicita mediante el formulario del sitio. En ella se revisa el caso y se informan las alternativas disponibles, los documentos necesarios y los pasos siguientes. Si se decide continuar, se entrega un presupuesto por escrito según la materia y el alcance del encargo, con los honorarios y los gastos asociados.',
         answer: (
             <>
                 <p className="mb-3">
                     La primera consulta se solicita mediante el{' '}
-                    <a href="/#consulta" onClick={irA('/#consulta')} className={enlace}>formulario de la portada</a>.
+                    <a href="/#consulta" onClick={irA('/#consulta')} className={enlace}>formulario siguiente</a>.
                 </p>
                 <p className="mb-3">En ella se revisa el caso y se informan las alternativas disponibles, los documentos necesarios y los pasos siguientes.</p>
-                <p>Si usted decide continuar, se le entrega un <strong>presupuesto por escrito</strong> según la materia y el alcance del encargo, con los honorarios y los gastos asociados.</p>
+                <p>Si se decide continuar, se entrega un <strong>presupuesto por escrito</strong> según la materia y el alcance del encargo, con los honorarios y los gastos asociados.</p>
             </>
         ),
     },
@@ -69,13 +69,13 @@ const FAQS = [
     },
     {
         question: '¿Cuánto tiempo puede durar un proceso judicial?',
-        text: 'Plazos referenciales, que varían según el tribunal y la tramitación. Juicios de arriendo: con procedimiento monitorio, por lo general entre 4 y 6 meses; si hay oposición o incidencias, pueden superar los 8 a 12 meses. Civil (juicio ordinario): el promedio nacional bordea los 14 a 18 meses hasta la sentencia definitiva. En la primera consulta se entrega una estimación más precisa según el caso y el tribunal competente.',
+        text: 'Plazos referenciales, que varían según el tribunal y la tramitación. Civil (juicio ordinario): el promedio nacional bordea los 14 a 18 meses hasta la sentencia definitiva. Juicios de arriendo: con procedimiento monitorio, por lo general entre 4 y 6 meses; si hay oposición o incidencias, pueden superar los 8 a 12 meses. En la primera consulta se entrega una estimación más precisa según el caso y el tribunal competente.',
         answer: (
             <>
                 <p className="mb-3">Plazos referenciales, que varían según el tribunal y la tramitación:</p>
                 <ul className="space-y-2 mb-3">
-                    <li><strong>Juicios de arriendo:</strong> con procedimiento monitorio, por lo general entre 4 y 6 meses. Si hay oposición o incidencias, pueden superar los 8 a 12 meses.</li>
                     <li><strong>Civil (juicio ordinario):</strong> el promedio nacional bordea los 14 a 18 meses hasta la sentencia definitiva.</li>
+                    <li><strong>Juicios de arriendo:</strong> con procedimiento monitorio, por lo general entre 4 y 6 meses. Si hay oposición o incidencias, pueden superar los 8 a 12 meses.</li>
                 </ul>
                 <p>En la primera consulta se entrega una estimación más precisa según el caso y el tribunal competente.</p>
             </>
@@ -133,7 +133,7 @@ const NosotrosPage: React.FC = () => (
             jsonLd={SCHEMA}
         />
 
-        <ServiceShell title={<>Nosotros</>}>
+        <ServiceShell title={<>Nosotros</>} fotoLimpia>
             <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
                 <p>
                     Labra & Balmaceda Abogados es un estudio profesional con presencia en Puerto Varas y en otras comunas de la Región de Los Lagos. Su conocimiento
@@ -148,6 +148,26 @@ const NosotrosPage: React.FC = () => (
                             {i < AREAS.length - 2 ? ', ' : i === AREAS.length - 2 ? ' y ' : '.'}
                         </React.Fragment>
                     ))}
+                </p>
+            </div>
+
+            <h2 className={h2}>Cómo trabajamos</h2>
+            <div className="border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2">
+                <p>
+                    <strong>Conocimiento local.</strong> Las causas se tramitan ante los tribunales de la Región de Los Lagos, y el estudio conoce el criterio
+                    con que resuelven y fallan. Ese conocimiento se usa para plantear la estrategia desde el primer día.
+                </p>
+                <p>
+                    <strong>Comunicación directa.</strong> Quien consulta trata directamente con el abogado que lleva su caso y es informado de cada actuación
+                    relevante. No necesita averiguar cómo va su causa: se le informa.
+                </p>
+                <p>
+                    <strong>Análisis previo.</strong> Antes de definir la estrategia se estudian los antecedentes y se exponen los riesgos y las alternativas.
+                    La decisión de litigar, negociar o no actuar la toma el cliente, con la información completa.
+                </p>
+                <p>
+                    <strong>Transparencia.</strong> Los honorarios y el alcance del encargo se acuerdan por escrito antes de iniciar el trabajo, y los gastos
+                    de terceros, como receptor judicial o notaría, se informan antes de incurrir en ellos. El cliente sabe qué paga y por qué.
                 </p>
             </div>
 

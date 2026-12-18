@@ -65,7 +65,7 @@ const CookieBanner: React.FC = () => {
             <div className="container mx-auto max-w-5xl">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-6">
                     <div className="flex-1 text-left">
-                        <h3 className="hidden md:flex text-brand-black font-bold text-sm uppercase tracking-widest mb-2 items-center gap-2">
+                        <h3 className="hidden md:flex text-brand-black font-normal text-sm mb-2 items-center gap-2">
                             {en ? 'Privacy and Cookies' : 'Privacidad y Cookies'}
                         </h3>
                         <p className="text-[11px] sm:text-sm text-gray-600 leading-snug sm:leading-relaxed">
@@ -81,13 +81,13 @@ const CookieBanner: React.FC = () => {
                     <div className="flex gap-2 sm:gap-3 shrink-0">
                         <button
                             onClick={handleRejectAll}
-                            className="flex-1 md:flex-none px-3 sm:px-6 py-2 sm:py-2.5 text-[10px] font-bold text-brand-black border border-brand-black rounded-lg hover:bg-brand-black hover:text-white transition-all uppercase tracking-widest whitespace-nowrap"
+                            className="flex-1 md:flex-none px-3 sm:px-6 py-2 sm:py-2.5 text-xs font-normal text-brand-black border border-brand-black rounded-lg hover:bg-brand-black hover:text-white transition-all whitespace-nowrap"
                         >
                             {en ? 'Necessary only' : 'Solo necesarias'}
                         </button>
                         <button
                             onClick={handleAcceptAll}
-                            className="flex-1 md:flex-none px-3 sm:px-8 py-2 sm:py-2.5 text-[10px] font-bold text-white bg-brand-gold rounded-lg hover:bg-brand-black transition-all uppercase tracking-widest shadow-lg transform hover:-translate-y-0.5 whitespace-nowrap"
+                            className="flex-1 md:flex-none px-3 sm:px-8 py-2 sm:py-2.5 text-xs font-normal text-white bg-brand-gold rounded-lg hover:bg-brand-black transition-all shadow-lg transform hover:-translate-y-0.5 whitespace-nowrap"
                         >
                             {en ? 'Accept all' : 'Aceptar todo'}
                         </button>

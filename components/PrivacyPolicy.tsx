@@ -100,7 +100,7 @@ const PrivacyPolicy: React.FC = () => {
                 </div>
 
                 <div className="mt-16 text-center">
-                    <a href="/" onClick={(e) => { e.preventDefault(); handleBack(e); }} className="inline-block px-10 py-4 bg-brand-black text-white font-bold rounded-xl hover:bg-brand-gold transition shadow-lg uppercase tracking-widest text-xs">
+                    <a href="/" onClick={(e) => { e.preventDefault(); handleBack(e); }} className="inline-block px-10 py-4 bg-brand-black text-white font-normal rounded-xl hover:bg-brand-gold transition shadow-lg text-xs">
                         Volver al Inicio
                     </a>
                 </div>

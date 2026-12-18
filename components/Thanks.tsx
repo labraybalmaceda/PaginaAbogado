@@ -39,7 +39,7 @@ const Thanks: React.FC = () => {
                             LABRA & BALMACEDA
                         </span>
                     </div>
-                    <button onClick={handleBack} className="text-xs font-bold uppercase tracking-widest text-brand-gold hover:text-brand-black transition">
+                    <button onClick={handleBack} className="text-xs font-normal text-brand-gold hover:text-brand-black transition">
                         Volver al sitio
                     </button>
                 </div>
@@ -68,7 +68,7 @@ const Thanks: React.FC = () => {
                 </div>
 
                 <div className="mt-12">
-                    <a href="/" onClick={handleBack} className="inline-block px-12 py-4 bg-brand-black text-white font-bold rounded-xl hover:bg-brand-gold transition shadow-xl uppercase tracking-widest text-sm transform hover:-translate-y-1">
+                    <a href="/" onClick={handleBack} className="inline-block px-12 py-4 bg-brand-black text-white font-normal rounded-xl hover:bg-brand-gold transition shadow-xl text-sm transform hover:-translate-y-1">
                         Volver al inicio
                     </a>
                 </div>

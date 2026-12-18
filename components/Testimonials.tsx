@@ -143,7 +143,7 @@ const CaseCard: React.FC<{ c: CaseType; isActive: boolean }> = ({ c, isActive })
 
         {/* Texto */}
         <div className="p-6 sm:p-10 flex flex-col">
-            <span className="self-start px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+            <span className="self-start px-3 py-1 rounded-none bg-brand-gold/10 text-brand-gold text-xs font-normal mb-4">
                 {c.label}
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-brand-black font-baskerville tracking-tight leading-tight mb-6">
@@ -152,11 +152,11 @@ const CaseCard: React.FC<{ c: CaseType; isActive: boolean }> = ({ c, isActive })
 
             <div className="space-y-5 mb-8">
                 <div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 block mb-1.5">Situación habitual</span>
+                    <span className="text-xs font-normal text-gray-400 block mb-1.5">Situación habitual</span>
                     <p className="text-[15px] text-gray-600 leading-relaxed">{c.situation}</p>
                 </div>
                 <div className="border-l-2 border-brand-gold pl-4">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 block mb-1.5">Cómo lo abordamos</span>
+                    <span className="text-xs font-normal text-gray-400 block mb-1.5">Cómo lo abordamos</span>
                     <p className="text-[15px] text-brand-black leading-relaxed font-medium">{c.approach}</p>
                 </div>
             </div>
@@ -175,7 +175,7 @@ const CaseCard: React.FC<{ c: CaseType; isActive: boolean }> = ({ c, isActive })
                             className="group/link flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-gray-50 hover:bg-brand-black transition-colors duration-300"
                         >
                             <span>
-                                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-brand-gold block">
+                                <span className="text-[13px] font-bold text-brand-gold block">
                                     {link.kind === 'articulo' ? 'Artículo destacado' : 'Área de práctica'}
                                 </span>
                                 <span className="text-sm font-semibold text-brand-black group-hover/link:text-white transition-colors duration-300">
@@ -292,7 +292,7 @@ const Testimonials: React.FC = () => {
                     </div>
                     <Flecha lado="der" onClick={() => go(1)} />
                 </div>
-                <p className="text-center text-xs text-gray-400 tracking-widest mt-3 tabular-nums" aria-live="polite">
+                <p className="text-center text-xs text-gray-400 mt-3 tabular-nums" aria-live="polite">
                     {String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
                 </p>
             </div>

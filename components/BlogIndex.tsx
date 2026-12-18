@@ -95,7 +95,7 @@ const BlogIndex: React.FC = () => {
     };
 
     const pillClass = (activa: boolean) =>
-        `px-4 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-widest border transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/60 ${
+        `px-4 py-2 rounded-full text-xs sm:text-sm font-normal border transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/60 ${
             activa
                 ? 'bg-brand-black border-brand-black text-white'
                 : 'bg-white border-gray-300 text-gray-600 hover:border-brand-black hover:text-brand-black'
@@ -113,17 +113,22 @@ const BlogIndex: React.FC = () => {
 
             <main className="overflow-hidden">
                 <PageHero
-                    eyebrow="Publicaciones"
-                    title="Análisis jurídico para empresas y socios."
+                    title="Publicaciones"
                     image="/fondo-articulo-blog.jpg"
                     imageClass="bg-position-[30%_center] md:bg-center"
-                >
-                    <p className="mt-5 text-[15px] sm:text-lg text-white/85 leading-relaxed">
-                        Criterios y guías de derecho corporativo, laboral, concursal e inmobiliario, para empresas y socios de la Región de Los Lagos.
-                    </p>
-                </PageHero>
+                    sinPanel
+                />
 
                 <div className="container mx-auto px-4 sm:px-6 max-w-5xl py-12 sm:py-16">
+                    <header className="mb-10 sm:mb-12 max-w-[38rem]">
+                        <h1 className="text-3xl sm:text-4xl font-bold font-baskerville tracking-tight not-italic leading-tight text-brand-black">
+                            Publicaciones
+                        </h1>
+                        <p className="mt-4 text-[15px] sm:text-base leading-[1.8] text-gray-700">
+                            Artículos y guías sobre las materias en que nos especializamos, elaborados conforme a la legislación actual y a la práctica comercial.
+                        </p>
+                    </header>
+
 
                     {posts.length === 0 ? (
                         <p className="text-gray-600 text-[15px] leading-relaxed">
@@ -154,7 +159,6 @@ const BlogIndex: React.FC = () => {
                                     value={query}
                                     onChange={(e) => setQuery(e.target.value)}
                                     maxLength={80}
-                                    placeholder="Buscar: arriendo, herencia, divorcio…"
                                     aria-label="Buscar artículos"
                                     className="w-full rounded-full bg-white border border-gray-300 pl-12 pr-5 py-3.5 text-[15px] text-brand-black placeholder:text-gray-400 focus:outline-none focus:border-brand-gold transition-colors"
                                 />
@@ -173,7 +177,7 @@ const BlogIndex: React.FC = () => {
                                         <DepthCard key={post.slug} rounded="rounded-2xl">
                                                 <article className="relative h-full bg-white rounded-2xl border border-gray-200 hover:border-gray-300 transition-colors">
                                                     <div className="flex flex-col h-full p-6 sm:p-7" style={depthLayerStyle}>
-                                                        <p className="text-[10px] uppercase tracking-widest text-brand-gold font-bold mb-3">
+                                                        <p className="text-xs text-brand-gold font-bold mb-3">
                                                             {SERVICES[post.service].label}
                                                         </p>
                                                         <h2 className="text-lg sm:text-xl font-bold font-baskerville tracking-tight mb-3 leading-snug">
@@ -188,7 +192,7 @@ const BlogIndex: React.FC = () => {
                                                         <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed mb-5 line-clamp-3">{post.excerpt}</p>
                                                         <div className="mt-auto flex items-center justify-between gap-4 text-xs">
                                                             <time dateTime={post.date} className="text-gray-400">{formatDate(post.date)}</time>
-                                                            <span aria-hidden="true" className="font-bold uppercase tracking-widest text-brand-black whitespace-nowrap">
+                                                            <span aria-hidden="true" className="font-normal text-brand-black whitespace-nowrap">
                                                                 Leer →
                                                             </span>
                                                         </div>

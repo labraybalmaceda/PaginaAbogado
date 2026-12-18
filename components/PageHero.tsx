@@ -18,6 +18,8 @@ interface PageHeroProps {
     imageClass?: string;
     /** Ancho máximo del contenedor (alinea la cabecera con el cuerpo de la página). */
     containerClass?: string;
+    /** Solo la foto, sin el panel de vidrio ni el título (el H1 va más abajo, en el cuerpo). */
+    sinPanel?: boolean;
 }
 
 const PageHero: React.FC<PageHeroProps> = ({
@@ -28,7 +30,15 @@ const PageHero: React.FC<PageHeroProps> = ({
     image = '/fotohero.webp',
     imageClass = 'bg-center md:bg-fixed',
     containerClass = 'max-w-5xl',
-}) => (
+    sinPanel = false,
+}) => sinPanel ? (
+    // Mismo degradado oscuro que la cabecera con panel; una línea dorada fina separa la foto del fondo crema.
+    <section
+        aria-hidden="true"
+        className={`relative bg-cover bg-scroll ${imageClass} h-72 sm:h-[26rem] border-b border-brand-gold`}
+        style={{ backgroundImage: `linear-gradient(to bottom, rgba(17, 17, 17, 0.62), rgba(17, 17, 17, 0.74)), url('${image}')` }}
+    />
+) : (
     <section
         className={`relative bg-cover bg-scroll ${imageClass} pt-28 pb-12 sm:pt-40 sm:pb-20`}
         style={{ backgroundImage: `linear-gradient(to bottom, rgba(17, 17, 17, 0.62), rgba(17, 17, 17, 0.74)), url('${image}')` }}
@@ -37,7 +47,7 @@ const PageHero: React.FC<PageHeroProps> = ({
             {above}
             <header className="glass-light border border-white/15 rounded-2xl px-6 py-8 sm:px-12 sm:py-12 max-w-4xl">
                 {eyebrow && (
-                    <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.3em] text-brand-gold mb-4 sm:mb-5">
+                    <p className="text-xs sm:text-[13px] font-bold text-brand-gold mb-4 sm:mb-5">
                         {eyebrow}
                     </p>
                 )}

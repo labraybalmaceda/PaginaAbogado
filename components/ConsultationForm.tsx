@@ -80,7 +80,7 @@ const TEXTOS = {
         ciudad: 'Ciudad',
         ciudadEj: 'Ej: Puerto Varas, Puerto Montt, Osorno...',
         descripcion: 'Descripción breve del caso',
-        descripcionEj: 'Indique en 4 puntos: (1) qué pasó, (2) cuándo, (3) con quién, (4) qué objetivo busca. Si tiene documentos (contrato, sentencia, mensajes), menciónelos.',
+        descripcionEj: 'Indique en 4 puntos: (1) los hechos, (2) la fecha o el período en que ocurrieron, (3) las personas o empresas involucradas, (4) el objetivo que busca. Si cuenta con documentos (contrato, sentencia, mensajes), menciónelos.',
         palabras: 'palabras',
         nombre: 'Nombre completo',
         nombreEj: 'Nombre y Apellido',
@@ -138,7 +138,7 @@ const TEXTOS = {
         ciudad: 'City',
         ciudadEj: 'E.g. Puerto Varas, Puerto Montt, Santiago...',
         descripcion: 'Brief description of the matter',
-        descripcionEj: 'In 4 points: (1) what happened, (2) when, (3) with whom, (4) what you want to achieve. If you have documents (contract, judgment, messages), please mention them.',
+        descripcionEj: 'In 4 points: (1) the facts, (2) the date or period in which they occurred, (3) the persons or companies involved, (4) the objective you seek. If you have documents (contract, judgment, messages), please mention them.',
         palabras: 'words',
         nombre: 'Full name',
         nombreEj: 'First and last name',
@@ -234,10 +234,10 @@ const validateField = (name: string, data: FormData, lang: Lang): string | null 
     }
 };
 
-const inputClass = "w-full px-5 py-4 border-2 border-gray-100 rounded-xl focus:border-brand-gold focus:ring-0 transition bg-gray-50 text-brand-black font-semibold";
-const labelClass = "block text-[11px] font-bold text-brand-black uppercase tracking-[0.2em]";
+const inputClass = "w-full px-5 py-4 border-2 border-gray-100 rounded-xl focus:border-brand-gold focus:ring-0 transition bg-gray-50 text-brand-black font-normal";
+const labelClass = "block text-[13px] font-normal text-brand-black";
 const ErrorText: React.FC<{ msg?: string }> = ({ msg }) =>
-    msg ? <p className="text-red-500 text-[10px] font-bold uppercase mt-1" role="alert">{msg}</p> : null;
+    msg ? <p className="text-red-500 text-[10px] font-normal mt-1" role="alert">{msg}</p> : null;
 
 const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
     const lang: Lang = langProp ?? 'es';
@@ -379,7 +379,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                     {/* Progreso: una barra por paso. Se puede volver a un paso ya hecho, no saltar adelante. */}
                     <div className="mb-8">
                         <div className="flex items-center justify-between mb-3">
-                            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold">
+                            <p className="text-[13px] font-normal text-brand-gold">
                                 {t.paso(step + 1, STEP_FIELDS.length)}
                             </p>
                         </div>
@@ -428,7 +428,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                                 return (
                                                     <label
                                                         key={option.value}
-                                                        className={`flex items-center justify-center text-center px-3 py-4 rounded-xl border-2 text-sm font-bold cursor-pointer transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-gold/40 ${
+                                                        className={`flex items-center justify-center text-center px-3 py-4 rounded-xl border-2 text-sm font-normal cursor-pointer transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-gold/40 ${
                                                             selected ? 'border-brand-gold bg-brand-gold/10 text-brand-black' : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-brand-gold/40'
                                                         }`}
                                                     >
@@ -448,7 +448,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     onClick={() => trackWhatsAppConversion(conIdioma('Formulario Persona', lang))}
-                                                    className="font-bold text-brand-gold underline hover:text-brand-black transition-colors"
+                                                    className="font-normal text-brand-gold underline hover:text-brand-black transition-colors"
                                                 >
                                                     WhatsApp
                                                 </a>.
@@ -464,7 +464,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                                 return (
                                                     <label
                                                         key={option.value}
-                                                        className={`flex items-center justify-center text-center px-3 py-4 rounded-xl border-2 text-sm font-bold cursor-pointer transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-gold/40 ${
+                                                        className={`flex items-center justify-center text-center px-3 py-4 rounded-xl border-2 text-sm font-normal cursor-pointer transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-gold/40 ${
                                                             selected ? 'border-brand-gold bg-brand-gold/10 text-brand-black' : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-brand-gold/40'
                                                         }`}
                                                     >
@@ -493,7 +493,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                         <div>
                                             <ErrorText msg={errors.descripcion} />
                                         </div>
-                                        <p className={`shrink-0 text-[11px] font-bold tabular-nums ${palabras > MAX_PALABRAS ? 'text-red-500' : 'text-gray-400'}`} aria-live="polite">
+                                        <p className={`shrink-0 text-[11px] font-normal tabular-nums ${palabras > MAX_PALABRAS ? 'text-red-500' : 'text-gray-400'}`} aria-live="polite">
                                             {palabras} / {MAX_PALABRAS} {t.palabras}
                                         </p>
                                     </div>
@@ -527,7 +527,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                                 {t.consentimientoAntes}<a href="/privacidad" role="button" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/privacidad'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold underline hover:text-brand-black transition-colors">{t.privacidad}</a>{t.consentimientoDespues} <span className="text-brand-gold">*</span>
                                             </label>
                                             <p className="text-[10px] text-gray-400 font-medium">{t.datos}</p>
-                                            {errors.consentimiento && <span className="block text-red-500 text-[10px] font-bold uppercase" role="alert">{errors.consentimiento}</span>}
+                                            {errors.consentimiento && <span className="block text-red-500 text-[10px] font-normal" role="alert">{errors.consentimiento}</span>}
                                         </div>
                                     </div>
                                 </>
@@ -536,7 +536,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
 
                         {Object.keys(errors).length > 0 && (
                           <div className="mt-6 bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-xl text-sm" role="alert">
-                            <strong className="font-bold">{t.revise(Object.keys(errors).length)}</strong>
+                            <strong className="font-normal">{t.revise(Object.keys(errors).length)}</strong>
                             {Object.keys(errors).map(k => t.campos[k] || k).join(', ')}.
                           </div>
                         )}
@@ -548,7 +548,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                 href="https://wa.me/56977646224"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-bold text-brand-gold underline hover:text-brand-black transition-colors"
+                                className="font-normal text-brand-gold underline hover:text-brand-black transition-colors"
                                 onClick={() => {
                                     if (typeof (window as any).gtag === 'function') {
                                         (window as any).gtag('event', 'conversion', {
@@ -570,7 +570,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                 <button
                                     type="button"
                                     onClick={() => goTo(step - 1)}
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-4 text-sm font-bold uppercase tracking-widest text-gray-500 hover:text-brand-black transition-colors cursor-pointer"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-4 text-sm font-normal text-gray-500 hover:text-brand-black transition-colors cursor-pointer"
                                 >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
                                     {t.atras}
@@ -580,7 +580,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                             <button
                                 type="submit"
                                 disabled={status === 'loading'}
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-5 text-base sm:text-lg font-bold uppercase tracking-widest rounded-xl bg-brand-black text-white hover:bg-brand-gold transition-all duration-300 shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-5 text-base sm:text-lg font-normal rounded-xl bg-brand-black text-white hover:bg-brand-gold transition-all duration-300 shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                             >
                                 {step < last ? (
                                     <>
