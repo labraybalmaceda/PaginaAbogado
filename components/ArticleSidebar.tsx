@@ -134,7 +134,7 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
                         <div className="h-0.5 bg-gray-100" role="presentation">
                             <div className="h-full bg-brand-gold" style={{ width: `${progress}%` }} />
                         </div>
-                        <p className="px-4 pt-3 pb-2 text-[10px] uppercase tracking-widest font-bold text-brand-gold">
+                        <p className="px-4 pt-3 pb-2 text-xs font-normal text-brand-gold">
                             En este artículo
                         </p>
                         <nav
@@ -162,7 +162,7 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
                         />
                     </div>
                     <div className="pt-6">
-                        <p className="text-[11px] uppercase tracking-[0.25em] font-bold text-brand-gold mb-4">
+                        <p className="text-[13px] font-normal text-brand-gold mb-4">
                             En este artículo
                         </p>
                         <nav aria-label="Índice del artículo">
@@ -179,7 +179,7 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
                             <a
                                 href="/#consulta"
                                 onClick={(e) => { e.preventDefault(); navigateTo('/#consulta'); }}
-                                className="block text-center px-4 py-3 text-[11px] font-bold uppercase tracking-widest rounded-md border border-brand-black text-brand-black hover:bg-brand-black hover:text-white transition-colors duration-300"
+                                className="block text-center px-4 py-3 text-[13px] font-normal rounded-md border border-brand-black text-brand-black hover:bg-brand-black hover:text-white transition-colors duration-300"
                             >
                                 Agendar con un abogado
                             </a>

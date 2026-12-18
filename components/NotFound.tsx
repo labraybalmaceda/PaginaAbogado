@@ -36,7 +36,7 @@ const NotFound: React.FC = () => {
             <Header variant="solid" />
 
         <main className="flex-grow container mx-auto px-4 sm:px-6 max-w-2xl pt-36 pb-20 sm:pt-44 sm:pb-28 text-center">
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-gold mb-4">
+            <p className="text-xs font-normal text-brand-gold mb-4">
                 Página no encontrada
             </p>
 
@@ -54,7 +54,7 @@ const NotFound: React.FC = () => {
                         key={l.path}
                         href={l.path}
                         onClick={(e) => { e.preventDefault(); navigateTo(l.path); }}
-                        className="px-5 py-3 rounded-xl border border-gray-200 text-xs sm:text-sm font-bold uppercase tracking-widest hover:border-brand-gold hover:text-brand-gold transition-colors"
+                        className="px-5 py-3 rounded-xl border border-gray-200 text-xs sm:text-sm font-normal hover:border-brand-gold hover:text-brand-gold transition-colors"
                     >
                         {l.label}
                     </a>

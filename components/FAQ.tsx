@@ -69,23 +69,23 @@ const FAQ: React.FC = () => {
                         <p className="mb-4">Los que se indican abajo, según la materia. Si falta alguno, en la consulta se indica cuáles reunir.</p>
                         <div className="grid sm:grid-cols-2 gap-4 text-xs">
                             <div className="bg-gray-50 p-3 rounded-lg">
-                                <p className="font-bold text-brand-black mb-1 uppercase tracking-wider">Corporativo y reestructuración</p>
+                                <p className="font-normal text-brand-black mb-1">Corporativo y reestructuración</p>
                                 <p>Escrituras y estatutos vigentes, pactos entre socios, poderes y últimos estados financieros.</p>
                             </div>
                             <div className="bg-gray-50 p-3 rounded-lg">
-                                <p className="font-bold text-brand-black mb-1 uppercase tracking-wider">Asesoría mensual y laboral</p>
+                                <p className="font-normal text-brand-black mb-1">Asesoría mensual y laboral</p>
                                 <p>Contratos de trabajo, reglamento interno, citaciones o actas de la Dirección del Trabajo y contratos por revisar.</p>
                             </div>
                             <div className="bg-gray-50 p-3 rounded-lg">
-                                <p className="font-bold text-brand-black mb-1 uppercase tracking-wider">Litigios civiles y comerciales</p>
+                                <p className="font-normal text-brand-black mb-1">Litigios civiles y comerciales</p>
                                 <p>Contratos, facturas, pagarés, cheques, correos y comprobantes de pago.</p>
                             </div>
                             <div className="bg-gray-50 p-3 rounded-lg">
-                                <p className="font-bold text-brand-black mb-1 uppercase tracking-wider">Arriendos e inmobiliario</p>
+                                <p className="font-normal text-brand-black mb-1">Arriendos e inmobiliario</p>
                                 <p>Contratos de arriendo o de construcción, títulos de dominio, certificados y comprobantes de pago.</p>
                             </div>
                             <div className="bg-gray-50 p-3 rounded-lg sm:col-span-2">
-                                <p className="font-bold text-brand-black mb-1 uppercase tracking-wider">Derecho concursal</p>
+                                <p className="font-normal text-brand-black mb-1">Derecho concursal</p>
                                 <p>Nómina de deudas y acreedores, balances, inventario de bienes y juicios o cobranzas en curso.</p>
                             </div>
                         </div>

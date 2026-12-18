@@ -107,7 +107,7 @@ const BlogDestacados: React.FC = () => {
                                         {post.excerpt}
                                     </p>
                                 </div>
-                                <span className="inline-flex self-start md:self-center shrink-0 px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-widest rounded-md border border-[#BF8F0A] text-[#BF8F0A] group-hover:bg-[#BF8F0A] group-hover:text-brand-black transition duration-300">
+                                <span className="inline-flex self-start md:self-center shrink-0 px-8 py-4 text-xs sm:text-sm font-normal rounded-md border border-[#BF8F0A] text-[#BF8F0A] group-hover:bg-[#BF8F0A] group-hover:text-brand-black transition duration-300">
                                     Leer artículo
                                 </span>
                             </a>
@@ -119,7 +119,7 @@ const BlogDestacados: React.FC = () => {
 
                 {hayVarios && (
                     <div className="flex items-center justify-between gap-4 mt-6 sm:mt-8 md:pl-[3.75rem] lg:pl-[4.75rem]">
-                        <span className="text-xs tracking-[0.2em] text-white/60 tabular-nums" aria-live="polite">
+                        <span className="text-xs text-white/60 tabular-nums" aria-live="polite">
                             {String(actual + 1).padStart(2, '0')} / {String(destacados.length).padStart(2, '0')}
                         </span>
                         <div className="flex gap-3 md:hidden">

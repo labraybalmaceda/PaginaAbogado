@@ -207,7 +207,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
 
                 {/* A la derecha: idioma, botón de consulta (PC) y el menú desplegable */}
                 <div className="flex items-center gap-1 sm:gap-4 shrink-0">
-                    <nav aria-label={t.idioma} className="flex items-center text-[11px] sm:text-xs font-bold tracking-[0.2em]">
+                    <nav aria-label={t.idioma} className="flex items-center text-sm font-normal">
                         {enlaceIdioma('es')}
                         <span aria-hidden="true" className="mx-2 h-3 w-px bg-white/40" />
                         {enlaceIdioma('en')}
@@ -215,7 +215,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                     {!esPortada && <button
                         type="button"
                         onClick={() => irAConsulta('Header CTA')}
-                        className="hidden md:inline-flex text-white bg-brand-gold hover:bg-white hover:text-brand-black px-5 py-2.5 rounded-lg transition duration-300 uppercase tracking-wider text-xs font-semibold cursor-pointer"
+                        className="hidden md:inline-flex text-white bg-brand-gold hover:bg-white hover:text-brand-black px-5 py-2.5 rounded-lg transition duration-300 text-xs font-normal cursor-pointer"
                     >
                         {t.cta}
                     </button>}
@@ -227,7 +227,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                         aria-label={isMenuOpen ? t.cerrarMenu : t.abrir}
                         className="group flex items-center gap-3 h-11 px-2.5 sm:px-3 rounded-lg text-white hover:bg-white/10 transition cursor-pointer"
                     >
-                        <span className="hidden sm:inline text-xs font-bold uppercase tracking-[0.2em]">{isMenuOpen ? t.cerrar : t.menu}</span>
+                        <span className="hidden sm:inline text-xs font-normal">{isMenuOpen ? t.cerrar : t.menu}</span>
                         <span className="relative block w-6 h-4" aria-hidden="true">
                             <span className={`absolute right-0 h-0.5 w-6 bg-current rounded-full transition-all duration-300 ${isMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45' : 'top-0.5'}`} />
                             <span className={`absolute right-0 h-0.5 bg-current rounded-full transition-all duration-300 ${isMenuOpen ? 'w-6 top-1/2 -translate-y-1/2 -rotate-45' : 'w-4 bottom-0.5 group-hover:w-6'}`} />
@@ -249,7 +249,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                         <nav aria-label={t.menuPrincipal} className="container mx-auto px-4 sm:px-6 py-4 sm:py-6 grid md:grid-cols-3 gap-3 sm:gap-4 max-h-[calc(100dvh-5rem)] overflow-y-auto md:max-h-none md:overflow-visible">
                             {/* Izquierda: Áreas de práctica */}
                             <div className={`${tarjeta} bg-white/5 text-white border-white/10`} style={retraso(0)}>
-                                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold mb-4">{t.areas}</p>
+                                <p className="text-[13px] font-normal text-brand-gold mb-4">{t.areas}</p>
                                 <ul className="space-y-1">
                                     {areas.map((a) => (
                                         <li key={a.path}>
@@ -268,7 +268,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
 
                             {/* Medio: Artículos destacados (el blog está solo en español) */}
                             <div className={`${tarjeta} bg-white/5 text-white border-white/10`} style={retraso(1)}>
-                                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-gold mb-4">{t.articulos}</p>
+                                <p className="text-[13px] font-normal text-brand-gold mb-4">{t.articulos}</p>
                                 <ul className="space-y-3 mb-4">
                                     {ARTICULOS.map((p) => (
                                         <li key={p.slug}>
@@ -286,7 +286,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                                 <a
                                     href="/blog"
                                     onClick={(e) => { e.preventDefault(); navigateTo('/blog', conIdioma('Blog', lang)); window.scrollTo(0, 0); }}
-                                    className="mt-auto inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white hover:text-brand-gold transition-colors"
+                                    className="mt-auto inline-flex items-center gap-2 text-xs font-normal text-white hover:text-brand-gold transition-colors"
                                 >
                                     {t.verTodos}
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
@@ -295,17 +295,17 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
 
                             {/* Derecha: Contacto (tarjeta de acento) */}
                             <div className={`${tarjeta} bg-brand-gold text-brand-black border-black/10`} style={retraso(2)}>
-                                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-black/70 mb-4">{t.contacto}</p>
+                                <p className="text-[13px] font-normal text-brand-black/70 mb-4">{t.contacto}</p>
                                 <button
                                     type="button"
                                     onClick={() => irAConsulta(esMovil() ? 'Mobile Menu CTA' : 'Header Menu CTA')}
-                                    className="w-full text-center bg-brand-black text-white px-4 py-3 rounded-lg font-bold hover:bg-white hover:text-brand-black transition uppercase tracking-widest text-xs cursor-pointer mb-3"
+                                    className="w-full text-center bg-brand-black text-white px-4 py-3 rounded-lg font-normal hover:bg-white hover:text-brand-black transition text-xs cursor-pointer mb-3"
                                 >
                                     {t.agendar}
                                 </button>
                                 <a
                                     href="tel:+56977646224"
-                                    className="w-full flex items-center justify-center gap-2 bg-white/90 text-brand-black px-4 py-3 rounded-lg font-bold hover:bg-white transition uppercase tracking-widest text-xs mb-4"
+                                    className="w-full flex items-center justify-center gap-2 bg-white/90 text-brand-black px-4 py-3 rounded-lg font-normal hover:bg-white transition text-xs mb-4"
                                 >
                                     {lang === 'en' ? 'Phone' : 'Teléfono'} +56 9 7764 6224
                                 </a>
