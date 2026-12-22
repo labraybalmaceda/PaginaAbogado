@@ -215,6 +215,9 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
             blocks.push({
                 '@context': 'https://schema.org',
                 '@type': 'FAQPage',
+                '@id': `${url}#faq`,
+                inLanguage: 'es-CL',
+                isPartOf: { '@id': `${url}#blogposting` },
                 mainEntity: post.faq.map((f) => ({
                     '@type': 'Question',
                     name: f.question,
