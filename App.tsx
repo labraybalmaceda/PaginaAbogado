@@ -20,7 +20,6 @@ import InmobiliarioPage from './components/InmobiliarioPage';
 import AdministrativoPage from './components/AdministrativoPage';
 import LaboralPage from './components/LaboralPage';
 import CorporativoPage from './components/CorporativoPage';
-import AsesoriaEmpresasPage from './components/AsesoriaEmpresasPage';
 import BlogIndex from './components/BlogIndex';
 import BlogPost from './components/BlogPost';
 import NotFound from './components/NotFound';
@@ -29,6 +28,7 @@ import IntroScreen, { shouldShowIntro } from './components/IntroScreen';
 import EnServicePage from './components/en/EnServicePage';
 import { EN_SERVICE_ROUTES, type EnServiceKey } from './components/i18n';
 import { getPost } from './content/blog';
+import { useInerciaScroll } from './components/useInerciaScroll';
 
 // Nodo WebPage propio de las páginas que solo traían el grafo global (#estudio, #website).
 // Mismos @id que ya usan las páginas de servicio. Definidos fuera del componente para que
@@ -93,7 +93,6 @@ type Route =
     | { name: 'administrativo' }
     | { name: 'laboral' }
     | { name: 'corporativo' }
-    | { name: 'asesoria' }
     | { name: 'nosotros' }
     | { name: 'blog' }
     | { name: 'post'; slug: string }
@@ -118,7 +117,6 @@ const resolveRoute = (pathname: string): Route => {
         case '/abogado-administrativo-puerto-montt': return { name: 'administrativo' };
         case '/abogado-laboral-puerto-montt': return { name: 'laboral' };
         case '/abogado-corporativo-puerto-montt': return { name: 'corporativo' };
-        case '/asesoria-legal-empresas-puerto-montt': return { name: 'asesoria' };
         case '/nosotros': return { name: 'nosotros' };
         case '/blog': return { name: 'blog' };
         case '/en': return { name: 'en-home' };
@@ -141,6 +139,7 @@ const resolveRoute = (pathname: string): Route => {
 };
 
 const App: React.FC = () => {
+    useInerciaScroll();
     const [route, setRoute] = useState<Route>(() => resolveRoute(window.location.pathname));
     // Pantalla de intro: se decide una sola vez, al cargar (ver IntroScreen.tsx).
     const [intro, setIntro] = useState(shouldShowIntro);
@@ -167,7 +166,7 @@ const App: React.FC = () => {
             setTimeout(() => {
                 window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
             }, 0);
-        } else if (route.name === 'main' || route.name === 'en-home') {
+        } else if (route.name === 'main' || route.name === 'en-home' || window.location.hash === '#consulta') {
             const hash = window.location.hash.substring(1);
             const scrollToHash = () => {
                 const el = document.getElementById(hash);
@@ -209,13 +208,12 @@ const App: React.FC = () => {
     if (route.name === 'administrativo') return <><AdministrativoPage /><CookieBanner /></>;
     if (route.name === 'laboral') return <><LaboralPage /><CookieBanner /></>;
     if (route.name === 'corporativo') return <><CorporativoPage /><CookieBanner /></>;
-    if (route.name === 'asesoria') return <><AsesoriaEmpresasPage /><CookieBanner /></>;
     if (route.name === 'nosotros') return <><NosotrosPage /><CookieBanner /></>;
     if (route.name === 'blog') return <><BlogIndex /><CookieBanner /></>;
     if (route.name === 'en-service') return <><EnServicePage key={route.key} serviceKey={route.key} /><CookieBanner /></>;
     if (route.name === 'post') {
         const post = getPost(route.slug);
-        if (post) return <><BlogPost post={post} /><CookieBanner /></>;
+        if (post) return <><BlogPost key={post.slug} post={post} /><CookieBanner /></>;
     }
 
     if (route.name === 'notfound') return <>
@@ -238,7 +236,7 @@ const App: React.FC = () => {
             {pantallaIntro}
             <Seo
                 title="Lawyers in Puerto Varas and Puerto Montt, Chile | Labra & Balmaceda"
-                description="Labra & Balmaceda Abogados: legal counsel for companies and individuals in southern Chile. Corporate, monthly counsel, litigation, insolvency and real estate."
+                description="Labra & Balmaceda Abogados: legal counsel for companies and individuals in southern Chile. Corporate, labor, litigation, insolvency and real estate."
                 path="/en"
                 jsonLd={WEBPAGE_EN}
             />

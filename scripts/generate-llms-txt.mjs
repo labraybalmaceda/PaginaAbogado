@@ -25,7 +25,6 @@ const SERVICES = [
     ['Derecho de Familia', '/abogado-familia-puerto-montt', 'Divorcio, pensión de alimentos y su cobro, cuidado personal y compensación económica.'],
     ['Derecho Concursal', '/abogado-insolvencia-puerto-montt', 'Reorganización y liquidación de empresas (Ley N° 20.720), procedimientos simplificados para micro y pequeñas empresas, representación de acreedores y defensa en juicios ejecutivos.'],
     ['Derecho Corporativo', '/abogado-corporativo-puerto-montt', 'Constitución y modificación de sociedades, pactos de accionistas, contratos comerciales, compraventa de empresas y conflictos entre socios.'],
-    ['Asesoría legal mensual para empresas', '/asesoria-legal-empresas-puerto-montt', 'Abogado externo para empresas y sus socios con un convenio mensual que incluye consultas permanentes, contratos, negociaciones, riesgos laborales y tributarios, gestión societaria, cobro de créditos y juicios. Atención online en todo Chile.'],
 ];
 
 // Versión en inglés (portada y 4 páginas de empresa). El blog está solo en español.
@@ -33,7 +32,6 @@ const SERVICES = [
 const SERVICES_EN = [
     ['Home (English)', '/en', 'Legal counsel for companies and individuals in southern Chile.'],
     ['Corporate Law', '/en/corporate-law', 'Incorporation and amendment of companies, shareholder agreements, commercial contracts and purchase and sale of companies.'],
-    ['Monthly Legal Counsel', '/en/monthly-legal-counsel', 'Outside lawyer for companies and their partners under a monthly agreement covering ongoing advice, contracts, labor and tax risks, collections and lawsuits.'],
     ['Civil and Commercial Litigation', '/en/litigation', 'Enforcement proceedings, inheritances and probate, precario actions and damages claims.'],
     ['Real Estate and Construction', '/en/real-estate-and-construction', 'Sales and promissory agreements, title review, commercial leases, building contracts, urban planning permits and construction litigation.'],
     ['Labor Law for Companies', '/en/labor-law', 'Employment contracts, internal regulations, Ley Karin, subcontracting, terminations, labor inspections and defense of employers in labor lawsuits.'],
@@ -97,7 +95,7 @@ const postLines = posts
 
 const content = `# Labra & Balmaceda Abogados
 
-> Estudio jurídico chileno con base en Puerto Varas. Atiende con cita previa en Puerto Varas y Puerto Montt, y de forma online en todo Chile. Áreas: Derecho Corporativo, asesoría legal mensual para empresas, Litigios Civiles y Comerciales, Derecho Concursal, Derecho Inmobiliario y Construcción, Derecho Laboral para Empresas, Arrendamientos y Derecho de Familia. Fundado por el abogado Renato Labra.
+> Estudio jurídico chileno con base en Puerto Varas. Atiende con cita previa en Puerto Varas y Puerto Montt, y de forma online en todo Chile. Áreas: Derecho Corporativo, Litigios Civiles y Comerciales, Derecho Concursal, Derecho Inmobiliario y Construcción, Derecho Laboral para Empresas, Arrendamientos y Derecho de Familia. Fundado por el abogado Renato Labra.
 
 Contacto: +56 9 7764 6224 (teléfono y WhatsApp) | contacto@labraybalmaceda.cl
 Horario: lunes a viernes, de 09:00 a 19:00 (hora de Chile).

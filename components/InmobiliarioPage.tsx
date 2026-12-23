@@ -2,7 +2,6 @@ import React from 'react';
 import ServiceShell from './ServiceShell';
 import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 import { navigateTo } from './blogUtils';
 
@@ -104,7 +103,7 @@ const InmobiliarioPage: React.FC = () => {
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Derecho Inmobiliario y Construcción</>}>
+            <ServiceShell area="Inmobiliario" title={<>Derecho Inmobiliario y Construcción</>}>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                     <p>Una operación inmobiliaria se define antes de la escritura: en el estudio de los títulos del terreno, en las condiciones de la promesa y en el contrato de obra. Acompañamos cada una de esas etapas, desde la evaluación del terreno hasta la entrega del proyecto, incluidas la compraventa y el arriendo comercial.</p>
                     <p>Cada una de esas etapas, sea la evaluación del terreno, el estudio de sus títulos, la negociación de la promesa o la contratación de la obra, supone decisiones con efectos jurídicos y económicos que se prolongan en el tiempo. Por eso la asesoría se integra al proyecto desde su planificación, cuando aún es posible sanear los títulos y ajustar las condiciones, y no se limita a revisar los documentos una vez redactados. Atendemos operaciones en Puerto Varas, Puerto Montt y la Región de Los Lagos.</p>
@@ -136,10 +135,6 @@ const InmobiliarioPage: React.FC = () => {
                 <FaqAccordion items={faqs} />
 
                 <RelatedPosts service="inmobiliario" extraSlugs={ARTICULOS_EXTRA} />
-
-                <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                    <ContactCTA source="Landing Inmobiliario" />
-                </div>
             </ServiceShell>
         </>
     );

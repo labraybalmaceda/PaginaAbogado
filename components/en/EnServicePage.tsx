@@ -1,11 +1,19 @@
 import React, { useMemo } from 'react';
 import ServiceShell from '../ServiceShell';
 import Seo from '../Seo';
-import ContactCTA from '../ContactCTA';
 import FaqAccordion from '../FaqAccordion';
 import { navigateTo } from '../blogUtils';
 import type { EnServiceKey } from '../i18n';
 import { EN_SERVICES } from '../../content/en/services';
+
+// Área que viene marcada en el formulario del final (mismos valores que en español).
+const AREA: Record<EnServiceKey, string> = {
+    corporate: 'Corporativo',
+    litigation: 'Civil',
+    insolvency: 'Insolvencia',
+    realestate: 'Inmobiliario',
+    labor: 'Laboral',
+};
 
 // Página de servicio en inglés (/en/...). El contenido está en content/en/services.ts.
 // Mismo marco que las páginas en español (ServiceShell). Sin artículos relacionados:
@@ -102,7 +110,7 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
     return (
         <>
             <Seo title={d.seoTitle} description={d.seoDescription} path={d.path} jsonLd={jsonLd} />
-            <ServiceShell title={<>{d.h1Before}{d.h1Gold}{d.h1After}</>}>
+            <ServiceShell area={AREA[serviceKey]} title={<>{d.h1Before}{d.h1Gold}{d.h1After}</>}>
                 <div className={intro}>
                     {d.intro.map((p, i) => <p key={i}>{renderLinks(p)}</p>)}
                 </div>
@@ -136,10 +144,6 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
                     Our publications are available in Spanish only.{' '}
                     <a href={d.esPath} hrefLang="es" lang="es" onClick={(e) => { e.preventDefault(); navigateTo(d.esPath); }} className="underline hover:text-brand-gold transition">Ver esta página en español</a>
                 </p>
-
-                <div className="mt-10 pt-10 border-t border-gray-200 text-center">
-                    <ContactCTA source={d.contactSource} />
-                </div>
             </ServiceShell>
         </>
     );

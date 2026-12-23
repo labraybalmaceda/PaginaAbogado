@@ -21,19 +21,16 @@ const VIDRIO_OPACO: React.CSSProperties = { backgroundColor: 'rgb(17 17 17 / 0.8
 // `track` = nombre de seguimiento de siempre; no cambiar.
 const AREAS_ES = [
     { path: '/abogado-corporativo-puerto-montt', label: 'Derecho Corporativo', track: 'Corporativo' },
-    { path: '/asesoria-legal-empresas-puerto-montt', label: 'Asesoría Mensual para Empresas', track: 'Asesoria Mensual' },
     { path: '/abogado-civil-puerto-montt', label: 'Litigios Civiles y Comerciales', track: 'Civil' },
     { path: '/abogado-insolvencia-puerto-montt', label: 'Derecho Concursal', track: 'Insolvencia' },
     { path: '/abogado-inmobiliario-puerto-montt', label: 'Inmobiliario y Construcción', track: 'Inmobiliario' },
     { path: '/abogado-administrativo-puerto-montt', label: 'Administrativo y Regulatorio', track: 'Administrativo' },
     { path: '/abogado-laboral-puerto-montt', label: 'Derecho Laboral', track: 'Laboral' },
     { path: '/abogado-arriendo-puerto-montt', label: 'Arriendos', track: 'Arriendos' },
-    { path: '/abogado-familia-puerto-montt', label: 'Derecho de Familia', track: 'Familia' },
 ];
 
 const AREAS_EN = [
     { path: '/en/corporate-law', label: 'Corporate Law', track: 'Corporativo EN' },
-    { path: '/en/monthly-legal-counsel', label: 'Monthly Legal Counsel', track: 'Asesoria Mensual EN' },
     { path: '/en/litigation', label: 'Civil and Commercial Litigation', track: 'Civil EN' },
     { path: '/en/insolvency', label: 'Insolvency Law', track: 'Insolvencia EN' },
     { path: '/en/real-estate-and-construction', label: 'Real Estate and Construction', track: 'Inmobiliario EN' },
@@ -94,8 +91,10 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
     const t = TEXTOS[lang];
     const areas = lang === 'en' ? AREAS_EN : AREAS_ES;
     // En la portada (/ y /en) la barra no lleva "Agendar Consulta": ya están el botón del hero
-    // y el formulario (decisión del 20-11). En el menú desplegable sí se mantiene.
-    const esPortada = typeof window !== 'undefined' && ['/', '/en'].includes(normalizePath(window.location.pathname));
+    // y el formulario (decisión del 20-11). Tampoco en los artículos (/blog/...), que tienen sus
+    // bandas de contacto (decisión del 22-12). En el menú desplegable sí se mantiene.
+    const ruta = typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '';
+    const sinBotonConsulta = ['/', '/en'].includes(ruta) || ruta.startsWith('/blog/');
 
     useEffect(() => {
         const handleScroll = () => setIsScrolled(window.scrollY > UMBRAL_SCROLL);
@@ -128,7 +127,9 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
     };
 
     const irAConsulta = (origen: string) => {
-        window.history.pushState({}, '', `${homeOf(lang)}#consulta`);
+        // Si la página ya tiene el formulario (servicios y portada), se baja hasta él; si no, va al de la portada.
+        const base = document.getElementById('consulta') ? window.location.pathname : homeOf(lang);
+        window.history.pushState({}, '', `${base}#consulta`);
         window.dispatchEvent(new PopStateEvent('popstate'));
         trackCTAClick(conIdioma(origen, lang));
         setIsMenuOpen(false);
@@ -212,7 +213,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                         <span aria-hidden="true" className="mx-2 h-3 w-px bg-white/40" />
                         {enlaceIdioma('en')}
                     </nav>
-                    {!esPortada && <button
+                    {!sinBotonConsulta && <button
                         type="button"
                         onClick={() => irAConsulta('Header CTA')}
                         className="hidden md:inline-flex text-white bg-brand-gold hover:bg-white hover:text-brand-black px-5 py-2.5 rounded-lg transition duration-300 text-xs font-normal cursor-pointer"

@@ -12,13 +12,13 @@
 /abogado-inmobiliario-puerto-montt  /index.html  200
 /abogado-administrativo-puerto-montt  /index.html  200
 /abogado-laboral-puerto-montt  /index.html  200
-/asesoria-legal-empresas-puerto-montt   /index.html  200
+/asesoria-legal-empresas-puerto-montt   /abogado-corporativo-puerto-montt   301!
 /gracias                            /index.html  200
 /privacidad                         /index.html  200
 /nosotros                           /index.html  200
 /en                                 /index.html  200
 /en/corporate-law                   /index.html  200
-/en/monthly-legal-counsel           /index.html  200
+/en/monthly-legal-counsel   /en/corporate-law   301!
 /en/litigation                      /index.html  200
 /en/insolvency                      /index.html  200
 /en/real-estate-and-construction    /index.html  200

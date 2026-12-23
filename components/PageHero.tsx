@@ -20,6 +20,8 @@ interface PageHeroProps {
     containerClass?: string;
     /** Solo la foto, sin el panel de vidrio ni el título (el H1 va más abajo, en el cuerpo). */
     sinPanel?: boolean;
+    /** El panel sube y aparece al cargar (clase .abre, en index.css). La foto no se anima: es lo que Google mide como carga. */
+    abre?: boolean;
 }
 
 const PageHero: React.FC<PageHeroProps> = ({
@@ -31,6 +33,7 @@ const PageHero: React.FC<PageHeroProps> = ({
     imageClass = 'bg-center md:bg-fixed',
     containerClass = 'max-w-5xl',
     sinPanel = false,
+    abre = false,
 }) => sinPanel ? (
     // Mismo degradado oscuro que la cabecera con panel; una línea dorada fina separa la foto del fondo crema.
     <section
@@ -45,7 +48,7 @@ const PageHero: React.FC<PageHeroProps> = ({
     >
         <div className={`container mx-auto px-4 sm:px-6 ${containerClass}`}>
             {above}
-            <header className="glass-light border border-white/15 rounded-2xl px-6 py-8 sm:px-12 sm:py-12 max-w-4xl">
+            <header className={`glass-light border border-white/15 rounded-2xl px-6 py-8 sm:px-12 sm:py-12 max-w-4xl ${abre ? 'abre' : ''}`}>
                 {eyebrow && (
                     <p className="text-xs sm:text-[13px] font-bold text-brand-gold mb-4 sm:mb-5">
                         {eyebrow}

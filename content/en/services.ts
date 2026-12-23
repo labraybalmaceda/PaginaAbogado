@@ -69,7 +69,6 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         contactSource: 'Landing Corporativo EN',
         intro: [
             'An inadequate corporate structure generates significant costs at later stages. The legal form chosen to incorporate a company, what the bylaws say and what was left unwritten in the partners’ agreement determine what happens when an investor comes in, when a partner wants to leave or when the business comes to a standstill. We advise companies and entrepreneurs in Puerto Varas, Puerto Montt and the rest of the Los Lagos Region from incorporation to sale.',
-            'For companies that need a lawyer on an ongoing basis, and not just for a one-off matter, we offer [monthly legal counsel for companies](/en/monthly-legal-counsel).',
         ],
         sectionsTitle: 'Matters we cover',
         sections: [
@@ -102,66 +101,6 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             {
                 question: 'Do I need a lawyer to incorporate a company?',
                 answer: 'No, the law does not require one. The form of the simplified regime of Ley N° 20.659 is signed by the founder, without the involvement of a lawyer. Someone incorporating alone, with a simple line of business and no partners, probably does not need advice. If there are two or more partners, contributions of different kinds, or the expectation that an investor will come in, advice is advisable, in order to set out in writing the management, the sale of shares and the exit of a partner before signing.',
-            },
-        ],
-    },
-
-    counsel: {
-        key: 'counsel',
-        path: '/en/monthly-legal-counsel',
-        esPath: '/asesoria-legal-empresas-puerto-montt',
-        seoTitle: 'Monthly Legal Counsel for Companies in Chile | Labra & Balmaceda',
-        seoDescription: 'Outside lawyer for companies and SMEs, billed by the hour with a monthly cap: contracts, labor, tax risks and collections. Puerto Montt, Puerto Varas and all of Chile.',
-        h1Before: '',
-        h1Gold: 'Ongoing Legal Counsel',
-        h1After: ' for Companies',
-        serviceName: 'Ongoing legal counsel for companies',
-        serviceDescription: 'Outside lawyer for companies, SMEs and individuals with businesses under a monthly agreement: ongoing advice, contracts, negotiations, labor and tax risks, corporate housekeeping, collection of receivables and lawsuits. Fees by hours worked, with a monthly cap and a detailed statement every month.',
-        areaServed: [
-            { '@type': 'City', name: 'Puerto Montt' },
-            { '@type': 'City', name: 'Puerto Varas' },
-            { '@type': 'AdministrativeArea', name: 'Región de Los Lagos' },
-            { '@type': 'Country', name: 'Chile' },
-        ],
-        breadcrumbName: 'Legal counsel for companies',
-        contactSource: 'Landing Asesoría Mensual EN',
-        intro: [
-            'Ongoing legal counsel gives the company an outside lawyer who is part of its operations: one who knows the business, its contracts and its corporate structure, and who supports management decisions before they turn into a risk or a lawsuit.',
-            'We advise companies and their partners in Puerto Montt, Puerto Varas and the Los Lagos Region on contracting with customers and suppliers, relations with their employees, inspections by the authorities and the disputes that arise in the course of their business. The agreement covers all of the company’s legal work: the day-to-day work and also the lawsuits and matters that come up.',
-        ],
-        sectionsTitle: 'What the monthly counsel includes',
-        sections: [
-            {
-                heading: 'Day-to-day legal questions.',
-                body: 'Questions are answered by the same lawyers who already know the company, its contracts and its history. There is no need to book a new consultation or to explain everything from scratch each time.',
-            },
-            {
-                heading: 'Contracts and documents.',
-                body: 'Contracts with customers and suppliers, service agreements, leases of commercial premises, confidentiality agreements, terms and conditions, powers of attorney and formal letters. We draft or review them before signing, paying attention to deadlines, penalties, guarantees and grounds for termination.',
-            },
-            {
-                heading: 'Negotiations and agreements.',
-                body: 'When the company negotiates with a customer, a supplier or a partner, we review the other party’s proposal, prepare the response and put in writing what was agreed, including payment agreements and settlements.',
-            },
-            {
-                heading: 'Labor risk prevention.',
-                body: 'Employment contracts and their annexes, internal regulations, warning letters, dismissals and settlement agreements (finiquitos).',
-            },
-            {
-                heading: 'Tax risks.',
-                body: 'We review the legal consequences of decisions with tax effects, such as partners’ withdrawals, contracts between related companies or the structure of the company, as well as notices from the Servicio de Impuestos Internos.',
-            },
-            {
-                heading: 'Corporate housekeeping.',
-                body: 'Amendments to bylaws, admission and exit of partners, powers of attorney and minutes of shareholders’ and board meetings. For the incorporation of companies and shareholder agreements, see [Corporate Law](/en/corporate-law).',
-            },
-            {
-                heading: 'Collection of company receivables.',
-                body: 'Collection letters and negotiation with customers who do not pay invoices, promissory notes or other debts, before going to court. If they still do not pay, we collect in court through a juicio ejecutivo (enforcement proceeding).',
-            },
-            {
-                heading: 'Lawsuits and inspections, on time.',
-                body: 'When a lawsuit, a court notice or a summons from the Inspección del Trabajo (Labor Inspectorate) or the Servicio de Impuestos Internos arrives, we review it as soon as it arrives, so that deadlines do not run without a response.',
             },
         ],
     },
@@ -392,7 +331,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         intro: [
             'We advise employers, on an ongoing basis or on specific matters, on the company’s labor matters: the documents that govern the relationship with employees, compliance with legal obligations and the defense before the Dirección del Trabajo (Labor Directorate) and the courts.',
             'The work starts with a review of the company’s employment contracts, internal regulations and records against the regulations in force. When a complaint, an inspection or a lawsuit arises, the defense is prepared on the basis of that same documentation.',
-            'Companies that require ongoing legal support can review the [legal counsel for companies](/en/monthly-legal-counsel) service. The company’s corporate and contractual matters are handled in the [Corporate Law](/en/corporate-law) area.',
+            'The company’s corporate and contractual matters are handled in the [Corporate Law](/en/corporate-law) area.',
         ],
         sectionsTitle: 'Matters for employers',
         sections: [

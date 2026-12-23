@@ -5,13 +5,12 @@
 
 export type Lang = 'es' | 'en';
 
-export type EnServiceKey = 'corporate' | 'counsel' | 'litigation' | 'insolvency' | 'realestate' | 'labor';
+export type EnServiceKey = 'corporate' | 'litigation' | 'insolvency' | 'realestate' | 'labor';
 
 /** Pares español ↔ inglés. Si una página no está aquí, no tiene traducción. */
 export const PAGE_PAIRS: { es: string; en: string }[] = [
     { es: '/', en: '/en' },
     { es: '/abogado-corporativo-puerto-montt', en: '/en/corporate-law' },
-    { es: '/asesoria-legal-empresas-puerto-montt', en: '/en/monthly-legal-counsel' },
     { es: '/abogado-civil-puerto-montt', en: '/en/litigation' },
     { es: '/abogado-insolvencia-puerto-montt', en: '/en/insolvency' },
     { es: '/abogado-inmobiliario-puerto-montt', en: '/en/real-estate-and-construction' },
@@ -21,7 +20,6 @@ export const PAGE_PAIRS: { es: string; en: string }[] = [
 /** Rutas en inglés de las páginas de servicio, con su clave. */
 export const EN_SERVICE_ROUTES: Record<string, EnServiceKey> = {
     '/en/corporate-law': 'corporate',
-    '/en/monthly-legal-counsel': 'counsel',
     '/en/litigation': 'litigation',
     '/en/insolvency': 'insolvency',
     '/en/real-estate-and-construction': 'realestate',

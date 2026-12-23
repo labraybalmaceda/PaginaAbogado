@@ -2,7 +2,6 @@ import React from 'react';
 import ServiceShell from './ServiceShell';
 import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 
 const LEY_18101 = 'https://www.bcn.cl/leychile/navegar?idNorma=29526';
@@ -87,7 +86,7 @@ const ArriendosPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<>Arriendos</>}>
+            <ServiceShell area="Arriendo" title={<>Arriendos</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>La ocupación de un inmueble sin pago de renta inmoviliza un activo mientras el proceso judicial avanza, y la pérdida se acumula cuando se trata de varias propiedades, de un local o de una bodega. En Labra & Balmaceda conducimos estos casos desde la demanda hasta el lanzamiento.</p>
@@ -117,10 +116,6 @@ const ArriendosPage: React.FC = () => {
                         <FaqAccordion items={faqs} />
 
                         <RelatedPosts service="arriendos" />
-
-                        <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <ContactCTA source="Landing Arriendos" />
-                        </div>
             </ServiceShell>
         </>
     );

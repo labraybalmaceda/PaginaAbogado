@@ -247,6 +247,7 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
             {/* overflow-x-clip (no hidden): así el índice lateral sigue siendo sticky. */}
             <main className="overflow-x-clip">
                 <PageHero
+                    abre
                     eyebrow={service.label}
                     title={post.title}
                     image="/fondo-articulo-blog.jpg"
@@ -285,9 +286,9 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
                     <div className="min-w-0">
                     <ArticleSidebar items={sidebarItems} articleId="articulo" variant="mobile" />
                     <article id="articulo" className="max-w-[40rem] mx-auto lg:mx-0">
-                        <ConsultaCta post={post} className="mb-12" />
+                        <ConsultaCta post={post} className="mb-12 abre abre-2" />
 
-                        <div>{post.blocks.map(renderBlock)}</div>
+                        <div className="abre abre-3">{post.blocks.map(renderBlock)}</div>
 
                         {post.faq && post.faq.length > 0 && (
                             <section className="mt-14">

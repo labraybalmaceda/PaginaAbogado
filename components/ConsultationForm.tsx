@@ -1,24 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { trackFormSubmission, trackFormSubmissionError, trackWhatsAppConversion } from '../services/tracking';
-import { conIdioma, type Lang } from './i18n';
+import type { Lang } from './i18n';
 
 // Formulario de consulta en 3 pasos con barras de progreso.
 // Hecho a mano, sin librerías (inspirado en el "Stepper" de React Bits, modo lineal:
 // no se avanza sin completar el paso). Los nombres de los campos, el envío a
 // Netlify Forms ("consulta") y el paso a /gracias son los mismos de antes.
-// Campo nuevo (19-11): `tipo_cliente` (Empresa / Persona). También está en el
-// formulario oculto de index.html: sin eso, Netlify lo descarta.
+// Todo campo que se envíe debe estar también en el formulario oculto de index.html: sin eso, Netlify
+// lo descarta. Ahí siguen `tipo_cliente` y `ciudad`, que ya no se piden (23-12): las consultas antiguas los usan.
 // La versión en inglés (/en) usa los mismos nombres y valores de campo; solo
 // cambian los textos visibles.
 
 type FormStatus = 'idle' | 'loading' | 'success' | 'error';
 
 type FormData = {
-    tipo_cliente: string;
     nombre: string;
     email: string;
     telefono: string;
-    ciudad: string;
     area: string;
     descripcion: string;
     consentimiento: boolean;
@@ -32,27 +30,20 @@ const encode = (data: { [key: string]: any }) => {
 }
 
 const STEP_FIELDS = [
-    ['tipo_cliente', 'area', 'ciudad'],
+    ['area'],
     ['descripcion'],
     ['nombre', 'email', 'telefono', 'consentimiento'],
 ] as const;
 
 // Valores fijos (son los que llegan a Netlify); la etiqueta cambia según el idioma.
-const tipoOptions = [
-    { value: 'Empresa', es: 'Empresa', en: 'Company' },
-    { value: 'Persona', es: 'Persona', en: 'Individual' },
-];
-
 const areaOptions = [
     { value: "Corporativo", es: "Corporativo", en: "Corporate" },
-    { value: "Asesoria mensual", es: "Asesoría mensual", en: "Monthly counsel" },
     { value: "Civil", es: "Litigios civiles", en: "Litigation" },
     { value: "Insolvencia", es: "Derecho Concursal", en: "Insolvency" },
     { value: "Inmobiliario", es: "Inmobiliario y Construcción", en: "Real estate & construction" },
     { value: "Administrativo", es: "Administrativo y Regulatorio", en: "Administrative & regulatory" },
     { value: "Laboral", es: "Derecho Laboral", en: "Employment law" },
     { value: "Arriendo", es: "Arriendo", en: "Leases" },
-    { value: "Familia", es: "Familia", en: "Family" },
     { value: "Otro", es: "Otro", en: "Other" },
 ];
 
@@ -61,9 +52,7 @@ const TEXTOS = {
         pasos: ['La consulta', 'El caso', 'Sus datos'],
         // Nombre visible de cada cuadro, para el aviso "Revise el cuadro…".
         campos: {
-            tipo_cliente: 'Empresa o persona',
-            area: 'Tipo de consulta',
-            ciudad: 'Ciudad',
+            area: 'Materia de la consulta',
             descripcion: 'Descripción del caso',
             nombre: 'Nombre completo',
             email: 'Email',
@@ -74,18 +63,12 @@ const TEXTOS = {
         paso: (n: number, total: number) => `Paso ${n} de ${total}`,
         pasosAria: 'Pasos del formulario',
         pasoAria: (n: number, label: string, done: boolean) => `Paso ${n}: ${label}${done ? ' (completado, volver)' : ''}`,
-        tipoPregunta: '¿La consulta es por una empresa o a título personal?',
-        personaAntes: 'Si lo prefiere, también puede escribirnos por ',
-        areaPregunta: '¿Sobre qué es su consulta?',
-        ciudad: 'Ciudad',
-        ciudadEj: 'Ej: Puerto Varas, Puerto Montt, Osorno...',
+        areaPregunta: 'Seleccione la materia de su consulta',
         descripcion: 'Descripción breve del caso',
         descripcionEj: 'Indique en 4 puntos: (1) los hechos, (2) la fecha o el período en que ocurrieron, (3) las personas o empresas involucradas, (4) el objetivo que busca. Si cuenta con documentos (contrato, sentencia, mensajes), menciónelos.',
         palabras: 'palabras',
         nombre: 'Nombre completo',
-        nombreEj: 'Nombre y Apellido',
         email: 'Email',
-        emailEj: 'ejemplo@correo.com',
         telefono: 'Teléfono',
         consentimientoAntes: 'He leído la ',
         privacidad: 'Política de Privacidad',
@@ -105,10 +88,7 @@ const TEXTOS = {
             email: 'Email inválido o requerido.',
             telefonoRequerido: 'Teléfono es requerido.',
             telefono: 'Use solo números (8 a 15 dígitos).',
-            ciudadRequerida: 'La ciudad es requerida.',
-            soloLetrasCiudad: 'Use solo letras en la ciudad.',
-            tipo: 'Indique si consulta por una empresa o a título personal.',
-            area: 'El tipo de consulta es requerido.',
+            area: 'Seleccione la materia de la consulta.',
             descripcionRequerida: 'La descripción es requerida.',
             signos: 'No se permiten los signos < > { } [ ] ` \\',
             enlaces: 'Por seguridad, no incluya enlaces.',
@@ -119,9 +99,7 @@ const TEXTOS = {
     en: {
         pasos: ['Your inquiry', 'The matter', 'Your details'],
         campos: {
-            tipo_cliente: 'Company or individual',
-            area: 'Type of inquiry',
-            ciudad: 'City',
+            area: 'Area of law',
             descripcion: 'Description of the matter',
             nombre: 'Full name',
             email: 'Email',
@@ -132,18 +110,12 @@ const TEXTOS = {
         paso: (n: number, total: number) => `Step ${n} of ${total}`,
         pasosAria: 'Form steps',
         pasoAria: (n: number, label: string, done: boolean) => `Step ${n}: ${label}${done ? ' (completed, go back)' : ''}`,
-        tipoPregunta: 'Is the inquiry on behalf of a company or in a personal capacity?',
-        personaAntes: 'If you prefer, you can also write to us on ',
-        areaPregunta: 'What is your inquiry about?',
-        ciudad: 'City',
-        ciudadEj: 'E.g. Puerto Varas, Puerto Montt, Santiago...',
+        areaPregunta: 'Select the area of law',
         descripcion: 'Brief description of the matter',
         descripcionEj: 'In 4 points: (1) the facts, (2) the date or period in which they occurred, (3) the persons or companies involved, (4) the objective you seek. If you have documents (contract, judgment, messages), please mention them.',
         palabras: 'words',
         nombre: 'Full name',
-        nombreEj: 'First and last name',
         email: 'Email',
-        emailEj: 'example@email.com',
         telefono: 'Phone',
         consentimientoAntes: 'I have read the ',
         privacidad: 'Privacy Policy (in Spanish)',
@@ -163,10 +135,7 @@ const TEXTOS = {
             email: 'Invalid or missing email.',
             telefonoRequerido: 'Phone is required.',
             telefono: 'Numbers only (8 to 15 digits).',
-            ciudadRequerida: 'City is required.',
-            soloLetrasCiudad: 'Please use letters only in the city.',
-            tipo: 'Please indicate whether the inquiry is for a company or personal.',
-            area: 'The type of inquiry is required.',
+            area: 'Please select the area of law.',
             descripcionRequerida: 'A description is required.',
             signos: 'The characters < > { } [ ] ` \\ are not allowed',
             enlaces: 'For security reasons, please do not include links.',
@@ -178,7 +147,7 @@ const TEXTOS = {
 
 // ---- Medidas básicas de seguridad ----
 // Topes de largo (también van como maxLength en cada campo).
-const LIMITES = { nombre: 80, email: 120, telefono: 20, ciudad: 60, descripcion: 2000 } as const;
+const LIMITES = { nombre: 80, email: 120, telefono: 20, descripcion: 2000 } as const;
 const MAX_PALABRAS = 300;
 const contarPalabras = (texto: string) => (texto.trim() ? texto.trim().split(/\s+/).length : 0);
 
@@ -213,12 +182,6 @@ const validateField = (name: string, data: FormData, lang: Lang): string | null 
             const digitos = data.telefono.replace(/\D/g, '').length;
             return TELEFONO.test(data.telefono) && digitos >= 8 && digitos <= 15 ? null : e.telefono;
         }
-        case 'ciudad':
-            if (!data.ciudad.trim()) return e.ciudadRequerida;
-            if (data.ciudad.length > LIMITES.ciudad) return e.maximo(LIMITES.ciudad);
-            return /^[\p{L}\p{M}' .,-]+$/u.test(data.ciudad.trim()) ? null : e.soloLetrasCiudad;
-        case 'tipo_cliente':
-            return tipoOptions.some(o => o.value === data.tipo_cliente) ? null : e.tipo;
         case 'area':
             return areaOptions.some(o => o.value === data.area) ? null : e.area;
         case 'descripcion': {
@@ -239,16 +202,22 @@ const labelClass = "block text-[13px] font-normal text-brand-black";
 const ErrorText: React.FC<{ msg?: string }> = ({ msg }) =>
     msg ? <p className="text-red-500 text-[10px] font-normal mt-1" role="alert">{msg}</p> : null;
 
-const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
+interface ConsultationFormProps {
+    lang?: Lang;
+    /** Área que viene marcada (valor de `areaOptions`); se puede cambiar. */
+    area?: string;
+    /** Color con que empieza el degradado de la foto: el del fondo de la sección anterior. */
+    fondoSuperior?: string;
+}
+
+const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, area = '', fondoSuperior = 'rgb(249, 250, 251)' }) => {
     const lang: Lang = langProp ?? 'es';
     const t = TEXTOS[lang];
     const [formData, setFormData] = useState<FormData>({
-        tipo_cliente: '',
         nombre: '',
         email: '',
         telefono: '',
-        ciudad: '',
-        area: '',
+        area,
         descripcion: '',
         consentimiento: false,
     });
@@ -300,7 +269,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
         if (primero) {
             // Lleva el cursor al primer cuadro con problema.
             window.setTimeout(() => {
-                const el = primero === 'area' || primero === 'tipo_cliente'
+                const el = primero === 'area'
                     ? document.querySelector<HTMLElement>(`#consulta input[name="${primero}"]`)
                     : document.getElementById(primero);
                 el?.focus();
@@ -334,11 +303,9 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
         }
 
         const limpio = {
-            tipo_cliente: formData.tipo_cliente,
             nombre: limpiar(formData.nombre),
             email: limpiar(formData.email),
             telefono: formData.telefono.replace(/[^+\d\s()-]/g, '').trim(),
-            ciudad: limpiar(formData.ciudad),
             area: formData.area,
             descripcion: limpiar(formData.descripcion, true),
             consentimiento: formData.consentimiento,
@@ -346,11 +313,13 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
 
         setStatus('loading');
         try {
-            await fetch("/", {
+            const respuesta = await fetch("/", {
                 method: "POST",
                 headers: { "Content-Type": "application/x-www-form-urlencoded" },
                 body: encode({ "form-name": "consulta", ...limpio })
             });
+            // fetch solo falla sin conexión: si Netlify rechaza el envío, hay que avisar y no ir a /gracias.
+            if (!respuesta.ok) throw new Error(`Netlify respondió ${respuesta.status}`);
 
             trackFormSubmission(formData);
 
@@ -365,7 +334,7 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
     };
 
     return (
-        <section id="consulta" className="py-20 sm:py-28 bg-cover bg-center overflow-hidden" style={{ backgroundImage: "linear-gradient(to bottom, rgb(249, 250, 251) 0%, rgba(17, 17, 17, 0.75) 12%, rgba(17, 17, 17, 0.8) 100%), url('/foto2.jpg')" }}>
+        <section id="consulta" className="py-20 sm:py-28 bg-cover bg-center overflow-hidden" style={{ backgroundImage: `linear-gradient(to bottom, ${fondoSuperior} 0%, rgba(17, 17, 17, 0.75) 12%, rgba(17, 17, 17, 0.8) 100%), url('/foto2.jpg')` }}>
             <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
                 <div className="bg-white p-6 sm:p-12 rounded-3xl shadow-2xl border border-gray-100 relative">
 
@@ -421,42 +390,6 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                             {step === 0 && (
                                 <>
                                     <fieldset className="space-y-3">
-                                        <legend className={`${labelClass} mb-3 leading-relaxed`}>{t.tipoPregunta} <span className="text-brand-gold">*</span></legend>
-                                        <div className="grid grid-cols-2 gap-3">
-                                            {tipoOptions.map(option => {
-                                                const selected = formData.tipo_cliente === option.value;
-                                                return (
-                                                    <label
-                                                        key={option.value}
-                                                        className={`flex items-center justify-center text-center px-3 py-4 rounded-xl border-2 text-sm font-normal cursor-pointer transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-gold/40 ${
-                                                            selected ? 'border-brand-gold bg-brand-gold/10 text-brand-black' : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-brand-gold/40'
-                                                        }`}
-                                                    >
-                                                        <input type="radio" name="tipo_cliente" value={option.value} checked={selected} onChange={handleChange} className="sr-only" />
-                                                        {option[lang]}
-                                                    </label>
-                                                );
-                                            })}
-                                        </div>
-                                        <ErrorText msg={errors.tipo_cliente} />
-                                        {/* A título personal: se ofrece también WhatsApp (no bloquea el envío). */}
-                                        {formData.tipo_cliente === 'Persona' && (
-                                            <p className="text-xs text-gray-500 font-medium">
-                                                {t.personaAntes}
-                                                <a
-                                                    href="https://wa.me/56977646224"
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    onClick={() => trackWhatsAppConversion(conIdioma('Formulario Persona', lang))}
-                                                    className="font-normal text-brand-gold underline hover:text-brand-black transition-colors"
-                                                >
-                                                    WhatsApp
-                                                </a>.
-                                            </p>
-                                        )}
-                                    </fieldset>
-
-                                    <fieldset className="space-y-3">
                                         <legend className={`${labelClass} mb-3`}>{t.areaPregunta} <span className="text-brand-gold">*</span></legend>
                                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                                             {areaOptions.map(option => {
@@ -476,12 +409,6 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                         </div>
                                         <ErrorText msg={errors.area} />
                                     </fieldset>
-
-                                    <div className="space-y-2">
-                                        <label htmlFor="ciudad" className={labelClass}>{t.ciudad} <span className="text-brand-gold">*</span></label>
-                                        <input type="text" id="ciudad" name="ciudad" value={formData.ciudad} onChange={handleChange} required maxLength={LIMITES.ciudad} autoComplete="address-level2" placeholder={t.ciudadEj} className={inputClass} />
-                                        <ErrorText msg={errors.ciudad} />
-                                    </div>
                                 </>
                             )}
 
@@ -504,18 +431,18 @@ const ConsultationForm: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                                 <>
                                     <div className="space-y-2">
                                         <label htmlFor="nombre" className={labelClass}>{t.nombre} <span className="text-brand-gold">*</span></label>
-                                        <input type="text" id="nombre" name="nombre" value={formData.nombre} onChange={handleChange} required maxLength={LIMITES.nombre} autoComplete="name" placeholder={t.nombreEj} className={inputClass} />
+                                        <input type="text" id="nombre" name="nombre" value={formData.nombre} onChange={handleChange} required maxLength={LIMITES.nombre} autoComplete="name" className={inputClass} />
                                         <ErrorText msg={errors.nombre} />
                                     </div>
                                     <div className="grid sm:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <label htmlFor="email" className={labelClass}>{t.email} <span className="text-brand-gold">*</span></label>
-                                            <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required maxLength={LIMITES.email} autoComplete="email" placeholder={t.emailEj} className={inputClass} />
+                                            <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required maxLength={LIMITES.email} autoComplete="email" className={inputClass} />
                                             <ErrorText msg={errors.email} />
                                         </div>
                                         <div className="space-y-2">
                                             <label htmlFor="telefono" className={labelClass}>{t.telefono} <span className="text-brand-gold">*</span></label>
-                                            <input type="tel" id="telefono" name="telefono" value={formData.telefono} onChange={handleChange} required maxLength={LIMITES.telefono} inputMode="tel" autoComplete="tel" placeholder="+56 9 8765 4321" className={inputClass} />
+                                            <input type="tel" id="telefono" name="telefono" value={formData.telefono} onChange={handleChange} required maxLength={LIMITES.telefono} inputMode="tel" autoComplete="tel" className={inputClass} />
                                             <ErrorText msg={errors.telefono} />
                                         </div>
                                     </div>
