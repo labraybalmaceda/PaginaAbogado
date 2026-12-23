@@ -19,7 +19,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Este artículo, revisa qué servicios regula la ley y cómo se obtiene la inscripción y la autorización. Revisa también las exigencias durante la operación y las finanzas abiertas.',
+            text: 'Este artículo revisa qué servicios regula la ley y cómo se obtiene la inscripción y la autorización. Revisa también las exigencias durante la operación y las finanzas abiertas.',
         },
         {
             type: 'h2',
