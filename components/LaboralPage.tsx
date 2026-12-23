@@ -1,7 +1,7 @@
 import React from 'react';
 import ServiceShell from './ServiceShell';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
+import RelatedPosts from './RelatedPosts';
 import { navigateTo } from './blogUtils';
 
 // Página de servicio: Derecho Laboral para Empresas (creada el 26-11-2026; ampliada el 28-11-2026).
@@ -87,7 +87,7 @@ const LaboralPage: React.FC = () => {
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Derecho Laboral Corporativo</>}>
+            <ServiceShell area="Laboral" title={<>Derecho Laboral Corporativo</>}>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                     <p>Cada decisión de la empresa sobre sus trabajadores, sea un despido, un cambio de turnos, una reestructuración o la respuesta a una denuncia, tiene un costo que suele conocerse después: indemnizaciones, multas, juicios. Asesoramos esas decisiones antes de que se tomen, en forma permanente o por asunto, y defendemos a la empresa cuando ya hay una fiscalización o una demanda.</p>
                     <p>El trabajo parte por los documentos: contratos, reglamento interno, registros de asistencia y liquidaciones, contrastados con la normativa vigente. Esa misma base sirve para la defensa si el conflicto llega, porque es lo que se exhibe ante la Inspección del Trabajo y ante el tribunal.</p>
@@ -126,12 +126,10 @@ const LaboralPage: React.FC = () => {
 
                 <h2 className={h2}>Servicios relacionados</h2>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
-                    <p>Las empresas que requieren acompañamiento jurídico continuo pueden revisar el servicio de {link('/asesoria-legal-empresas-puerto-montt', 'asesoría legal para empresas')}. Las materias societarias y contractuales de la empresa se tratan en el área de {link('/abogado-corporativo-puerto-montt', 'Derecho Corporativo')}.</p>
+                    <p>Las materias societarias y contractuales de la empresa se tratan en el área de {link('/abogado-corporativo-puerto-montt', 'Derecho Corporativo')}.</p>
                 </div>
 
-                <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                    <ContactCTA source="Landing Laboral" />
-                </div>
+                <RelatedPosts service="laboral" />
             </ServiceShell>
         </>
     );

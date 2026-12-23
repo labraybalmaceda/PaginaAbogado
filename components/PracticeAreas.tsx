@@ -98,19 +98,6 @@ const AREAS: Record<Lang, Area[]> = {
             ctaText: 'Ver Administrativo y Regulatorio',
             trackingId: 'Administrativo'
         },
-        {
-            title: 'Asesoría Mensual',
-            path: '/asesoria-legal-empresas-puerto-montt',
-            promise: 'Un abogado externo para el día a día de la empresa.',
-            services: [
-                'Consultas Legales Permanentes',
-                'Contratos, Acuerdos y Negociaciones',
-                'Asesoría en Riesgos Laborales y Tributarios',
-                'Cobro de Créditos de la Empresa: Facturas y Pagarés'
-            ],
-            ctaText: 'Ver Asesoría Mensual',
-            trackingId: 'Asesoria Mensual'
-        },
     ],
     en: [
         {
@@ -178,19 +165,6 @@ const AREAS: Record<Lang, Area[]> = {
             ctaText: 'Real Estate and Construction',
             trackingId: 'Inmobiliario EN'
         },
-        {
-            title: 'Monthly Legal Counsel',
-            path: '/en/monthly-legal-counsel',
-            promise: "An outside lawyer for the company's day-to-day affairs.",
-            services: [
-                'Ongoing Legal Advice',
-                'Contracts, Agreements and Negotiations',
-                'Advice on Labor and Tax Risks',
-                'Collection of Company Receivables: Invoices and Promissory Notes'
-            ],
-            ctaText: 'Monthly Legal Counsel',
-            trackingId: 'Asesoria Mensual EN'
-        },
     ],
 };
 
@@ -255,7 +229,7 @@ const PracticeAreas: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
                     </h2>
                 </div>
 
-                {/* 7 tarjetas en español y 6 en inglés, cada una con 4 materias: 3 columnas en PC; la última fila queda centrada. */}
+                {/* 6 tarjetas en español y 5 en inglés, cada una con 4 materias: 3 columnas en PC; la última fila queda centrada. */}
                 <div className="flex flex-wrap justify-center gap-8">
                     {areas.map((area) => (
                         <div key={area.path} className="grid w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]">

@@ -2,7 +2,6 @@ import React from 'react';
 import ServiceShell from './ServiceShell';
 import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 
 const FamiliaPage: React.FC = () => {
@@ -86,7 +85,7 @@ const FamiliaPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<>Derecho de Familia</>}>
+            <ServiceShell area="Otro" title={<>Derecho de Familia</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>
@@ -117,10 +116,6 @@ const FamiliaPage: React.FC = () => {
                         <FaqAccordion items={faqs} />
 
                         <RelatedPosts service="familia" />
-
-                        <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <ContactCTA source="Landing Familia" />
-                        </div>
             </ServiceShell>
         </>
     );

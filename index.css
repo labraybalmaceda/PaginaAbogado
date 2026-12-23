@@ -88,3 +88,51 @@
 @keyframes intro-raya-baja { from { transform: scaleX(1); } to { transform: translateY(34px) scaleX(1); } }
 @keyframes intro-monograma { to { opacity: 1; transform: translateY(-6px); } }
 @keyframes intro-salida { to { opacity: 0; visibility: hidden; } }
+
+/* Páginas de servicio (ServiceShell) en pantallas grandes: letra mayor y texto justificado.
+   Los párrafos se reconocen por su interlineado leading-[1.8], que llevan todas esas páginas y sus FAQ. */
+@media (min-width: 64rem) {
+  .cuerpo-servicio [class~="leading-[1.8]"] {
+    font-size: 1.125rem;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .cuerpo-servicio [class~="divide-y"] > p > strong:first-child {
+    font-size: 1.25rem;
+    text-align: left;
+  }
+  .cuerpo-servicio h2 {
+    font-size: 1.625rem;
+  }
+  .cuerpo-servicio h3,
+  .cuerpo-servicio h3 > button {
+    font-size: 1.1875rem;
+  }
+  .cuerpo-servicio section h3 + p {
+    font-size: 1rem;
+  }
+}
+
+/* Apertura de artículos y páginas de servicio al cargar: panel del título, recuadro y texto suben y aparecen.
+   Solo CSS. `backwards`: al terminar no deja ningún transform puesto. */
+@media (prefers-reduced-motion: no-preference) {
+  .abre { animation: abre 0.6s cubic-bezier(.165, .84, .44, 1) backwards; }
+  .abre-2 { animation-delay: 80ms; }
+  .abre-3 { animation-delay: 160ms; }
+}
+@keyframes abre { from { opacity: 0; transform: translateY(28px); } }
+
+/* Pie en cascada (Footer.tsx): cada bloque sube y aparece al recibir .pie-visto.
+   El retraso de las columnas va en el componente. */
+.pie-item {
+  --pie-y: 34px;
+  transition: opacity 0.9s cubic-bezier(.165, .84, .44, 1), transform 0.9s cubic-bezier(.165, .84, .44, 1);
+}
+.pie-logo { --pie-y: 56px; transition-duration: 1.1s; }
+.pie-legal { --pie-y: 0px; transition-delay: 420ms; }
+@media (max-width: 767px) {
+  .pie-item { --pie-y: 19px; }
+  .pie-logo { --pie-y: 32px; }
+  .pie-legal { --pie-y: 0px; }
+}
+.pie-oculto .pie-item:not(.pie-visto) { opacity: 0; transform: translateY(var(--pie-y)); }

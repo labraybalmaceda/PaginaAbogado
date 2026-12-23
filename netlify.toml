@@ -89,8 +89,9 @@
 
 [[redirects]]
   from = "/asesoria-legal-empresas-puerto-montt"
-  to = "/index.html"
-  status = 200
+  to = "/abogado-corporativo-puerto-montt"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/gracias"
@@ -119,8 +120,9 @@
 
 [[redirects]]
   from = "/en/monthly-legal-counsel"
-  to = "/index.html"
-  status = 200
+  to = "/en/corporate-law"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/en/litigation"

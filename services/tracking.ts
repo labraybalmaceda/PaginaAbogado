@@ -26,7 +26,7 @@ export const trackWhatsAppClick = (source?: string) => {
 /**
  * Clic en un enlace de WhatsApp: actualiza el consentimiento de anuncios, registra la
  * conversión de Google Ads de WhatsApp y el evento de seguimiento. Es lo que hacían
- * el botón flotante y ContactCTA; úsese en cualquier enlace nuevo a WhatsApp.
+ * el botón flotante; úsese en cualquier enlace nuevo a WhatsApp.
  */
 export const trackWhatsAppConversion = (source: string) => {
   const gtag = (window as any).gtag;

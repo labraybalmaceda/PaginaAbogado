@@ -1,25 +1,23 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { trackNavClick, trackExternalLink } from '../services/tracking';
 import { currentLang, conIdioma } from './i18n';
+import { isAutomatedAgent } from './automation';
 
 // Pie institucional: negro, con logo, áreas, contacto y horario.
 // Sin dirección (el estudio no tiene oficina física) y con las redes todavía ocultas.
 // `track` = nombre de seguimiento de siempre; no cambiar.
 const AREAS_ES = [
     { path: '/abogado-corporativo-puerto-montt', label: 'Derecho Corporativo', track: 'Footer Area Corporativo' },
-    { path: '/asesoria-legal-empresas-puerto-montt', label: 'Asesoría Mensual para Empresas', track: 'Footer Area Asesoria Mensual' },
     { path: '/abogado-civil-puerto-montt', label: 'Litigios Civiles y Comerciales', track: 'Footer Area Civil' },
     { path: '/abogado-insolvencia-puerto-montt', label: 'Derecho Concursal', track: 'Footer Area Insolvencia' },
     { path: '/abogado-inmobiliario-puerto-montt', label: 'Inmobiliario y Construcción', track: 'Footer Area Inmobiliario' },
     { path: '/abogado-administrativo-puerto-montt', label: 'Administrativo y Regulatorio', track: 'Footer Area Administrativo' },
     { path: '/abogado-laboral-puerto-montt', label: 'Derecho Laboral', track: 'Footer Area Laboral' },
     { path: '/abogado-arriendo-puerto-montt', label: 'Arriendos', track: 'Footer Area Arrendamientos' },
-    { path: '/abogado-familia-puerto-montt', label: 'Derecho de Familia', track: 'Footer Area Familia' },
 ];
 
 const AREAS_EN = [
     { path: '/en/corporate-law', label: 'Corporate Law', track: 'Footer Area Corporativo EN' },
-    { path: '/en/monthly-legal-counsel', label: 'Monthly Legal Counsel', track: 'Footer Area Asesoria Mensual EN' },
     { path: '/en/litigation', label: 'Civil and Commercial Litigation', track: 'Footer Area Civil EN' },
     { path: '/en/insolvency', label: 'Insolvency Law', track: 'Footer Area Insolvencia EN' },
     { path: '/en/real-estate-and-construction', label: 'Real Estate and Construction', track: 'Footer Area Inmobiliario EN' },
@@ -53,7 +51,33 @@ const TEXTOS = {
     },
 } as const;
 
+// Entrada en cascada (estilos .pie-* en index.css). Igual que FadeInUp: bots, prerender y navegadores
+// sin IntersectionObserver ven el pie desde el inicio; también quien pidió "reducir movimiento".
+const sinAnimacion = (): boolean =>
+    typeof IntersectionObserver === 'undefined'
+    || isAutomatedAgent()
+    || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const retrasoColumna = (i: number): React.CSSProperties => ({ transitionDelay: `${120 + i * 70}ms` });
+
 const Footer: React.FC = () => {
+    const [visible, setVisible] = useState(sinAnimacion);
+    const pie = useRef<HTMLElement>(null);
+
+    // Cada bloque aparece una vez, al asomar: en el teléfono van apilados y no caben juntos en la pantalla.
+    // La clase se agrega a mano porque el className de los bloques no cambia y React no la pisa.
+    useEffect(() => {
+        if (visible || !pie.current) return;
+        const observer = new IntersectionObserver((entries) => {
+            entries.filter((e) => e.isIntersecting).forEach((e) => {
+                e.target.classList.add('pie-visto');
+                observer.unobserve(e.target);
+            });
+        }, { rootMargin: '0px 0px -5% 0px' });
+        pie.current.querySelectorAll('.pie-item').forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, [visible]);
+
     const lang = currentLang();
     const t = TEXTOS[lang];
     const areas = lang === 'en' ? AREAS_EN : AREAS_ES;
@@ -67,11 +91,15 @@ const Footer: React.FC = () => {
     const tituloColumna = 'text-[11px] font-bold mb-5 text-white uppercase tracking-[0.25em]';
 
     return (
-        <footer className="bg-brand-black text-gray-400 pt-16 sm:pt-20 pb-12 border-t border-white/10 font-sans">
+        <footer
+            ref={pie}
+            onFocus={() => setVisible(true)}
+            className={`bg-brand-black text-gray-400 pt-16 sm:pt-20 pb-12 border-t border-white/10 font-sans ${visible ? '' : 'pie-oculto'}`}
+        >
             <div className="container mx-auto px-4 sm:px-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
                     {/* Logo */}
-                    <div className="flex flex-col">
+                    <div className="pie-item pie-logo flex flex-col">
                         <div className="flex items-center gap-4 mb-6">
                             <img
                                 src="https://res.cloudinary.com/dt36zhzde/image/upload/f_auto,q_auto,h_96/lb_monogram_white2_omlw6a"
@@ -110,7 +138,7 @@ const Footer: React.FC = () => {
                     </div>
 
                     {/* Áreas */}
-                    <div>
+                    <div className="pie-item" style={retrasoColumna(0)}>
                         <p className={tituloColumna}>{t.areas}</p>
                         <ul className="space-y-3 text-sm">
                             {areas.map((a) => (
@@ -130,7 +158,7 @@ const Footer: React.FC = () => {
                     </div>
 
                     {/* Contacto: teléfono (llamada directa) y correo. La vía principal es el formulario de consulta. */}
-                    <div>
+                    <div className="pie-item" style={retrasoColumna(1)}>
                         <p className={tituloColumna}>{t.contacto}</p>
                         <div className="space-y-4 text-sm">
                             <p>
@@ -147,13 +175,13 @@ const Footer: React.FC = () => {
                     </div>
 
                     {/* Horario */}
-                    <div>
+                    <div className="pie-item" style={retrasoColumna(2)}>
                         <p className={tituloColumna}>{t.horario}</p>
                         <p className="text-sm">{t.horas}</p>
                     </div>
                 </div>
 
-                <div className="pt-10 border-t border-white/10 text-center space-y-4">
+                <div className="pie-item pie-legal pt-10 border-t border-white/10 text-center space-y-4">
                     <p className="text-[10px] sm:text-xs text-gray-500 leading-relaxed max-w-2xl mx-auto uppercase tracking-wider font-medium">
                         © 2026 <span className="font-baskerville">Labra & Balmaceda ABOGADOS</span>. {t.derechos}
                     </p>

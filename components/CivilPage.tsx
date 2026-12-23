@@ -2,7 +2,6 @@ import React from 'react';
 import ServiceShell from './ServiceShell';
 import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 
 const CivilPage: React.FC = () => {
@@ -86,7 +85,7 @@ const CivilPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<>Litigios Civiles y Comerciales</>}>
+            <ServiceShell area="Civil" title={<>Litigios Civiles y Comerciales</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>Los litigios civiles y comerciales son una de nuestras principales áreas de práctica. Nos especializamos en causas por incumplimientos contractuales, ya sean civiles o derivadas de relaciones comerciales, en la interposición de acciones constitucionales y en arbitrajes nacionales e internacionales.</p>
@@ -119,10 +118,6 @@ const CivilPage: React.FC = () => {
                         <FaqAccordion items={faqs} />
 
                         <RelatedPosts service="civil" />
-
-                        <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <ContactCTA source="Landing Civil" />
-                        </div>
             </ServiceShell>
         </>
     );

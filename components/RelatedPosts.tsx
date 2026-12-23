@@ -25,7 +25,7 @@ const RelatedPosts: React.FC<{ service: ServiceKey; extraSlugs?: string[] }> = (
             </h2>
             <div className="space-y-3">
                 {posts.map((post) => (
-                    <DepthCard key={post.slug} rounded="rounded-xl">
+                    <DepthCard key={post.slug} rounded="rounded-xl" maxTilt={1} parallax={1}>
                         <a
                             href={`/blog/${post.slug}`}
                             onClick={(e) => { e.preventDefault(); navigateTo(`/blog/${post.slug}`); }}

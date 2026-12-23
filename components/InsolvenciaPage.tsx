@@ -2,7 +2,6 @@ import React from 'react';
 import ServiceShell from './ServiceShell';
 import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 
 const LEY_20720 = 'https://www.bcn.cl/leychile/navegar?idNorma=1058072';
@@ -98,7 +97,7 @@ const InsolvenciaPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Derecho Concursal para empresas</>}>
+            <ServiceShell area="Insolvencia" title={<>Derecho Concursal para empresas</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>Cuando una empresa no puede cumplir sus obligaciones, la <a href={LEY_20720} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley N° 20.720 de insolvencia</a> ofrece dos caminos: la reorganización, que preserva el negocio si sigue siendo viable, y la liquidación, que realiza los bienes y paga a los acreedores según sus preferencias legales cuando ya no lo es.</p>
@@ -133,10 +132,6 @@ const InsolvenciaPage: React.FC = () => {
                         <FaqAccordion items={faqs} />
 
                         <RelatedPosts service="insolvencia" />
-
-                        <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <ContactCTA source="Landing Insolvencia" />
-                        </div>
             </ServiceShell>
         </>
     );

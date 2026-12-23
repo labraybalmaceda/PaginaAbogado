@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { navigateTo } from './blogUtils';
 
 export interface SidebarItem {
     id: string;
@@ -168,22 +167,6 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
                         <nav aria-label="Índice del artículo">
                             <LineList items={items} active={active} />
                         </nav>
-
-                        <div className="mt-8 pt-6 border-t border-gray-200">
-                            <p className="text-sm font-bold font-baskerville text-brand-black mb-1">
-                                Consulte su caso
-                            </p>
-                            <p className="text-xs text-gray-500 leading-relaxed mb-4">
-                                Revisamos los antecedentes y orientamos con claridad.
-                            </p>
-                            <a
-                                href="/#consulta"
-                                onClick={(e) => { e.preventDefault(); navigateTo('/#consulta'); }}
-                                className="block text-center px-4 py-3 text-[13px] font-normal rounded-md border border-brand-black text-brand-black hover:bg-brand-black hover:text-white transition-colors duration-300"
-                            >
-                                Agendar con un abogado
-                            </a>
-                        </div>
                     </div>
                 </div>
             </aside>

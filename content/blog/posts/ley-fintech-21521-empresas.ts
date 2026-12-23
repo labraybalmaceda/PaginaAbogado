@@ -2,9 +2,9 @@ import type { Post } from '../types';
 
 const post: Post = {
     slug: 'ley-fintech-21521-empresas',
-    title: 'Ley Fintech (Ley 21.521): a qué empresas se aplica y qué exige',
-    metaTitle: 'Ley Fintech (Ley 21.521): a quién se aplica y qué exige',
-    description: 'Ley Fintech en Chile (Ley 21.521): qué servicios regula, cuándo corresponde inscribirse en la CMF y qué cambia con el open finance. Guía para empresas.',
+    title: 'Ley Fintech (Ley N° 21.521): a qué empresas se aplica y qué exige',
+    metaTitle: 'Ley Fintech (Ley N° 21.521): a quién se aplica y qué exige',
+    description: 'Ley Fintech en Chile (Ley N° 21.521): qué servicios regula, cuándo corresponde inscribirse en la CMF y qué cambia con el open finance. Guía para empresas.',
     excerpt: 'Una empresa que ofrece o integra servicios financieros con tecnología debe saber, antes de lanzar, si cae dentro de la Ley Fintech y qué exige la CMF.',
     date: '2026-12-12',
     service: 'corporativo',
@@ -19,7 +19,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Este artículo, dirigido a fundadores y gerentes de Puerto Varas, Puerto Montt y la Región de Los Lagos, revisa qué servicios regula la ley y cómo se obtiene la inscripción y la autorización. Revisa también las exigencias durante la operación y las finanzas abiertas.',
+            text: 'Este artículo revisa qué servicios regula la ley y cómo se obtiene la inscripción y la autorización. Revisa también las exigencias durante la operación y las finanzas abiertas.',
         },
         {
             type: 'h2',

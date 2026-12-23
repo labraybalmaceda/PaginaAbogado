@@ -3,8 +3,8 @@ import { trackCTAClick } from '../services/tracking';
 import DepthCard, { depthLayerStyle } from './DepthCard';
 import { conIdioma, type Lang } from './i18n';
 
-// Inclinación de los botones: más que en las tarjetas (3°), porque en un botón bajo 3° casi no se ve.
-const BUTTON_TILT = 8;
+// Inclinación del botón al pasar el mouse, leve (pedido del 23-12; antes 8°).
+const BUTTON_TILT = 3;
 
 const TEXTOS = {
     es: {
@@ -62,7 +62,7 @@ const Hero: React.FC<HeroProps> = ({ lang: langProp, bottom }) => {
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center items-center">
-                        <DepthCard rounded="rounded-md" className="w-full sm:w-auto" maxTilt={BUTTON_TILT}>
+                        <DepthCard rounded="rounded-md" className="w-full sm:w-auto" maxTilt={BUTTON_TILT} parallax={1}>
                             <a href="#consulta" className="inline-flex w-full sm:w-auto px-10 py-5 text-sm sm:text-base font-bold uppercase tracking-widest rounded-md glass-light border border-white/25 text-white hover:bg-white/20 hover:border-white/40 transition duration-300 items-center justify-center" onClick={(e) => { handleScrollClick(e); trackCTAClick(conIdioma('Hero CTA Principal', lang)); }}>
                                 <span style={depthLayerStyle}>{t.cta}</span>
                             </a>

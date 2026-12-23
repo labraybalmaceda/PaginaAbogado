@@ -67,7 +67,6 @@ const cases: CaseType[] = [
         situation: 'La empresa creció o cambió de socios y su estructura societaria ya no responde a su situación actual: empresas relacionadas, régimen tributario por revisar y retiro de utilidades sin criterio definido.',
         approach: 'Revisión de la estructura vigente, del régimen tributario y del retiro de utilidades; regulación de la relación entre las empresas relacionadas y representación ante la Dirección del Trabajo.',
         links: [
-            { text: 'Asesoría legal mensual para empresas', href: '/asesoria-legal-empresas-puerto-montt', kind: 'area' },
             { text: 'Área de Derecho Corporativo', href: '/abogado-corporativo-puerto-montt', kind: 'area' },
         ],
         tag: 'Reestructuracion',

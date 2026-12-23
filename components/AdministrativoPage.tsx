@@ -1,7 +1,6 @@
 import React from 'react';
 import ServiceShell from './ServiceShell';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
 
 // Página de servicio: Derecho Administrativo y Regulatorio (creada el 23-11-2026).
 // Materias que pidió Renato: denuncias por la Ley de Pesca y Acuicultura, denuncias de la
@@ -67,7 +66,7 @@ const AdministrativoPage: React.FC = () => {
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell title={<>Derecho Administrativo y Regulatorio</>}>
+            <ServiceShell area="Administrativo" title={<>Derecho Administrativo y Regulatorio</>}>
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                     <p>Una denuncia o una resolución sancionatoria de un organismo fiscalizador puede traducirse en multas y medidas que afectan la operación. Intervenimos ante esos organismos y en las reclamaciones judiciales que siguen a sus decisiones; en la Región de Los Lagos, sobre todo en acuicultura, pesca y uso de las aguas.</p>
                     <p>Un procedimiento administrativo se define en buena parte en sus primeras etapas: el descargo, la prueba que se acompaña y los plazos de impugnación, que suelen ser breves. Por eso conviene que el abogado intervenga desde que se recibe la denuncia o la notificación, y no una vez que la resolución está firme.</p>
@@ -87,10 +86,6 @@ const AdministrativoPage: React.FC = () => {
                     <p>
                         <strong>Mercados regulados.</strong> Defensa de agentes de mercados regulados, como los de valores, seguros y banca, ante los organismos fiscalizadores: requerimientos de información, fiscalizaciones y procedimientos sancionatorios.
                     </p>
-                </div>
-
-                <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                    <ContactCTA source="Landing Administrativo" />
                 </div>
             </ServiceShell>
         </>

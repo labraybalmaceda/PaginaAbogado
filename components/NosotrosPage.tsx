@@ -2,7 +2,6 @@ import React from 'react';
 import ServiceShell from './ServiceShell';
 import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
 
 // Página /nosotros: presentación del estudio y preguntas frecuentes (antes en la portada).
 // Las preguntas se declaran con su texto plano (`text`) para el FAQPage del JSON-LD.
@@ -12,7 +11,6 @@ const PAGE = `${SITE}/nosotros`;
 
 const AREAS = [
     { path: '/abogado-corporativo-puerto-montt', label: 'derecho corporativo' },
-    { path: '/asesoria-legal-empresas-puerto-montt', label: 'asesoría legal permanente para empresas' },
     { path: '/abogado-civil-puerto-montt', label: 'litigios civiles y comerciales' },
     { path: '/abogado-insolvencia-puerto-montt', label: 'derecho concursal' },
     { path: '/abogado-inmobiliario-puerto-montt', label: 'asuntos inmobiliarios y de construcción' },
@@ -32,7 +30,7 @@ const enlace = 'underline underline-offset-2 hover:text-brand-gold transition-co
 
 const DOCUMENTOS = [
     ['Corporativo y reestructuración', 'escrituras y estatutos vigentes, pactos entre socios, poderes y últimos estados financieros.'],
-    ['Asesoría mensual y laboral', 'contratos de trabajo, reglamento interno, citaciones o actas de la Dirección del Trabajo y contratos por revisar.'],
+    ['Derecho laboral', 'contratos de trabajo, reglamento interno, citaciones o actas de la Dirección del Trabajo y contratos por revisar.'],
     ['Litigios civiles y comerciales', 'contratos, facturas, pagarés, cheques, correos y comprobantes de pago.'],
     ['Arriendos e inmobiliario', 'contratos de arriendo o de construcción, títulos de dominio, certificados y comprobantes de pago.'],
     ['Derecho concursal', 'nómina de deudas y acreedores, balances, inventario de bienes y juicios o cobranzas en curso.'],
@@ -55,7 +53,7 @@ const FAQS = [
     },
     {
         question: '¿Qué documentos conviene preparar para la primera consulta?',
-        text: 'Depende de la materia. Corporativo y reestructuración: ' + DOCUMENTOS[0][1] + ' Asesoría mensual y laboral: ' + DOCUMENTOS[1][1] + ' Litigios civiles y comerciales: ' + DOCUMENTOS[2][1] + ' Arriendos e inmobiliario: ' + DOCUMENTOS[3][1] + ' Derecho concursal: ' + DOCUMENTOS[4][1] + ' Si falta alguno, en la consulta se indica cuáles reunir.',
+        text: 'Depende de la materia. Corporativo y reestructuración: ' + DOCUMENTOS[0][1] + ' Derecho laboral: ' + DOCUMENTOS[1][1] + ' Litigios civiles y comerciales: ' + DOCUMENTOS[2][1] + ' Arriendos e inmobiliario: ' + DOCUMENTOS[3][1] + ' Derecho concursal: ' + DOCUMENTOS[4][1] + ' Si falta alguno, en la consulta se indica cuáles reunir.',
         answer: (
             <>
                 <p className="mb-3">Los que se indican abajo, según la materia. Si falta alguno, en la consulta se indica cuáles reunir.</p>
@@ -173,10 +171,6 @@ const NosotrosPage: React.FC = () => (
 
             <h2 className={h2}>Preguntas frecuentes</h2>
             <FaqAccordion items={FAQS.map(({ question, answer }) => ({ question, answer }))} />
-
-            <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                <ContactCTA source="Landing Nosotros" />
-            </div>
         </ServiceShell>
     </>
 );

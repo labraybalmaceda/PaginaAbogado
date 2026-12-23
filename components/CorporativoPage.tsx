@@ -2,7 +2,6 @@ import React from 'react';
 import ServiceShell from './ServiceShell';
 import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
-import ContactCTA from './ContactCTA';
 import RelatedPosts from './RelatedPosts';
 
 const CorporativoPage: React.FC = () => {
@@ -82,11 +81,11 @@ const CorporativoPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell title={<>Derecho Corporativo</>}>
+            <ServiceShell area="Corporativo" title={<>Derecho Corporativo</>}>
 
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                            <p>Las decisiones que se adoptan al constituir una sociedad, y las que se omiten en el pacto de socios, determinan qué ocurre cuando ingresa un inversionista, cuando un socio decide salir o cuando la administración se paraliza. Asesoramos a sociedades de Puerto Varas, Puerto Montt y la Región de Los Lagos, desde su constitución hasta su enajenación.</p>
-                            <p>Las empresas que requieren acompañamiento jurídico continuo pueden contratar una <a href="/asesoria-legal-empresas-puerto-montt" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/asesoria-legal-empresas-puerto-montt'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition">asesoría legal mensual para empresas</a>. Las materias laborales de la empresa se tratan en el área de <a href="/abogado-laboral-puerto-montt" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/abogado-laboral-puerto-montt'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition">Derecho Laboral Corporativo</a>.</p>
+                            <p>Las decisiones que se adoptan al constituir una sociedad, y las que se omiten en el pacto de socios, determinan qué ocurre cuando ingresa un inversionista, cuando un socio decide salir o cuando la administración se paraliza. Asesoramos a sociedades de Puerto Varas, Puerto Montt y la Región de Los Lagos, desde su constitución y en las operaciones de mayor relevancia para su desarrollo.</p>
+                            <p>Las materias laborales de la empresa se tratan en el área de <a href="/abogado-laboral-puerto-montt" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/abogado-laboral-puerto-montt'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition">Derecho Laboral Corporativo</a>.</p>
                         </div>
                         
                         <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Materias que cubrimos</h2>
@@ -109,10 +108,6 @@ const CorporativoPage: React.FC = () => {
                         <FaqAccordion items={faqs} />
 
                         <RelatedPosts service="corporativo" />
-
-                        <div className="mt-16 sm:mt-20 pt-10 border-t border-gray-200 text-center">
-                            <ContactCTA source="Landing Corporativo" />
-                        </div>
             </ServiceShell>
         </>
     );
