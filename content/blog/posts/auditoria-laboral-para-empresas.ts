@@ -41,7 +41,7 @@ const post: Post = {
         { type: 'h2', text: '3. Qué sanciones y responsabilidades asume la empresa' },
         {
             type: 'p',
-            text: 'Una infracción laboral sin sanción especial se multa según el tamaño de la empresa: de 1 a 5 UTM en la microempresa y de 3 a 60 UTM en la gran empresa (art. 506 del Código del Trabajo).',
+            text: 'Una infracción laboral sin sanción especial se multa según el tamaño de la empresa: de 1 a 5 UTM en la microempresa y de 3 a 60 UTM en la gran empresa ([art. 506 del Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436)).',
         },
         {
             type: 'p',

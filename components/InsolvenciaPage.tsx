@@ -3,6 +3,7 @@ import ServiceShell from './ServiceShell';
 import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
 import RelatedPosts from './RelatedPosts';
+import { navigateTo } from './blogUtils';
 
 const LEY_20720 = 'https://www.bcn.cl/leychile/navegar?idNorma=1058072';
 const LEY_21563 = 'https://www.bcn.cl/leychile/navegar?idNorma=1191960';
@@ -25,11 +26,11 @@ const InsolvenciaPage: React.FC = () => {
         },
         {
             question: '¿Los socios o el representante legal responden con su patrimonio personal por las deudas de la empresa?',
-            answer: 'Por regla general, no: la sociedad responde con su propio patrimonio y los socios solo hasta el monto de sus aportes. La excepción es si el representante legal firmó avales o fianzas personales, o si hubo administración dolosa o culpable de los negocios sociales. Revisamos cada caso concreto para saber qué riesgo personal existe antes de avanzar.'
+            answer: 'Por regla general, no: la sociedad responde con su propio patrimonio y los socios solo hasta el monto de sus aportes. La excepción es si el representante legal firmó avales o fianzas personales, o si hubo administración dolosa o culpable de los negocios sociales. Antes de iniciar un procedimiento, revisamos qué avales, fianzas o actos de administración podrían comprometer el patrimonio personal.'
         },
         {
             question: '¿Qué pasa con los trabajadores y sus indemnizaciones si la empresa entra en liquidación?',
-            answer: 'Los créditos laborales (remuneraciones, indemnizaciones y cotizaciones) tienen preferencia de primera clase y se pagan antes que la mayoría de los demás acreedores, dentro de los límites que fija la ley. Revisamos junto al cliente cómo queda esa masa de pago antes de iniciar el proceso.'
+            answer: 'Los créditos laborales (remuneraciones, indemnizaciones y cotizaciones) tienen preferencia de primera clase y se pagan antes que la mayoría de los demás acreedores, dentro de los límites que fija la ley. Con el cliente determinamos, antes de iniciar el procedimiento, qué créditos laborales existen y cómo inciden en el pago a los demás acreedores.'
         }
     ];
 
@@ -86,7 +87,11 @@ const InsolvenciaPage: React.FC = () => {
       ]
     };
 
-    const linkClass = "underline decoration-brand-gold underline-offset-2 hover:text-brand-gold transition";
+    const linkClass = "underline decoration-brand-gold underline-offset-2 hover:text-[#8A6707] transition";
+
+    const link = (path: string, text: string) => (
+        <a href={path} onClick={(e) => { e.preventDefault(); navigateTo(path); }} className={linkClass}>{text}</a>
+    );
 
     return (
         <>
@@ -97,28 +102,29 @@ const InsolvenciaPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell area="Insolvencia" title={<>Derecho Concursal para empresas</>}>
-
+            <ServiceShell area="Insolvencia" title={<>Derecho Concursal para empresas</>} intro={
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>Cuando una empresa no puede cumplir sus obligaciones, la <a href={LEY_20720} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley N° 20.720 de insolvencia</a> ofrece dos caminos: la reorganización, que preserva el negocio si sigue siendo viable, y la liquidación, que realiza los bienes y paga a los acreedores según sus preferencias legales cuando ya no lo es.</p>
                             <p>Nos especializamos en estos procedimientos y asesoramos a empresas deudoras y a empresas acreedoras que requieren hacer valer sus créditos dentro de ellos. Cada asesoría comienza con un diagnóstico de la situación de la empresa: el monto y la composición de sus deudas, los bienes comprometidos en garantía, los juicios ejecutivos en curso y su eventual calificación como micro o pequeña empresa. Ese análisis determina el procedimiento adecuado y los plazos que deben observarse.</p>
                         </div>
+            }>
 
-                        <div className="mt-10 border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2">
+                        <h2 className="titulo-seccion">Materias que cubrimos</h2>
+                        <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                             <p>
-                                <strong>Reorganización judicial de la empresa.</strong> La empresa pide su reorganización ante el tribunal de su domicilio (artículo 54 de la Ley N° 20.720). Mientras dura, no se puede iniciar en su contra una liquidación, juicios ejecutivos ni restituciones en juicios de arrendamiento, y los que estaban en curso se suspenden, salvo ciertos juicios laborales (artículo 57). Preparamos la propuesta de acuerdo y la negociamos con los acreedores.
+                                <strong>Reorganización judicial de la empresa.</strong> La empresa pide su reorganización ante el tribunal de su domicilio (artículo 54 de la Ley N° 20.720). Mientras dura, no se puede iniciar en su contra una liquidación, juicios ejecutivos ni restituciones en juicios de arrendamiento, y los que estaban en curso se suspenden, salvo ciertos juicios laborales (artículo 57). Preparamos la propuesta de acuerdo y la negociamos con los acreedores. Los criterios para decidir si conviene pedirla se explican en {link('/blog/reorganizacion-judicial-de-la-empresa', 'Reorganización judicial de la empresa en Chile')}.
                             </p>
                             <p>
-                                <strong>Acuerdo extrajudicial y negociación directa.</strong> No toda situación de endeudamiento requiere un procedimiento judicial: con frecuencia basta una propuesta formal a bancos y proveedores, que dejamos por escrito. Si la empresa ya cuenta con el apoyo de sus principales acreedores, puede firmar un Acuerdo de Reorganización y someterlo después a aprobación judicial (artículo 102).
+                                <strong>Acuerdo extrajudicial y negociación directa.</strong> Algunas situaciones de endeudamiento pueden resolverse sin un procedimiento judicial, mediante una propuesta formal a bancos y proveedores, que preparamos por escrito. Si la empresa ya cuenta con el apoyo de sus principales acreedores, puede firmar un Acuerdo de Reorganización y someterlo después a aprobación judicial (artículo 102).
                             </p>
                             <p>
-                                <strong>Liquidación voluntaria de la empresa.</strong> Cuando seguir operando ya no es posible, la empresa puede pedir su propia liquidación ante el juzgado de letras competente, acompañando la lista de sus bienes y los demás antecedentes que exige la ley. Un liquidador vende los bienes y paga a los acreedores según el orden de preferencia legal. Cuando la resolución de término queda firme, los saldos que no alcanzaron a pagarse se extinguen por el solo ministerio de la ley, con ciertas excepciones (artículo 255). Representamos a la empresa ante el tribunal y ante las gestiones en la Superintendencia de Insolvencia y Reemprendimiento.
+                                <strong>Liquidación voluntaria de la empresa.</strong> Cuando seguir operando ya no es posible, la empresa puede pedir su propia liquidación ante el juzgado de letras competente, acompañando la lista de sus bienes y los demás antecedentes que exige la ley. Un liquidador vende los bienes y paga a los acreedores según el orden de preferencia legal. Cuando la resolución de término queda firme, los saldos que no alcanzaron a pagarse se extinguen por el solo ministerio de la ley, con ciertas excepciones (artículo 255). Representamos a la empresa ante el tribunal y en las gestiones ante la Superintendencia de Insolvencia y Reemprendimiento. La responsabilidad personal de quienes administran la empresa se trata en {link('/blog/responsabilidad-de-administradores-y-directores', 'Responsabilidad de administradores y directores en Chile')}.
                             </p>
                             <p>
-                                <strong>Procedimientos simplificados para micro y pequeñas empresas.</strong> La Ley N° 21.563 creó procedimientos simplificados para las empresas que califican como micro o pequeña según el artículo segundo de la <a href={LEY_20416} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley N° 20.416</a> (ventas anuales de hasta 25.000 UF).
+                                <strong>Procedimientos simplificados para micro y pequeñas empresas.</strong> La Ley N° 21.563 creó procedimientos simplificados para las empresas que califican como micro o pequeña según el artículo segundo de la <a href={LEY_20416} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley N° 20.416</a> (ventas anuales de hasta 25.000 UF). Comprobamos si la empresa califica y la representamos en la reorganización o en la liquidación simplificada.
                             </p>
                             <p>
-                                <strong>Representación de acreedores.</strong> Cuando un deudor de la empresa ingresa a un procedimiento concursal, los plazos corren desde el primer día. En una liquidación, los acreedores tienen 30 días desde la notificación de la Resolución de Liquidación para verificar sus créditos y alegar su preferencia (artículo 170). Verificamos el crédito, lo defendemos frente a objeciones e impugnaciones y representamos a la empresa acreedora en las juntas de acreedores. Cualquier acreedor puede, además, pedir la liquidación forzosa de una empresa que dejó de pagarle una obligación propia de su giro que consta en un título ejecutivo vencido (artículo 117). Si el deudor no está en un procedimiento concursal, el camino habitual es el <a href="/blog/juicio-ejecutivo-cobro-de-deudas" className={linkClass}>juicio ejecutivo</a>.
+                                <strong>Representación de acreedores.</strong> Cuando un deudor de la empresa entra en liquidación, los acreedores tienen 30 días desde la notificación de la Resolución de Liquidación para verificar sus créditos y alegar su preferencia (artículo 170). Verificamos el crédito, lo defendemos frente a objeciones e impugnaciones y representamos a la empresa acreedora en las juntas de acreedores. Cualquier acreedor puede, además, pedir la liquidación forzosa de una empresa que dejó de pagarle una obligación propia de su giro que consta en un título ejecutivo vencido (artículo 117). Si el deudor no está en un procedimiento concursal, el camino habitual es el {link('/blog/juicio-ejecutivo-cobro-de-deudas', 'juicio ejecutivo')}. Si la deuda consta en facturas, conviene revisar antes {link('/blog/cobro-de-facturas-medidas-precautorias', 'qué reunir y cómo asegurar el pago')}.
                             </p>
                             <p>
                                 <strong>Defensa en juicios ejecutivos, embargos y remates.</strong> Cuando ya hay una demanda ejecutiva en curso contra la empresa, con embargo de bienes o de cuentas bancarias, tramitamos la oposición al título ejecutivo dentro del plazo legal, tercerías de dominio o posesión sobre bienes embargados que no son de la empresa, y la sustitución del embargo cuando es posible. También evaluamos si conviene iniciar un procedimiento concursal que suspenda las ejecuciones en curso.
@@ -128,10 +134,10 @@ const InsolvenciaPage: React.FC = () => {
                             </p>
                         </div>
 
-                        <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Preguntas frecuentes</h2>
-                        <FaqAccordion items={faqs} />
-
                         <RelatedPosts service="insolvencia" />
+
+                        <h2 className="titulo-seccion">Preguntas frecuentes</h2>
+                        <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
             </ServiceShell>
         </>
     );

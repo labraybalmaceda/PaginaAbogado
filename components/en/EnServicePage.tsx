@@ -20,7 +20,7 @@ const AREA: Record<EnServiceKey, string> = {
 // el blog está solo en español.
 
 const BASE = 'https://labraybalmaceda.cl';
-const linkClass = 'text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition';
+const linkClass = 'text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition';
 
 /** Enlaces dentro del texto: [texto](url). Internos con navegación de la SPA; externos en otra pestaña. */
 const renderLinks = (text: string): React.ReactNode => {
@@ -34,7 +34,7 @@ const renderLinks = (text: string): React.ReactNode => {
         const href = m[2];
         parts.push(
             href.startsWith('/') ? (
-                <a key={k++} href={href} onClick={(e) => { e.preventDefault(); navigateTo(href); }} className={linkClass}>{m[1]}</a>
+                <a key={k++} href={href} hrefLang={href.startsWith('/en') ? undefined : 'es'} onClick={(e) => { e.preventDefault(); navigateTo(href); }} className={linkClass}>{m[1]}</a>
             ) : (
                 <a key={k++} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>{m[1]}</a>
             )
@@ -102,20 +102,19 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
     }, [d, url]);
 
 
-    // Mismas clases que las páginas de servicio en español (ronda 3: líneas finas y aire).
-    const h2 = 'relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold';
+    // Mismas clases que las páginas de servicio en español.
     const intro = 'space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700';
-    const bloque = 'border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2';
+    const bloque = 'materias text-[15px] sm:text-base leading-[1.8] text-gray-700';
 
     return (
         <>
             <Seo title={d.seoTitle} description={d.seoDescription} path={d.path} jsonLd={jsonLd} />
-            <ServiceShell area={AREA[serviceKey]} title={<>{d.h1Before}{d.h1Gold}{d.h1After}</>}>
+            <ServiceShell area={AREA[serviceKey]} title={<>{d.h1Before}{d.h1Gold}{d.h1After}</>} intro={
                 <div className={intro}>
                     {d.intro.map((p, i) => <p key={i}>{renderLinks(p)}</p>)}
                 </div>
-
-                <h2 className={h2}>{d.sectionsTitle}</h2>
+            }>
+                <h2 className="titulo-seccion">{d.sectionsTitle}</h2>
                 <div className={bloque}>
                     {d.sections.map((s) => (
                         <p key={s.heading}><strong>{s.heading}</strong> {renderLinks(s.body)}</p>
@@ -124,7 +123,7 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
 
                 {d.extra && d.extraTitle && (
                     <>
-                        <h2 className={h2}>{d.extraTitle}</h2>
+                        <h2 className="titulo-seccion">{d.extraTitle}</h2>
                         <div className={bloque}>
                             {d.extra.map((s) => (
                                 <p key={s.heading}><strong>{s.heading}</strong> {renderLinks(s.body)}</p>
@@ -135,14 +134,14 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
 
                 {d.faqs && (
                     <>
-                        <h2 className={h2}>Frequently asked questions</h2>
-                        <FaqAccordion items={d.faqs.map((faq) => ({ question: faq.question, answer: renderLinks(faq.answer) }))} />
+                        <h2 className="titulo-seccion">Frequently asked questions</h2>
+                        <div className="max-w-[50rem]"><FaqAccordion items={d.faqs.map((faq) => ({ question: faq.question, answer: renderLinks(faq.answer) }))} /></div>
                     </>
                 )}
 
                 <p className="text-xs text-gray-500 italic mt-12 text-center sm:text-left">
                     Our publications are available in Spanish only.{' '}
-                    <a href={d.esPath} hrefLang="es" lang="es" onClick={(e) => { e.preventDefault(); navigateTo(d.esPath); }} className="underline hover:text-brand-gold transition">Ver esta página en español</a>
+                    <a href={d.esPath} hrefLang="es" lang="es" onClick={(e) => { e.preventDefault(); navigateTo(d.esPath); }} className="underline hover:text-[#8A6707] transition">Ver esta página en español</a>
                 </p>
             </ServiceShell>
         </>

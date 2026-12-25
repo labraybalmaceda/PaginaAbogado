@@ -58,22 +58,21 @@ const AdministrativoPage: React.FC = () => {
       ]
     };
 
-    const h2 = 'relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold';
-    const lista = 'border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2';
 
     return (
         <>
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell area="Administrativo" title={<>Derecho Administrativo y Regulatorio</>}>
+            <ServiceShell area="Administrativo" title={<>Derecho Administrativo y Regulatorio</>} intro={
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                     <p>Una denuncia o una resolución sancionatoria de un organismo fiscalizador puede traducirse en multas y medidas que afectan la operación. Intervenimos ante esos organismos y en las reclamaciones judiciales que siguen a sus decisiones; en la Región de Los Lagos, sobre todo en acuicultura, pesca y uso de las aguas.</p>
-                    <p>Un procedimiento administrativo se define en buena parte en sus primeras etapas: el descargo, la prueba que se acompaña y los plazos de impugnación, que suelen ser breves. Por eso conviene que el abogado intervenga desde que se recibe la denuncia o la notificación, y no una vez que la resolución está firme.</p>
+                    <p>La defensa se prepara en las primeras etapas del procedimiento, con los descargos y la prueba que se acompaña. Dictada la resolución, los plazos para impugnarla suelen ser breves. Por eso conviene que el abogado intervenga desde que se recibe la denuncia o la notificación, y no una vez que la resolución está firme.</p>
                 </div>
+            }>
 
-                <h2 className={h2}>Materias que cubrimos</h2>
-                <div className={lista}>
+                <h2 className="titulo-seccion">Materias que cubrimos</h2>
+                <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                     <p>
                         <strong>Pesca y acuicultura.</strong> Defensa de empresas del sector ante denuncias y procedimientos sancionatorios por infracciones a la Ley General de Pesca y Acuicultura: análisis de los cargos, descargos, prueba y reclamaciones posteriores.
                     </p>

@@ -30,7 +30,7 @@ const PrivacyPolicy: React.FC = () => {
                         <h2 className="text-xl font-bold text-brand-black mb-3 font-baskerville">1) Responsable del tratamiento</h2>
                         <ul className="list-none space-y-1">
                             <li><strong>Responsable:</strong> LABRA & BALMACEDA ABOGADOS</li>
-                            <li><strong>Correo de contacto:</strong> <a href="mailto:contacto@labraybalmaceda.cl" className="text-brand-gold hover:underline">contacto@labraybalmaceda.cl</a></li>
+                            <li><strong>Correo de contacto:</strong> <a href="mailto:contacto@labraybalmaceda.cl" className="text-[#8A6707] hover:underline">contacto@labraybalmaceda.cl</a></li>
                         </ul>
                     </section>
 
@@ -44,7 +44,7 @@ const PrivacyPolicy: React.FC = () => {
                             <li>Ciudad/Comuna</li>
                             <li>Descripción del caso y antecedentes que la persona decida proporcionar</li>
                         </ul>
-                        <p className="mt-4 bg-gray-50 p-4 border-l-4 border-brand-gold text-xs sm:text-sm">
+                        <p className="mt-4 bg-gray-50 p-4 text-xs sm:text-sm">
                             <strong>Recomendación:</strong> Para proteger su privacidad, evite incluir información innecesaria en el mensaje (por ejemplo, RUT completo, datos sensibles no indispensables o datos de terceros que no sean relevantes para orientar la consulta).
                         </p>
                     </section>
@@ -83,7 +83,7 @@ const PrivacyPolicy: React.FC = () => {
 
                     <section>
                         <h2 className="text-xl font-bold text-brand-black mb-3 font-baskerville">8) Derechos del titular</h2>
-                        <p>La persona puede solicitar acceso, rectificación o eliminación/cancelación de sus datos personales contactando a: <a href="mailto:contacto@labraybalmaceda.cl" className="text-brand-gold hover:underline">contacto@labraybalmaceda.cl</a>. LABRA & BALMACEDA ABOGADOS responderá dentro de un plazo razonable conforme a la normativa aplicable.</p>
+                        <p>La persona puede solicitar acceso, rectificación o eliminación/cancelación de sus datos personales contactando a: <a href="mailto:contacto@labraybalmaceda.cl" className="text-[#8A6707] hover:underline">contacto@labraybalmaceda.cl</a>. LABRA & BALMACEDA ABOGADOS responderá dentro de un plazo razonable conforme a la normativa aplicable.</p>
                     </section>
 
                     <section>

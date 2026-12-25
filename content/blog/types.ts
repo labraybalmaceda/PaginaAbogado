@@ -47,7 +47,7 @@ export interface Post {
     blocks: Block[];
     /** Preguntas frecuentes. Generan schema FAQPage, que rankea muy bien. */
     faq?: Faq[];
-    /** Imagen para redes sociales (og:image). Si falta, se usa el logo. */
+    /** Imagen para redes sociales (og:image). Si falta, se usa la foto del área: public/compartir-<service>.jpg (1200 x 630, JPG porque LinkedIn no acepta WebP). */
     image?: string;
     /** true = no publicado: no aparece en /blog, ni en el sitemap, ni por URL. */
     draft?: boolean;

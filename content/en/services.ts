@@ -4,7 +4,8 @@ import type { EnServiceKey } from '../../components/i18n';
 // Es una traducción FIEL de la página en español vigente: no agrega normas, plazos,
 // cifras ni credenciales. Los nombres chilenos se dejan en español, con la traducción
 // entre paréntesis la primera vez. Si cambia la página en español, hay que cambiar
-// también esta. Enlaces en el texto: [texto](url).
+// también esta. Enlaces en el texto: [texto](url). Los artículos del blog están en español
+// y el texto del enlace o la frase lo advierte.
 
 export interface EnSection {
     heading: string;
@@ -44,6 +45,8 @@ const LEY_20720 = 'https://www.bcn.cl/leychile/navegar?idNorma=1058072';
 const LEY_20416 = 'https://www.bcn.cl/leychile/navegar?idNorma=1010668';
 const CODIGO_CIVIL = 'https://www.bcn.cl/leychile/navegar?idNorma=172986';
 const LGUC = 'https://www.bcn.cl/leychile/navegar?idNorma=13560';
+const LEY_20659 = 'https://www.bcn.cl/leychile/navegar?idNorma=1048718';
+const CODIGO_COMERCIO = 'https://www.bcn.cl/leychile/navegar?idNorma=1974';
 
 const LOS_LAGOS = [
     { '@type': 'City', name: 'Puerto Varas' },
@@ -74,11 +77,11 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         sections: [
             {
                 heading: 'Incorporation and amendment of companies.',
-                body: 'Choosing between a sociedad por acciones (simplified joint-stock company), a sociedad de responsabilidad limitada (limited liability company), a sociedad anónima cerrada (closely held corporation) or an empresa individual (sole proprietorship company) is not a formality: it defines who is in charge, how capital comes in and goes out, and how far each partner is liable. We incorporate companies under the general regime, by public deed, or under the simplified regime of Ley N° 20.659. We also draft capital increases, transformations, mergers and dissolutions, and cure formal defects under Ley N° 19.499.',
+                body: `Choosing between a sociedad por acciones (simplified joint-stock company), a sociedad de responsabilidad limitada (limited liability company), a sociedad anónima cerrada (closely held corporation) or an empresa individual (sole proprietorship company) is not a formality: it defines who is in charge, how capital comes in and goes out, and how far each partner is liable. We incorporate companies under the general regime, by public deed, or under the simplified regime of [Ley N° 20.659](${LEY_20659}). We also draft capital increases, transformations, mergers and dissolutions, and cure formal defects under Ley N° 19.499. The types of company and the steps after incorporation are explained in our article on [how to incorporate a company in Chile (in Spanish)](/blog/como-constituir-una-empresa-en-chile).`,
             },
             {
                 heading: 'Shareholder agreements and disputes between partners.',
-                body: 'The agreement is there for the day the partners stop agreeing. We draft right of first refusal, drag-along and tag-along, lock-up and exit clauses. When a dispute arises between the partners, we act in the arbitration that the law requires for disputes between shareholders, the company and its managers, and we assess judicial dissolution when the company has come to a standstill.',
+                body: 'The agreement is there for the day the partners stop agreeing. We draft right of first refusal, drag-along and tag-along, lock-up and exit clauses. When a dispute arises between the partners, we act in the [arbitration](/en/litigation) that the law requires for disputes between shareholders, the company and its managers, and we assess judicial dissolution when the company has come to a standstill. We have published articles in Spanish on [shareholder agreements](/blog/pacto-de-accionistas) and on [disputes between partners](/blog/conflictos-entre-socios).',
             },
             {
                 heading: 'Commercial contracts.',
@@ -86,13 +89,13 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Purchase and sale of companies and due diligence.',
-                body: 'Before buying a company, the buyer needs to know what is being bought: pending lawsuits, labor and social security debts, contracts with change-of-control clauses, assets subject to prohibitions. We carry out the prior legal review and draft the share purchase agreement or the agreement for the sale of partnership interests, with the seller’s representations and warranties.',
+                body: 'Before buying a company, the buyer needs to know what is being bought: pending lawsuits, labor and social security debts, contracts with change-of-control clauses, assets subject to prohibitions. We carry out the prior legal review and draft the share purchase agreement or the agreement for the sale of partnership interests, with the seller’s representations and warranties. What to review before signing is covered in [this article on the sale of a company (in Spanish)](/blog/compraventa-de-una-empresa).',
             },
         ],
         faqs: [
             {
                 question: 'How far is a partner liable for the company’s debts?',
-                answer: 'Up to the amount of their contribution. For the sociedad por acciones this is set out in article 429 of the Código de Comercio (Commercial Code), and the same applies to the limited liability company. The exception is when the partner or the legal representative signed a personal guarantee or surety, or when the company’s business was managed with fraud or fault. Before signing any document on behalf of the company, it is advisable to check what personal risk is being assumed.',
+                answer: `Up to the amount of their contribution. For the sociedad por acciones this is set out in article 429 of the [Código de Comercio (Commercial Code)](${CODIGO_COMERCIO}), and the same applies to the limited liability company. The exception is when the partner or the legal representative signed a personal guarantee or surety, or when the company’s business was managed with fraud or fault. Before signing any document on behalf of the company, it is advisable to check what personal risk is being assumed.`,
             },
             {
                 question: 'Can I sue my partner in the civil court?',
@@ -127,11 +130,11 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         sections: [
             {
                 heading: 'Enforcement proceedings (cobro ejecutivo).',
-                body: 'When someone owes money and the claim is recorded in an enforceable instrument (título ejecutivo), the law allows it to be collected without going through ordinary proceedings. The enforcement procedure applies to promissory notes, unpaid invoices and final judgments. We handle the collection from the lawsuit to the attachment and auction of assets if the debtor does not pay voluntarily.',
+                body: 'When someone owes money and the claim is recorded in an enforceable instrument (título ejecutivo), the law allows it to be collected without going through ordinary proceedings. The enforcement procedure applies to promissory notes, unpaid invoices and final judgments. We handle the collection from the lawsuit to the attachment and auction of assets if the debtor does not pay voluntarily. Our articles in Spanish on [enforcement proceedings](/blog/juicio-ejecutivo-cobro-de-deudas) and on [precautionary measures](/blog/medidas-cautelares-y-precautorias-asegurar-el-juicio) explain both stages.',
             },
             {
                 heading: 'Inheritances and posesiones efectivas.',
-                body: 'The posesión efectiva (grant of probate) is the procedure that allows the heirs to prove their status as such and to dispose of the deceased’s assets. We handle it before the Registro Civil (Civil Registry) when there is no will, and before the courts when there is one. We also advise on the partition of estates when the heirs cannot reach an agreement.',
+                body: 'The posesión efectiva (grant of probate) is the procedure that allows the heirs to prove their status as such and to dispose of the deceased’s assets. We handle it before the Registro Civil (Civil Registry) when there is no will, and before the courts when there is one. We also advise on the partition of estates when the heirs cannot reach an agreement. Further reading, in Spanish: [posesión efectiva](/blog/posesion-efectiva-herencia) and [partition proceedings](/blog/juicio-de-particion-herederos-sin-acuerdo).',
             },
             {
                 heading: 'Recovery actions (acciones reivindicatorias) and precario.',
@@ -139,7 +142,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Damages claims.',
-                body: 'When a breach of contract or a wrongful act causes damage, the law allows its compensation to be claimed. We assess with the client whether the case justifies litigation, considering the amount of the damage, the available evidence and the time the process takes, before recommending legal action.',
+                body: 'When a breach of contract or a wrongful act causes damage, the law allows its compensation to be claimed. We assess with the client whether the case justifies litigation, considering the amount of the damage, the available evidence and the time the process takes, before recommending legal action. The options available to the party that did perform are set out in our article on [breach of contract (in Spanish)](/blog/incumplimiento-de-contrato).',
             },
             {
                 heading: 'Arbitration.',
@@ -192,7 +195,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         sections: [
             {
                 heading: 'Judicial reorganization of the company.',
-                body: 'The company applies for its reorganization before the court of its domicile (article 54 of Ley N° 20.720). While it lasts, no liquidation, enforcement proceedings or repossessions in lease proceedings may be initiated against it, and those in progress are suspended, except for certain labor proceedings (article 57). We prepare the proposed agreement and negotiate it with the creditors.',
+                body: 'The company applies for its reorganization before the court of its domicile (article 54 of Ley N° 20.720). While it lasts, no liquidation, enforcement proceedings or repossessions in lease proceedings may be initiated against it, and those in progress are suspended, except for certain labor proceedings (article 57). We prepare the proposed agreement and negotiate it with the creditors. Whether it is the right choice for a company is discussed in our article on [judicial reorganization (in Spanish)](/blog/reorganizacion-judicial-de-la-empresa).',
             },
             {
                 heading: 'Out-of-court agreement and direct negotiation.',
@@ -208,7 +211,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Representation of creditors.',
-                body: 'If a customer of the company has entered insolvency proceedings, deadlines run from day one. In a liquidation, creditors have 30 days from notification of the Liquidation Resolution to file their claims and assert their priority (article 170). We file the claim, defend it against objections and challenges, and represent the creditor company at creditors’ meetings. In addition, any creditor may request the compulsory liquidation of a company that has failed to pay it an obligation typical of its line of business that is recorded in an overdue enforceable instrument (article 117). If the debtor is not in insolvency proceedings, the usual path is the juicio ejecutivo (enforcement proceeding).',
+                body: 'If a customer of the company has entered insolvency proceedings, deadlines run from day one. In a liquidation, creditors have 30 days from notification of the Liquidation Resolution to file their claims and assert their priority (article 170). We file the claim, defend it against objections and challenges, and represent the creditor company at creditors’ meetings. In addition, any creditor may request the compulsory liquidation of a company that has failed to pay it an obligation typical of its line of business that is recorded in an overdue enforceable instrument (article 117). If the debtor is not in insolvency proceedings, the usual path is the [juicio ejecutivo (enforcement proceeding)](/en/litigation).',
             },
             {
                 heading: 'Defense in enforcement proceedings, attachments and auctions.',
@@ -234,11 +237,11 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 question: 'Are the partners or the legal representative personally liable for the company’s debts?',
-                answer: 'As a general rule, no: the company is liable with its own assets and the partners only up to the amount of their contributions. The exception is if the legal representative signed personal guarantees or sureties, or if the company’s business was managed with fraud or fault. We review each specific case to determine what personal risk exists before moving forward.',
+                answer: 'As a general rule, no: the company is liable with its own assets and the partners only up to the amount of their contributions. The exception is if the legal representative signed personal guarantees or sureties, or if the company’s business was managed with fraud or fault. We review each specific case to determine what personal risk exists before moving forward. See also our article on the [liability of managers and directors (in Spanish)](/blog/responsabilidad-de-administradores-y-directores).',
             },
             {
                 question: 'What happens to the employees and their severance payments if the company goes into liquidation?',
-                answer: 'Labor claims (wages, severance payments and social security contributions) have first-class priority and are paid before most other creditors, within the limits set by law. Together with the client, we review how that order of payment applies before initiating the process.',
+                answer: '[Labor claims](/en/labor-law) (wages, severance payments and social security contributions) have first-class priority and are paid before most other creditors, within the limits set by law. Together with the client, we review how that order of payment applies before initiating the process.',
             },
         ],
     },
@@ -265,11 +268,11 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         sections: [
             {
                 heading: 'Sale and promissory agreements to sell.',
-                body: `We assist in the negotiation and closing of promissory agreements (promesas) and sales of real estate up to the [public deed](${CODIGO_CIVIL}): price and payment terms, guarantees, deadlines and the consequences of non-performance. The aim is a contract that is legally sound and, at the same time, works in practice for those who sign it.`,
+                body: `We assist in the negotiation and closing of promissory agreements (promesas) and sales of real estate up to the [public deed](${CODIGO_CIVIL}): price and payment terms, guarantees, deadlines and the consequences of non-performance. The aim is a contract that is legally sound and, at the same time, works in practice for those who sign it. If the other party refuses to sign, the available actions are described in our article on [promissory agreements (in Spanish)](/blog/promesa-de-compraventa-incumplimiento).`,
             },
             {
                 heading: 'Title review.',
-                body: 'Before buying, promising to buy or taking a property as collateral, we review its titles and records to detect encumbrances, prohibitions, lawsuits or other restrictions that affect the transaction, and we propose how to clear them before signing.',
+                body: 'Before buying, promising to buy or taking a property as collateral, we review its titles and records to detect encumbrances, prohibitions, lawsuits or other restrictions that affect the transaction, and we propose how to clear them before signing. The documents involved are listed in our article on [title review (in Spanish)](/blog/estudio-de-titulos-de-propiedad).',
             },
             {
                 heading: 'Commercial leases.',
@@ -277,7 +280,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Building contracts.',
-                body: 'We advise project owners, real estate developers and construction companies on the negotiation, drafting and performance of building contracts: price and payment terms, deadlines, penalties, guarantees, acceptance of the works and liability for defects, with attention to the operational requirements of each project.',
+                body: 'We advise project owners, real estate developers and construction companies on the negotiation, drafting and performance of building contracts: price and payment terms, deadlines, penalties, guarantees, acceptance of the works and liability for defects, with attention to the operational requirements of each project. We have also published an article in Spanish on [building contracts for developers and construction companies](/blog/contrato-de-construccion-inmobiliarias-constructoras).',
             },
             {
                 heading: 'Urban planning and land use.',
@@ -341,7 +344,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Working hours and attendance control.',
-                body: 'Organization of shifts, schedules and overtime, and review of the attendance recording system, including the adjustments required by the gradual reduction of the working week.',
+                body: 'Organization of shifts, schedules and overtime, and review of the attendance recording system, including the adjustments required by the gradual reduction of the working week. The dates for each stage are in our article on the [40-hour week (in Spanish)](/blog/jornada-de-40-horas-empleador).',
             },
             {
                 heading: 'Terminations and reorganizations.',
@@ -349,7 +352,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Workplace harassment, sexual harassment and violence at work (Ley Karin).',
-                body: 'Design or review of the prevention protocol and of the complaint procedure. Once a complaint is received, advice on the protective measures, on the choice between an internal investigation and referral of the matter to the Inspección del Trabajo (Labor Inspectorate), and on the internal investigation through to its conclusions.',
+                body: 'Design or review of the prevention protocol and of the complaint procedure. Once a complaint is received, advice on the protective measures, on the choice between an internal investigation and referral of the matter to the Inspección del Trabajo (Labor Inspectorate), and on the internal investigation through to its conclusions. The company’s obligations are explained in our article on [Ley Karin (in Spanish)](/blog/ley-karin-obligaciones-del-empleador).',
             },
             {
                 heading: 'Contractors and temporary staffing agencies.',
@@ -372,7 +375,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         extra: [
             {
                 heading: 'Purpose of the review.',
-                body: 'The preventive labor review examines the company’s documents and practices in labor matters when no complaint or inspection is under way. The matters covered are set when the review is commissioned, and what is delivered depends on each of them.',
+                body: 'The preventive labor review examines the company’s documents and practices in labor matters when no complaint or inspection is under way. The matters covered are set when the review is commissioned, and what is delivered depends on each of them. Our article on the [labor audit (in Spanish)](/blog/auditoria-laboral-para-empresas) describes what is usually examined.',
             },
             {
                 heading: 'Hiring.',

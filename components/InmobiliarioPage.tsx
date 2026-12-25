@@ -94,23 +94,22 @@ const InmobiliarioPage: React.FC = () => {
       ]
     };
 
-    const linkClass = 'text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition';
-    const h2 = 'relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold';
-    const lista = 'border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2';
+    const linkClass = 'text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition';
 
     return (
         <>
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell area="Inmobiliario" title={<>Derecho Inmobiliario y Construcción</>}>
+            <ServiceShell area="Inmobiliario" title={<>Derecho Inmobiliario y Construcción</>} intro={
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                    <p>Una operación inmobiliaria se define antes de la escritura: en el estudio de los títulos del terreno, en las condiciones de la promesa y en el contrato de obra. Acompañamos cada una de esas etapas, desde la evaluación del terreno hasta la entrega del proyecto, incluidas la compraventa y el arriendo comercial.</p>
-                    <p>Cada una de esas etapas, sea la evaluación del terreno, el estudio de sus títulos, la negociación de la promesa o la contratación de la obra, supone decisiones con efectos jurídicos y económicos que se prolongan en el tiempo. Por eso la asesoría se integra al proyecto desde su planificación, cuando aún es posible sanear los títulos y ajustar las condiciones, y no se limita a revisar los documentos una vez redactados. Atendemos operaciones en Puerto Varas, Puerto Montt y la Región de Los Lagos.</p>
+                    <p>Asesoramos a inmobiliarias, constructoras y mandantes en cada etapa del proyecto: la evaluación del terreno y de sus títulos, los permisos, la promesa, el contrato de obra hasta la entrega, y la compraventa o el arriendo comercial.</p>
+                    <p>Una operación inmobiliaria se define antes de la escritura. Por eso la asesoría se integra al proyecto desde su planificación, cuando aún es posible sanear los títulos y ajustar las condiciones de cada contrato. Atendemos operaciones en Puerto Varas, Puerto Montt y la Región de Los Lagos.</p>
                 </div>
+            }>
 
-                <h2 className={h2}>Materias que cubrimos</h2>
-                <div className={lista}>
+                <h2 className="titulo-seccion">Materias que cubrimos</h2>
+                <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                     <p>
                         <strong>Compraventa y promesa de compraventa.</strong> Acompañamos la negociación y el cierre de promesas y compraventas de inmuebles hasta la <a href={CODIGO_CIVIL} target="_blank" rel="noopener noreferrer" className={linkClass}>escritura pública</a>: precio y forma de pago, garantías, plazos y consecuencias del incumplimiento.
                     </p>
@@ -118,10 +117,10 @@ const InmobiliarioPage: React.FC = () => {
                         <strong>Estudio de títulos.</strong> Antes de comprar, prometer o recibir un inmueble en garantía, revisamos sus títulos y antecedentes para detectar gravámenes, prohibiciones, juicios u otras limitaciones que afecten la operación, y proponemos cómo sanearlos antes de la firma.
                     </p>
                     <p>
-                        <strong>Arriendos comerciales.</strong> Contratos de arriendo de locales, oficinas y bodegas, redactados según el uso que tendrá el inmueble: plazo, renta y reajuste, garantías, mejoras y causales de término. Los conflictos de arriendo en general, como el no pago o la restitución del inmueble, se tratan en nuestra área de <a href="/abogado-arriendo-puerto-montt" onClick={(e) => { e.preventDefault(); navigateTo('/abogado-arriendo-puerto-montt'); }} className={linkClass}>Arriendos</a>.
+                        <strong>Arriendos comerciales.</strong> Redactamos contratos de arriendo de locales, oficinas y bodegas según el uso que tendrá el inmueble: plazo, renta y reajuste, garantías, mejoras y causales de término. Los conflictos de arriendo en general, como el no pago o la restitución del inmueble, se tratan en nuestra área de <a href="/abogado-arriendo-puerto-montt" onClick={(e) => { e.preventDefault(); navigateTo('/abogado-arriendo-puerto-montt'); }} className={linkClass}>Arriendos</a>.
                     </p>
                     <p>
-                        <strong>Contratos de construcción.</strong> Asesoramos a mandantes, inmobiliarias y constructoras en la negociación, redacción y ejecución de contratos de obra: precio y forma de pago, plazos, multas, garantías, recepción de la obra y responsabilidad por defectos, con atención a las exigencias operativas de cada proyecto.
+                        <strong>Contratos de construcción.</strong> Redactamos contratos de obra y asesoramos en su negociación y ejecución: precio y forma de pago, plazos, multas, garantías, recepción de la obra y responsabilidad por defectos.
                     </p>
                     <p>
                         <strong>Regulación urbanística y uso de suelo.</strong> Asesoramos en materias de <a href={LGUC} target="_blank" rel="noopener noreferrer" className={linkClass}>regulación urbanística</a> y uso de suelo: la lectura del plano regulador aplicable, las condiciones de edificación y los permisos de la Dirección de Obras Municipales que inciden en la viabilidad de un proyecto.
@@ -131,10 +130,10 @@ const InmobiliarioPage: React.FC = () => {
                     </p>
                 </div>
 
-                <h2 className={h2}>Preguntas frecuentes</h2>
-                <FaqAccordion items={faqs} />
-
                 <RelatedPosts service="inmobiliario" extraSlugs={ARTICULOS_EXTRA} />
+
+                <h2 className="titulo-seccion">Preguntas frecuentes</h2>
+                <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
             </ServiceShell>
         </>
     );

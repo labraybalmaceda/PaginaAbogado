@@ -1,12 +1,10 @@
-import React from 'react';
-import FadeInUp from './FadeInUp';
+import React, { useEffect, useRef, useState } from 'react';
 import { trackServiceClick } from '../services/tracking';
 import { navigateTo } from './blogUtils';
+import { FOTOS, srcSet, type Foto } from './fotosArea';
 import type { Lang } from './i18n';
-import DepthCard, { depthLayerStyle } from './DepthCard';
 
-// Tarjetas de Áreas de Práctica: blancas, sin íconos, con inclinación muy leve (DepthCard, 1°)
-// y sin brillo en los bordes. El botón lleva a la página del servicio.
+// Áreas de Práctica de la portada (español e inglés). El botón de cada área lleva a su página.
 // `trackingId` = nombre de seguimiento de siempre; no cambiar.
 
 interface Area {
@@ -16,6 +14,7 @@ interface Area {
     services: string[];
     ctaText: string;
     trackingId: string;
+    foto: Foto;
 }
 
 const AREAS: Record<Lang, Area[]> = {
@@ -23,7 +22,7 @@ const AREAS: Record<Lang, Area[]> = {
         {
             title: 'Corporativo',
             path: '/abogado-corporativo-puerto-montt',
-            promise: 'Constituir, estructurar y proteger la empresa antes de que haya conflicto.',
+            promise: 'Definir por escrito quién administra la sociedad, cómo entra un inversionista y cómo se retira un socio.',
             services: [
                 'Constitución y Modificación de Sociedades',
                 'Pactos de Accionistas y Estatutos',
@@ -31,12 +30,13 @@ const AREAS: Record<Lang, Area[]> = {
                 'Compraventa de Empresas y Due Diligence'
             ],
             ctaText: 'Ver Derecho Corporativo',
-            trackingId: 'Derecho Corporativo'
+            trackingId: 'Derecho Corporativo',
+            foto: FOTOS.Corporativo
         },
         {
             title: 'Derecho Laboral',
             path: '/abogado-laboral-puerto-montt',
-            promise: 'Contratos, jornada y prevención del acoso, y defensa del empleador ante la Inspección del Trabajo y los tribunales.',
+            promise: 'Asesoría a la empresa antes de decidir sobre sus trabajadores y defensa ante la Inspección del Trabajo y los tribunales.',
             services: [
                 'Contratos de Trabajo y Reglamento Interno',
                 'Jornada de Trabajo y Ley Karin',
@@ -44,7 +44,8 @@ const AREAS: Record<Lang, Area[]> = {
                 'Fiscalizaciones y Juicios Laborales'
             ],
             ctaText: 'Ver Derecho Laboral',
-            trackingId: 'Laboral'
+            trackingId: 'Laboral',
+            foto: FOTOS.Laboral
         },
         {
             title: 'Litigios Civiles y Comerciales',
@@ -57,12 +58,13 @@ const AREAS: Record<Lang, Area[]> = {
                 'Acciones Constitucionales: Protección e Inaplicabilidad'
             ],
             ctaText: 'Ver Litigios',
-            trackingId: 'Derecho Civil'
+            trackingId: 'Derecho Civil',
+            foto: FOTOS.Civil
         },
         {
             title: 'Derecho Concursal',
             path: '/abogado-insolvencia-puerto-montt',
-            promise: 'Reorganización, liquidación y representación de acreedores.',
+            promise: 'Alternativas legales para la empresa que no puede cumplir sus obligaciones y para la que debe cobrar a un deudor insolvente.',
             services: [
                 'Liquidación de la Empresa Deudora',
                 'Reorganización Judicial',
@@ -70,7 +72,8 @@ const AREAS: Record<Lang, Area[]> = {
                 'Representación de Acreedores y Verificación de Créditos'
             ],
             ctaText: 'Ver Derecho Concursal',
-            trackingId: 'Derecho Concursal'
+            trackingId: 'Derecho Concursal',
+            foto: FOTOS.Insolvencia
         },
         {
             title: 'Inmobiliario y Construcción',
@@ -83,7 +86,8 @@ const AREAS: Record<Lang, Area[]> = {
                 'Litigios por Incumplimiento y Defectos de Construcción'
             ],
             ctaText: 'Ver Inmobiliario y Construcción',
-            trackingId: 'Inmobiliario'
+            trackingId: 'Inmobiliario',
+            foto: FOTOS.Inmobiliario
         },
         {
             title: 'Administrativo y Regulatorio',
@@ -96,7 +100,8 @@ const AREAS: Record<Lang, Area[]> = {
                 'Agentes de Mercados Regulados'
             ],
             ctaText: 'Ver Administrativo y Regulatorio',
-            trackingId: 'Administrativo'
+            trackingId: 'Administrativo',
+            foto: FOTOS.Administrativo
         },
     ],
     en: [
@@ -111,7 +116,8 @@ const AREAS: Record<Lang, Area[]> = {
                 'Purchase and Sale of Companies and Due Diligence'
             ],
             ctaText: 'Corporate Law',
-            trackingId: 'Derecho Corporativo EN'
+            trackingId: 'Derecho Corporativo EN',
+            foto: FOTOS.Corporativo
         },
         {
             title: 'Labor Law',
@@ -124,7 +130,8 @@ const AREAS: Record<Lang, Area[]> = {
                 'Inspections and Labor Lawsuits'
             ],
             ctaText: 'Labor Law',
-            trackingId: 'Laboral EN'
+            trackingId: 'Laboral EN',
+            foto: FOTOS.Laboral
         },
         {
             title: 'Civil and Commercial Litigation',
@@ -137,7 +144,8 @@ const AREAS: Record<Lang, Area[]> = {
                 'Constitutional Actions: Protection and Inapplicability'
             ],
             ctaText: 'Litigation',
-            trackingId: 'Derecho Civil EN'
+            trackingId: 'Derecho Civil EN',
+            foto: FOTOS.Civil
         },
         {
             title: 'Insolvency Law',
@@ -150,7 +158,8 @@ const AREAS: Record<Lang, Area[]> = {
                 'Representation of Creditors and Filing of Claims'
             ],
             ctaText: 'Insolvency Law',
-            trackingId: 'Derecho Concursal EN'
+            trackingId: 'Derecho Concursal EN',
+            foto: FOTOS.Insolvencia
         },
         {
             title: 'Real Estate and Construction',
@@ -163,79 +172,138 @@ const AREAS: Record<Lang, Area[]> = {
                 'Litigation for Breach and Construction Defects'
             ],
             ctaText: 'Real Estate and Construction',
-            trackingId: 'Inmobiliario EN'
+            trackingId: 'Inmobiliario EN',
+            foto: FOTOS.Inmobiliario
         },
     ],
 };
 
-const TEXTOS = {
-    es: {
-        titulo: <>Áreas de Práctica</>,
-    },
-    en: {
-        titulo: <>Practice Areas</>,
-    },
-};
+const TITULOS: Record<Lang, string> = { es: 'Áreas de Práctica', en: 'Practice Areas' };
 
-const PracticeAreaCard: React.FC<Area> = ({ title, promise, services, ctaText, trackingId, path }) => (
-    <FadeInUp>
-        <DepthCard maxTilt={1} parallax={1}>
-            <div className="relative bg-white p-8 rounded-2xl border border-gray-200 flex flex-col h-full">
-                <div className="flex flex-col h-full" style={depthLayerStyle}>
-                    <h3 className="text-xl font-bold mb-2 text-brand-black text-center font-baskerville not-italic">
-                        <a href={path} onClick={(e) => { e.preventDefault(); navigateTo(path); }} className="hover:text-brand-gold transition">{title}</a>
-                    </h3>
-                    <div className="w-8 h-px bg-brand-gold mx-auto mb-4" aria-hidden="true" />
-                    <p className="text-sm text-gray-500 mb-6 text-center leading-relaxed">{promise}</p>
+const ESCRITORIO = '(min-width: 64rem)';
+// Tiempo que el mouse debe quedarse en una franja para abrirla: así no se abren todas al pasar de largo.
+const ESPERA_MOUSE_MS = 140;
+const MOVIMIENTO = 'duration-[600ms] ease-[cubic-bezier(0.22,0.8,0.2,1)] motion-reduce:transition-none';
 
-                    <ul className="space-y-3 mb-8 flex-grow">
-                        {services.map((service, index) => (
-                            <li key={index} className="flex items-start gap-2 text-sm text-gray-700">
-                                <svg className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7"/>
-                                </svg>
-                                {service}
-                            </li>
-                        ))}
-                    </ul>
-
-                    <a
-                        href={path}
-                        className="mt-auto inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-brand-black text-white hover:bg-brand-gold transition-colors duration-300"
-                        onClick={(e) => { e.preventDefault(); trackServiceClick(trackingId); navigateTo(path); }}
-                    >
-                        {ctaText}
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-                    </a>
-                </div>
-            </div>
-        </DepthCard>
-    </FadeInUp>
-);
-
-const PracticeAreas: React.FC<{ lang?: Lang }> = ({ lang: langProp }) => {
-    const lang: Lang = langProp ?? 'es';
-    const t = TEXTOS[lang];
+// Acordeón de fotos. Cada área es una franja horizontal con su foto; la abierta crece y muestra su texto.
+// Desde 1024 px siempre hay una abierta y el alto total es fijo, para que la página no se mueva: se abre
+// con el mouse, con un clic o con el teclado. Bajo 1024 px se abren y se cierran al tocarlas, cada una por
+// separado, y el texto va bajo la foto. Todas quedan en el HTML, también las cerradas, para los buscadores.
+const PracticeAreas: React.FC<{ lang?: Lang }> = ({ lang = 'es' }) => {
     const areas = AREAS[lang];
+    const [escritorio, setEscritorio] = useState(() => window.matchMedia(ESCRITORIO).matches);
+    const [abiertas, setAbiertas] = useState<number[]>([0]);
+    const espera = useRef(0);
 
+    useEffect(() => {
+        const consulta = window.matchMedia(ESCRITORIO);
+        const alCambiar = () => {
+            setEscritorio(consulta.matches);
+            if (consulta.matches) setAbiertas((a) => [a[a.length - 1] ?? 0]);
+        };
+        consulta.addEventListener('change', alCambiar);
+        return () => {
+            consulta.removeEventListener('change', alCambiar);
+            window.clearTimeout(espera.current);
+        };
+    }, []);
+
+    const alPulsar = (i: number) => {
+        window.clearTimeout(espera.current);
+        setAbiertas((a) => (escritorio ? [i] : a.includes(i) ? a.filter((x) => x !== i) : [...a, i]));
+    };
+
+    const alEntrar = (e: React.PointerEvent, i: number) => {
+        window.clearTimeout(espera.current);
+        if (escritorio && e.pointerType === 'mouse') espera.current = window.setTimeout(() => setAbiertas([i]), ESPERA_MOUSE_MS);
+    };
 
     return (
-        <section id="practicas" className="py-20 sm:py-28 bg-white overflow-hidden">
+        <section id="practicas" className="py-20 sm:py-28 bg-white">
             <div className="container mx-auto px-4 sm:px-6">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <div className="w-10 h-px bg-brand-gold mx-auto mb-6" aria-hidden="true" />
-                    <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-brand-black tracking-tight font-baskerville not-italic">
-                        {t.titulo}
-                    </h2>
-                </div>
+                <h2 className="mb-8 sm:mb-12 text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-brand-black tracking-tight font-baskerville not-italic">
+                    {TITULOS[lang]}
+                </h2>
 
-                {/* 6 tarjetas en español y 5 en inglés, cada una con 4 materias: 3 columnas en PC; la última fila queda centrada. */}
-                <div className="flex flex-wrap justify-center gap-8">
-                    {areas.map((area) => (
-                        <div key={area.path} className="grid w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]">
-                            <PracticeAreaCard {...area} />
-                        </div>
-                    ))}
+                {/* Alto en PC: 26rem de la franja abierta más 4.25rem por cada cerrada y 0.5rem entre franjas. */}
+                <div
+                    className="flex flex-col gap-2 lg:h-(--alto)"
+                    style={{ '--alto': `calc(26rem + ${areas.length - 1} * 4.75rem)` } as React.CSSProperties}
+                    onPointerLeave={() => window.clearTimeout(espera.current)}
+                >
+                    {areas.map((area, i) => {
+                        const visible = abiertas.includes(i);
+                        return (
+                            <div
+                                key={area.path}
+                                onPointerEnter={(e) => alEntrar(e, i)}
+                                className={`group relative isolate overflow-hidden rounded-md lg:shrink-0 lg:basis-17 lg:transition-[flex-grow] ${MOVIMIENTO} ${visible ? 'lg:grow' : 'lg:grow-0'}`}
+                            >
+                                {/* Foto: mide siempre lo mismo y la franja deja ver más o menos de ella. */}
+                                <div className={`absolute inset-x-0 top-0 -z-10 overflow-hidden bg-brand-black transition-[height] ${MOVIMIENTO} ${visible ? 'h-52' : 'h-22'} lg:h-full`}>
+                                    <img
+                                        src={area.foto.src}
+                                        srcSet={srcSet(area.foto)}
+                                        alt={area.foto.alt[lang]}
+                                        width={area.foto.width}
+                                        height={area.foto.height}
+                                        loading="lazy"
+                                        decoding="async"
+                                        className={`absolute left-0 top-1/2 w-full h-52 lg:h-[26rem] object-cover transition-[filter,translate] ${MOVIMIENTO} ${visible ? '' : 'saturate-[0.35] group-hover:saturate-100'}`}
+                                        style={{ objectPosition: area.foto.posicion, translate: `0 -${visible ? 50 : area.foto.franja ?? 50}%` }}
+                                    />
+                                    {/* Dos sombras, porque un degradado no se anima: la de la franja cerrada y la de la abierta. */}
+                                    <div className={`absolute inset-0 bg-linear-to-r from-brand-black/85 via-brand-black/60 to-brand-black/50 transition-opacity ${MOVIMIENTO} ${visible ? 'opacity-0' : 'group-hover:opacity-80'}`} />
+                                    <div className={`absolute inset-0 bg-linear-to-t from-brand-black/90 via-brand-black/45 to-transparent lg:bg-[linear-gradient(90deg,rgb(17_17_17/0.95),rgb(17_17_17/0.88)_40%,rgb(17_17_17/0.25)_75%,transparent)] transition-opacity ${MOVIMIENTO} ${visible ? '' : 'opacity-0'}`} />
+                                </div>
+
+                                <h3>
+                                    <button
+                                        type="button"
+                                        id={`area-${i}`}
+                                        aria-expanded={visible}
+                                        aria-controls={`area-${i}-detalle`}
+                                        onClick={() => alPulsar(i)}
+                                        className={`flex flex-col justify-end w-full rounded-md text-left text-white font-baskerville font-bold text-lg sm:text-xl lg:text-2xl leading-snug cursor-pointer transition-[height] ${MOVIMIENTO} ${visible ? 'h-52' : 'h-22'} lg:h-17 focus-visible:outline-2 focus-visible:outline-white focus-visible:-outline-offset-4`}
+                                    >
+                                        <span className="flex items-center justify-between gap-4 h-22 lg:h-17 px-5 lg:px-8">
+                                            {area.title}
+                                            <svg className={`shrink-0 w-4 h-4 text-[#E8B321] ${visible ? 'lg:invisible' : ''}`} viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                                                <path d="M1 8h14" />
+                                                <path d="M8 1v14" className={`origin-center transition-transform ${MOVIMIENTO} ${visible ? 'scale-y-0' : ''}`} />
+                                            </svg>
+                                        </span>
+                                    </button>
+                                </h3>
+
+                                <div
+                                    id={`area-${i}-detalle`}
+                                    role="region"
+                                    aria-labelledby={`area-${i}`}
+                                    inert={!visible}
+                                    className={`grid transition-[grid-template-rows] ${MOVIMIENTO} ${visible ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'} lg:absolute lg:inset-x-0 lg:top-17 lg:h-[21.75rem] lg:grid-rows-[1fr] lg:text-white lg:transition-opacity ${visible ? 'lg:opacity-100 lg:delay-150' : 'lg:opacity-0 lg:duration-200'}`}
+                                >
+                                    <div className="overflow-hidden">
+                                        <div className="flex flex-col h-full px-5 pt-6 pb-8 lg:pt-1 lg:px-8 lg:max-w-[48rem]">
+                                            <p className="text-base lg:text-lg leading-relaxed text-gray-700 lg:text-white lg:max-w-[38rem]">{area.promise}</p>
+                                            <ul className="mt-5 mb-7 lg:mb-0 lg:grid lg:grid-cols-2 lg:gap-x-10 border-b border-gray-200 lg:border-0">
+                                                {area.services.map((service) => (
+                                                    <li key={service} className="border-t border-gray-200 lg:border-white/25 py-3 text-[15px] leading-snug text-gray-700 lg:text-white/90">{service}</li>
+                                                ))}
+                                            </ul>
+                                            <a
+                                                href={area.path}
+                                                className="lg:mt-auto self-start inline-block py-3.5 px-6 rounded-md font-bold text-sm bg-brand-black text-white lg:ring-1 lg:ring-white/35 hover:bg-brand-gold hover:text-brand-black transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-brand-black lg:focus-visible:outline-white focus-visible:outline-offset-4"
+                                                onClick={(e) => { e.preventDefault(); trackServiceClick(area.trackingId); navigateTo(area.path); }}
+                                            >
+                                                {area.ctaText}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
                 </div>
             </div>
         </section>

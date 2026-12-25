@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import BlogDestacados from './components/BlogDestacados';
 import PracticeAreas from './components/PracticeAreas';
 import Testimonials from './components/Testimonials';
 import WhyChooseUs from './components/WhyChooseUs';
@@ -189,7 +188,7 @@ const App: React.FC = () => {
             path="/privacidad"
             jsonLd={WEBPAGE_PRIVACY}
         />
-        <PrivacyPolicy /><CookieBanner />
+        <PrivacyPolicy /><Footer /><CookieBanner />
     </>;
     if (route.name === 'thanks') return <>
         <Seo
@@ -263,7 +262,7 @@ const App: React.FC = () => {
             />
             <Header />
             <main>
-                <Hero bottom={<BlogDestacados />} />
+                <Hero />
                 <PracticeAreas />
                 <Testimonials />
                 <WhyChooseUs />

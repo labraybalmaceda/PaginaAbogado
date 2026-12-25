@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { trackFormSubmission, trackFormSubmissionError, trackWhatsAppConversion } from '../services/tracking';
 import type { Lang } from './i18n';
+import { IMAGENES } from './fotosArea';
 
 // Formulario de consulta en 3 pasos con barras de progreso.
 // Hecho a mano, sin librerías (inspirado en el "Stepper" de React Bits, modo lineal:
@@ -59,8 +60,8 @@ const TEXTOS = {
             telefono: 'Teléfono',
             consentimiento: 'Política de Privacidad',
         } as { [key: string]: string },
-        titulo: <>Consulta inicial</>,
-        paso: (n: number, total: number) => `Paso ${n} de ${total}`,
+        titulo: 'Conversemos',
+        bajada: 'Describa su consulta en tres pasos y nos comunicaremos con usted.',
         pasosAria: 'Pasos del formulario',
         pasoAria: (n: number, label: string, done: boolean) => `Paso ${n}: ${label}${done ? ' (completado, volver)' : ''}`,
         areaPregunta: 'Seleccione la materia de su consulta',
@@ -106,8 +107,8 @@ const TEXTOS = {
             telefono: 'Phone',
             consentimiento: 'Privacy Policy',
         } as { [key: string]: string },
-        titulo: <>Initial consultation</>,
-        paso: (n: number, total: number) => `Step ${n} of ${total}`,
+        titulo: 'Let’s talk',
+        bajada: 'Describe your matter in three steps and we will get in touch with you.',
         pasosAria: 'Form steps',
         pasoAria: (n: number, label: string, done: boolean) => `Step ${n}: ${label}${done ? ' (completed, go back)' : ''}`,
         areaPregunta: 'Select the area of law',
@@ -197,20 +198,18 @@ const validateField = (name: string, data: FormData, lang: Lang): string | null 
     }
 };
 
-const inputClass = "w-full px-5 py-4 border-2 border-gray-100 rounded-xl focus:border-brand-gold focus:ring-0 transition bg-gray-50 text-brand-black font-normal";
-const labelClass = "block text-[13px] font-normal text-brand-black";
+const inputClass = "w-full px-4 py-3.5 rounded-lg border border-white/35 bg-white/10 text-white placeholder:text-white/65 font-normal transition-colors focus:border-brand-gold focus:bg-white/15 focus:outline-2 focus:outline-brand-gold";
+const labelClass = "block text-[15px] font-normal text-white";
 const ErrorText: React.FC<{ msg?: string }> = ({ msg }) =>
-    msg ? <p className="text-red-500 text-[10px] font-normal mt-1" role="alert">{msg}</p> : null;
+    msg ? <p className="text-red-200 text-[13px] font-normal mt-1" role="alert">{msg}</p> : null;
 
 interface ConsultationFormProps {
     lang?: Lang;
     /** Área que viene marcada (valor de `areaOptions`); se puede cambiar. */
     area?: string;
-    /** Color con que empieza el degradado de la foto: el del fondo de la sección anterior. */
-    fondoSuperior?: string;
 }
 
-const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, area = '', fondoSuperior = 'rgb(249, 250, 251)' }) => {
+const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, area = '' }) => {
     const lang: Lang = langProp ?? 'es';
     const t = TEXTOS[lang];
     const [formData, setFormData] = useState<FormData>({
@@ -334,50 +333,52 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
     };
 
     return (
-        <section id="consulta" className="py-20 sm:py-28 bg-cover bg-center overflow-hidden" style={{ backgroundImage: `linear-gradient(to bottom, ${fondoSuperior} 0%, rgba(17, 17, 17, 0.75) 12%, rgba(17, 17, 17, 0.8) 100%), url('/foto2.jpg')` }}>
-            <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
-                <div className="bg-white p-6 sm:p-12 rounded-3xl shadow-2xl border border-gray-100 relative">
+        <section id="consulta" className="consulta-fondo relative isolate py-16 sm:py-24 lg:py-28 overflow-hidden text-white">
+            <img
+                src={IMAGENES.llanquihue.src}
+                alt={IMAGENES.llanquihue.alt[lang]}
+                width={IMAGENES.llanquihue.width}
+                height={IMAGENES.llanquihue.height}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 -z-20 w-full h-full object-cover object-[30%_50%] lg:object-[50%_40%]"
+            />
+            <div className="container mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_34rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_38rem] xl:gap-16">
+                <div className="mb-8 lg:mb-0">
+                    <h2 className="text-4xl sm:text-5xl xl:text-6xl font-bold font-baskerville tracking-tight not-italic">
+                        {t.titulo}
+                    </h2>
+                    <p className="mt-4 lg:mt-6 max-w-[26rem] text-base lg:text-lg leading-relaxed">{t.bajada}</p>
+                </div>
 
-                    <div className="text-center mb-8 sm:mb-10">
-                        <div className="w-10 h-px bg-brand-gold mx-auto mb-6" aria-hidden="true" />
-                        <h2 className="text-3xl sm:text-4xl font-bold text-brand-black font-baskerville tracking-tight not-italic">
-                            {t.titulo}
-                        </h2>
-                    </div>
-
-                    {/* Progreso: una barra por paso. Se puede volver a un paso ya hecho, no saltar adelante. */}
-                    <div className="mb-8">
-                        <div className="flex items-center justify-between mb-3">
-                            <p className="text-[13px] font-normal text-brand-gold">
-                                {t.paso(step + 1, STEP_FIELDS.length)}
-                            </p>
-                        </div>
-                        <ol className="grid grid-cols-3 gap-2" aria-label={t.pasosAria}>
-                            {t.pasos.map((label, i) => {
-                                const done = i < step;
-                                const current = i === step;
-                                return (
-                                    <li key={label}>
-                                        <button
-                                            type="button"
-                                            onClick={() => done && goTo(i)}
-                                            disabled={!done}
-                                            aria-current={current ? 'step' : undefined}
-                                            aria-label={t.pasoAria(i + 1, label, done)}
-                                            className={`block w-full py-2 ${done ? 'cursor-pointer' : 'cursor-default'}`}
-                                        >
-                                            <span className="block h-1.5 rounded-full bg-gray-100 overflow-hidden">
-                                                <span
-                                                    className="block h-full rounded-full bg-brand-gold transition-[width] duration-500 ease-out"
-                                                    style={{ width: done || current ? '100%' : '0%' }}
-                                                />
-                                            </span>
-                                        </button>
-                                    </li>
-                                );
-                            })}
-                        </ol>
-                    </div>
+                <div className="vidrio-denso rounded-2xl p-5 sm:p-10">
+                    {/* Progreso: una barra por paso, con su nombre. Se puede volver a un paso ya hecho, no saltar adelante. */}
+                    <ol className="grid grid-cols-3 gap-3 mb-8" aria-label={t.pasosAria}>
+                        {t.pasos.map((label, i) => {
+                            const done = i < step;
+                            const current = i === step;
+                            return (
+                                <li key={label}>
+                                    <button
+                                        type="button"
+                                        onClick={() => done && goTo(i)}
+                                        disabled={!done}
+                                        aria-current={current ? 'step' : undefined}
+                                        aria-label={t.pasoAria(i + 1, label, done)}
+                                        className={`block w-full py-2 text-left ${done ? 'cursor-pointer' : 'cursor-default'}`}
+                                    >
+                                        <span className="block h-[3px] bg-white/25 overflow-hidden">
+                                            <span
+                                                className="block h-full bg-brand-gold transition-[width] duration-500 ease-out"
+                                                style={{ width: done || current ? '100%' : '0%' }}
+                                            />
+                                        </span>
+                                        <span className={`block mt-2.5 text-[13px] sm:text-sm ${current ? 'font-semibold text-white' : 'text-white/75'}`}>{label}</span>
+                                    </button>
+                                </li>
+                            );
+                        })}
+                    </ol>
 
                     <form name="consulta" onSubmit={handleSubmit} noValidate data-netlify="true" netlify-honeypot="bot-field">
                         <input type="hidden" name="form-name" value="consulta" />
@@ -390,15 +391,15 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                             {step === 0 && (
                                 <>
                                     <fieldset className="space-y-3">
-                                        <legend className={`${labelClass} mb-3`}>{t.areaPregunta} <span className="text-brand-gold">*</span></legend>
+                                        <legend className={`${labelClass} mb-3`}>{t.areaPregunta}{'\u00a0'}<span className="text-white/75">*</span></legend>
                                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                                             {areaOptions.map(option => {
                                                 const selected = formData.area === option.value;
                                                 return (
                                                     <label
                                                         key={option.value}
-                                                        className={`flex items-center justify-center text-center px-3 py-4 rounded-xl border-2 text-sm font-normal cursor-pointer transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-gold/40 ${
-                                                            selected ? 'border-brand-gold bg-brand-gold/10 text-brand-black' : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-brand-gold/40'
+                                                        className={`flex items-center justify-center text-center px-3 py-3.5 rounded-lg border text-sm cursor-pointer transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-white has-[:focus-visible]:outline-offset-2 ${
+                                                            selected ? 'border-brand-gold bg-brand-gold text-brand-black font-semibold' : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
                                                         }`}
                                                     >
                                                         <input type="radio" name="area" value={option.value} checked={selected} onChange={handleChange} className="sr-only" />
@@ -414,13 +415,13 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
 
                             {step === 1 && (
                                 <div className="space-y-2">
-                                    <label htmlFor="descripcion" className={labelClass}>{t.descripcion} <span className="text-brand-gold">*</span></label>
+                                    <label htmlFor="descripcion" className={labelClass}>{t.descripcion}{'\u00a0'}<span className="text-white/75">*</span></label>
                                     <textarea id="descripcion" name="descripcion" value={formData.descripcion} onChange={handleChange} required rows={7} maxLength={LIMITES.descripcion} placeholder={t.descripcionEj} className={`${inputClass} resize-none`}></textarea>
                                     <div className="flex items-start justify-between gap-4">
                                         <div>
                                             <ErrorText msg={errors.descripcion} />
                                         </div>
-                                        <p className={`shrink-0 text-[11px] font-normal tabular-nums ${palabras > MAX_PALABRAS ? 'text-red-500' : 'text-gray-400'}`} aria-live="polite">
+                                        <p className={`shrink-0 text-[13px] font-normal tabular-nums ${palabras > MAX_PALABRAS ? 'text-red-200' : 'text-white/75'}`} aria-live="polite">
                                             {palabras} / {MAX_PALABRAS} {t.palabras}
                                         </p>
                                     </div>
@@ -430,31 +431,31 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                             {step === 2 && (
                                 <>
                                     <div className="space-y-2">
-                                        <label htmlFor="nombre" className={labelClass}>{t.nombre} <span className="text-brand-gold">*</span></label>
+                                        <label htmlFor="nombre" className={labelClass}>{t.nombre}{'\u00a0'}<span className="text-white/75">*</span></label>
                                         <input type="text" id="nombre" name="nombre" value={formData.nombre} onChange={handleChange} required maxLength={LIMITES.nombre} autoComplete="name" className={inputClass} />
                                         <ErrorText msg={errors.nombre} />
                                     </div>
                                     <div className="grid sm:grid-cols-2 gap-6">
                                         <div className="space-y-2">
-                                            <label htmlFor="email" className={labelClass}>{t.email} <span className="text-brand-gold">*</span></label>
+                                            <label htmlFor="email" className={labelClass}>{t.email}{'\u00a0'}<span className="text-white/75">*</span></label>
                                             <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required maxLength={LIMITES.email} autoComplete="email" className={inputClass} />
                                             <ErrorText msg={errors.email} />
                                         </div>
                                         <div className="space-y-2">
-                                            <label htmlFor="telefono" className={labelClass}>{t.telefono} <span className="text-brand-gold">*</span></label>
+                                            <label htmlFor="telefono" className={labelClass}>{t.telefono}{'\u00a0'}<span className="text-white/75">*</span></label>
                                             <input type="tel" id="telefono" name="telefono" value={formData.telefono} onChange={handleChange} required maxLength={LIMITES.telefono} inputMode="tel" autoComplete="tel" className={inputClass} />
                                             <ErrorText msg={errors.telefono} />
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-                                        <input type="checkbox" id="consentimiento" name="consentimiento" checked={formData.consentimiento} onChange={handleChange} required className="mt-1 w-5 h-5 text-brand-gold border-gray-300 rounded focus:ring-0 cursor-pointer" />
+                                    <div className="flex items-start gap-3 pt-1">
+                                        <input type="checkbox" id="consentimiento" name="consentimiento" checked={formData.consentimiento} onChange={handleChange} required className="mt-0.5 w-5 h-5 shrink-0 accent-brand-gold cursor-pointer" />
                                         <div className="space-y-1">
-                                            <label htmlFor="consentimiento" className="text-xs sm:text-sm text-gray-600 font-medium cursor-pointer">
-                                                {t.consentimientoAntes}<a href="/privacidad" role="button" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/privacidad'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold underline hover:text-brand-black transition-colors">{t.privacidad}</a>{t.consentimientoDespues} <span className="text-brand-gold">*</span>
+                                            <label htmlFor="consentimiento" className="text-sm leading-relaxed text-white cursor-pointer">
+                                                {t.consentimientoAntes}<a href="/privacidad" role="button" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/privacidad'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="underline underline-offset-2 hover:text-white/75 transition-colors">{t.privacidad}</a>{t.consentimientoDespues}{'\u00a0'}<span className="text-white/75">*</span>
                                             </label>
-                                            <p className="text-[10px] text-gray-400 font-medium">{t.datos}</p>
-                                            {errors.consentimiento && <span className="block text-red-500 text-[10px] font-normal" role="alert">{errors.consentimiento}</span>}
+                                            <p className="text-[13px] text-white/75">{t.datos}</p>
+                                            {errors.consentimiento && <span className="block text-red-200 text-[13px] font-normal" role="alert">{errors.consentimiento}</span>}
                                         </div>
                                     </div>
                                 </>
@@ -462,20 +463,20 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                         </div>
 
                         {Object.keys(errors).length > 0 && (
-                          <div className="mt-6 bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-xl text-sm" role="alert">
+                          <div className="mt-6 bg-amber-50 text-amber-900 p-4 rounded-lg text-sm" role="alert">
                             <strong className="font-normal">{t.revise(Object.keys(errors).length)}</strong>
                             {Object.keys(errors).map(k => t.campos[k] || k).join(', ')}.
                           </div>
                         )}
 
                         {status === 'error' && (
-                          <div className="mt-6 bg-gray-50 border border-gray-200 text-brand-black p-4 rounded-xl text-center text-sm" role="alert">
+                          <div className="mt-6 bg-white text-brand-black p-4 rounded-lg text-center text-sm" role="alert">
                             {t.errorEnvio}{' '}
                             <a
                                 href="https://wa.me/56977646224"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-normal text-brand-gold underline hover:text-brand-black transition-colors"
+                                className="font-normal text-[#8A6707] underline hover:text-brand-black transition-colors"
                                 onClick={() => {
                                     if (typeof (window as any).gtag === 'function') {
                                         (window as any).gtag('event', 'conversion', {
@@ -497,9 +498,8 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                                 <button
                                     type="button"
                                     onClick={() => goTo(step - 1)}
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-4 text-sm font-normal text-gray-500 hover:text-brand-black transition-colors cursor-pointer"
+                                    className="inline-flex items-center justify-center px-6 py-4 sm:pl-0 text-sm font-normal text-white/80 hover:text-white transition-colors cursor-pointer"
                                 >
-                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
                                     {t.atras}
                                 </button>
                             ) : <span className="hidden sm:block" />}
@@ -507,14 +507,9 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                             <button
                                 type="submit"
                                 disabled={status === 'loading'}
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-5 text-base sm:text-lg font-normal rounded-xl bg-brand-black text-white hover:bg-brand-gold transition-all duration-300 shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                className="w-full sm:w-auto inline-flex items-center justify-center px-10 py-4 text-base font-bold rounded-lg bg-brand-black text-white hover:bg-brand-gold hover:text-brand-black transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                             >
-                                {step < last ? (
-                                    <>
-                                        {t.continuar}
-                                        <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-                                    </>
-                                ) : status === 'loading' ? t.procesando : t.enviar}
+                                {step < last ? t.continuar : status === 'loading' ? t.procesando : t.enviar}
                             </button>
                         </div>
 

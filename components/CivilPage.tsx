@@ -4,24 +4,27 @@ import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
 import RelatedPosts from './RelatedPosts';
 
+// Artículo 1317 del Código Civil, el mismo enlace que usa el artículo sobre el juicio de partición.
+const CC_1317 = 'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8719241';
+
 const CivilPage: React.FC = () => {
 
     const faqs = [
         {
             question: '¿Conviene asesorarse antes de firmar un contrato?',
-            answer: 'Sí. Revisamos y redactamos contratos para que digan lo que las partes realmente necesitan. Eso incluye dejar claras las formas de término, incorporar las cláusulas esenciales y asegurarnos de que el contrato esté dentro de lo que permite la ley. Un contrato bien hecho evita la mayoría de los problemas, por eso siempre es mejor asesorarse antes de firmar.'
+            answer: 'Sí. Redactamos o revisamos el contrato para que recoja lo que las partes acordaron, regule con claridad las formas de término, contenga las cláusulas esenciales y se ajuste a la ley. El momento de corregirlo es antes de la firma.'
         },
         {
-            question: '¿Puedo demandar si no tengo contrato escrito?',
-            answer: 'Sí. La falta de contrato escrito no impide demandar, pero sí afecta la prueba disponible. En ese caso hay que acreditar la existencia de la obligación con otros medios: correos electrónicos, mensajes, testigos o transferencias bancarias.'
+            question: '¿Se puede demandar si no hay contrato escrito?',
+            answer: 'Sí. La falta de contrato escrito no impide demandar, pero sí afecta la prueba disponible. En ese caso, la existencia de la obligación debe acreditarse por otros medios: correos electrónicos, mensajes, testigos o transferencias bancarias.'
         },
         {
-            question: '¿Qué necesito para iniciar un cobro ejecutivo?',
+            question: '¿Qué se necesita para iniciar un cobro ejecutivo?',
             answer: 'Se necesita un título ejecutivo: un pagaré, una factura con mérito ejecutivo o una sentencia firme. Con el documento a la vista, evaluamos si el caso es viable y cómo proceder.'
         },
         {
-            question: '¿Qué pasa si los herederos no se ponen de acuerdo para dividir una herencia?',
-            answer: 'La ley no obliga a nadie a quedarse para siempre como dueño compartido de una herencia. Cualquier heredero puede pedir que se divida, y cuando no hay acuerdo, esa división la resuelve un juez partidor. Lo mismo ocurre tras un divorcio, cuando los ex cónyuges no logran ponerse de acuerdo sobre cómo repartir los bienes y quién se queda con qué. Ambos casos los tramitamos.'
+            question: '¿Qué ocurre si los herederos no llegan a acuerdo para dividir una herencia?',
+            answer: 'La ley no obliga a los herederos a permanecer indefinidamente en comunidad. Cualquiera de ellos puede pedir la partición y, cuando no hay acuerdo, la resuelve un juez partidor. Lo mismo ocurre tras un divorcio, si los ex cónyuges no acuerdan cómo dividir y adjudicar los bienes. Tramitamos ambos casos.'
         }
     ];
 
@@ -85,15 +88,15 @@ const CivilPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell area="Civil" title={<>Litigios Civiles y Comerciales</>}>
-
+            <ServiceShell area="Civil" title={<>Litigios Civiles y Comerciales</>} intro={
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
                             <p>Los litigios civiles y comerciales son una de nuestras principales áreas de práctica. Nos especializamos en causas por incumplimientos contractuales, ya sean civiles o derivadas de relaciones comerciales, en la interposición de acciones constitucionales y en arbitrajes nacionales e internacionales.</p>
                             <p>Cada litigio parte por una evaluación de su conveniencia: la prueba disponible, el tiempo que puede tomar el proceso y la existencia de bienes del demandado con que se pueda hacer efectiva la sentencia. Una sentencia favorable vale en la medida en que puede cobrarse: por eso, desde el inicio se identifica el patrimonio del demandado y, cuando procede, se piden medidas precautorias para asegurarlo y que exista dónde cobrar lo que se ordene pagar.</p>
                         </div>
+            }>
                         
-                        <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Materias que cubrimos</h2>
-                        <div className="border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2">
+                        <h2 className="titulo-seccion">Materias que cubrimos</h2>
+                        <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                             <p>
                                 <strong>Indemnizaciones de perjuicios.</strong> Ante un incumplimiento contractual, la ley reconoce al acreedor la facultad de exigir el cumplimiento forzado de la obligación o de pedir la resolución del contrato, y en ambos casos la indemnización de los perjuicios que el incumplimiento le causó. Cuando el daño proviene de un hecho ilícito entre personas que no estaban vinculadas por un contrato, procede la responsabilidad extracontractual, que exige acreditar la conducta, la culpa o el dolo, el daño y su relación causal. En una y otra vía, el monto que se obtiene depende de la prueba de los perjuicios. Evaluamos con el cliente si el caso justifica litigar, considerando el monto del daño, la prueba disponible y el tiempo que toma el proceso, antes de recomendar una acción judicial.
                             </p>
@@ -101,10 +104,10 @@ const CivilPage: React.FC = () => {
                                 <strong>Cobro ejecutivo.</strong> Cuando el crédito consta en un título ejecutivo, como un pagaré, una factura impaga o una sentencia firme, la ley permite perseguir su pago sin juicio ordinario. Tramitamos el cobro desde la demanda hasta el embargo y el remate de bienes, si el deudor no paga voluntariamente.
                             </p>
                             <p>
-                                <strong>Arbitrajes.</strong> Representación en el arbitraje, desde la designación del árbitro y el procedimiento hasta el cumplimiento del laudo.
+                                <strong>Arbitrajes.</strong> Asumimos la representación en cada etapa del arbitraje: la designación del árbitro, el procedimiento y el cumplimiento del laudo.
                             </p>
                             <p>
-                                <strong>Herencias y conflictos entre herederos.</strong> Los bienes de una herencia quedan en comunidad entre los herederos hasta que se dividen. Ninguno está obligado a permanecer en esa indivisión, y la partición puede pedirse siempre, salvo que los herederos hayan pactado lo contrario (art. 1317 del Código Civil). Representamos a los herederos en los juicios de partición, asesoramos en la compra o venta de derechos hereditarios y de los inmuebles que forman parte de la sucesión, junto con la tramitación de la posesión efectiva.
+                                <strong>Herencias y conflictos entre herederos.</strong> Los bienes de una herencia quedan en comunidad entre los herederos hasta que se dividen. Ninguno está obligado a permanecer en esa indivisión, y la partición puede pedirse siempre, salvo que los herederos hayan pactado lo contrario (<a href={CC_1317} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">art. 1317 del Código Civil</a>). Representamos a los herederos en los juicios de partición, asesoramos en la compra o venta de derechos hereditarios y de los inmuebles que forman parte de la sucesión, junto con la tramitación de la posesión efectiva.
                             </p>
                             <p>
                                 <strong>Acciones reivindicatorias y de restitución.</strong> La acción reivindicatoria es la que tiene el dueño de una cosa de la que no está en posesión, para que quien la posee sea condenado a restituírsela (art. 889 del Código Civil). La acción de precario permite recuperar un bien ocupado sin contrato y por ignorancia o mera tolerancia del dueño (art. 2195 del Código Civil). Las acciones de restitución, en cambio, se dirigen contra quien tiene la cosa en virtud de un contrato y debe devolverla, por ejemplo al término de un arriendo o de un comodato. Evaluamos cuál corresponde según el título del ocupante y la prueba del dominio o del contrato.
@@ -114,10 +117,10 @@ const CivilPage: React.FC = () => {
                             </p>
                         </div>
 
-                        <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Preguntas frecuentes</h2>
-                        <FaqAccordion items={faqs} />
-
                         <RelatedPosts service="civil" />
+
+                        <h2 className="titulo-seccion">Preguntas frecuentes</h2>
+                        <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
             </ServiceShell>
         </>
     );

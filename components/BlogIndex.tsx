@@ -7,8 +7,8 @@ import { indexablePosts } from '../content/blog';
 import { SERVICES } from '../content/blog/services';
 import type { ServiceKey } from '../content/blog/types';
 import { navigateTo, BASE_URL, formatDate } from './blogUtils';
-import DepthCard, { depthLayerStyle } from './DepthCard';
-import PageHero from './PageHero';
+import CabeceraFoto, { Raya } from './CabeceraFoto';
+import { FOTOS } from './fotosArea';
 
 // Nombre corto de cada área para los botones de filtro.
 const ETIQUETA_CORTA: Record<ServiceKey, string> = {
@@ -94,11 +94,12 @@ const BlogIndex: React.FC = () => {
         setQuery('');
     };
 
-    const pillClass = (activa: boolean) =>
-        `px-4 py-2 rounded-full text-xs sm:text-sm font-normal border transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/60 ${
+    // Filtros como texto: el elegido queda en negro y subrayado en dorado.
+    const filtroClass = (activa: boolean) =>
+        `py-2 text-[15px] cursor-pointer underline-offset-8 decoration-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-black focus-visible:outline-offset-4 ${
             activa
-                ? 'bg-brand-black border-brand-black text-white'
-                : 'bg-white border-gray-300 text-gray-600 hover:border-brand-black hover:text-brand-black'
+                ? 'font-semibold text-brand-black underline decoration-brand-gold'
+                : 'text-gray-600 hover:text-brand-black hover:underline decoration-gray-300'
         }`;
 
     return (
@@ -111,46 +112,35 @@ const BlogIndex: React.FC = () => {
             />
             <Header />
 
-            <main className="overflow-hidden">
-                <PageHero
-                    title="Publicaciones"
-                    image="/fondo-articulo-blog.jpg"
-                    imageClass="bg-position-[30%_center] md:bg-center"
-                    sinPanel
-                />
+            <main className="overflow-x-clip">
+                <CabeceraFoto foto={FOTOS.Civil} title="Publicaciones">
+                    <p className="mt-5 text-[15px] sm:text-base leading-[1.8] text-gray-700">
+                        Artículos y guías sobre las materias en que nos especializamos, elaborados conforme a la legislación actual y a la práctica comercial.
+                    </p>
+                </CabeceraFoto>
 
-                <div className="container mx-auto px-4 sm:px-6 max-w-5xl py-12 sm:py-16">
-                    <header className="mb-10 sm:mb-12 max-w-[38rem]">
-                        <h1 className="text-3xl sm:text-4xl font-bold font-baskerville tracking-tight not-italic leading-tight text-brand-black">
-                            Publicaciones
-                        </h1>
-                        <p className="mt-4 text-[15px] sm:text-base leading-[1.8] text-gray-700">
-                            Artículos y guías sobre las materias en que nos especializamos, elaborados conforme a la legislación actual y a la práctica comercial.
-                        </p>
-                    </header>
-
-
+                <div className="container mx-auto px-4 sm:px-6 max-w-6xl py-12 sm:py-16">
                     {posts.length === 0 ? (
                         <p className="text-gray-600 text-[15px] leading-relaxed">
                             Estamos preparando los primeros artículos. Vuelva pronto.
                         </p>
                     ) : (
                         <>
-                            {/* Filtros por área */}
-                            <div role="group" aria-label="Filtrar artículos por área" className="flex flex-wrap gap-2 mb-4">
-                                <button type="button" aria-pressed={area === 'todas'} onClick={() => setArea('todas')} className={pillClass(area === 'todas')}>
+                            {/* Filtros por área y buscador */}
+                            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-12 mb-8 lg:mb-10">
+                            <div role="group" aria-label="Filtrar artículos por área" className="flex flex-wrap gap-x-6">
+                                <button type="button" aria-pressed={area === 'todas'} onClick={() => setArea('todas')} className={filtroClass(area === 'todas')}>
                                     Todos
                                 </button>
                                 {areas.map((key) => (
-                                    <button key={key} type="button" aria-pressed={area === key} onClick={() => setArea(key)} className={pillClass(area === key)}>
+                                    <button key={key} type="button" aria-pressed={area === key} onClick={() => setArea(key)} className={filtroClass(area === key)}>
                                         {ETIQUETA_CORTA[key]}
                                     </button>
                                 ))}
                             </div>
 
-                            {/* Buscador */}
-                            <div className="relative mb-8">
-                                <svg aria-hidden="true" className="absolute z-10 left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                            <div className="relative lg:w-72 lg:shrink-0">
+                                <svg aria-hidden="true" className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                                     <circle cx="11" cy="11" r="7" />
                                     <path strokeLinecap="round" d="m20 20-3.5-3.5" />
                                 </svg>
@@ -160,45 +150,40 @@ const BlogIndex: React.FC = () => {
                                     onChange={(e) => setQuery(e.target.value)}
                                     maxLength={80}
                                     aria-label="Buscar artículos"
-                                    className="w-full rounded-full bg-white border border-gray-300 pl-12 pr-5 py-3.5 text-[15px] text-brand-black placeholder:text-gray-400 focus:outline-none focus:border-brand-gold transition-colors"
+                                    placeholder="Buscar"
+                                    className="w-full bg-white border-b border-gray-300 pl-8 pr-2 py-2.5 text-base lg:text-[15px] text-brand-black placeholder:text-gray-500 focus:outline-none focus:border-brand-black transition-colors"
                                 />
                             </div>
 
+                            </div>
+
                             {visibles.length === 0 ? (
-                                <div className="text-center py-16 px-4 rounded-2xl border border-gray-200 bg-white">
+                                <div className="border-t border-gray-200 py-10">
                                     <p className="text-gray-600 mb-5">No hay artículos que coincidan con la búsqueda.</p>
-                                    <button type="button" onClick={limpiarFiltros} className={pillClass(true)}>
+                                    <button type="button" onClick={limpiarFiltros} className={filtroClass(true)}>
                                         Ver todos los artículos
                                     </button>
                                 </div>
                             ) : (
-                                <div className="grid gap-5 md:grid-cols-2">
+                                <div className="grid md:grid-cols-2 md:gap-x-12">
                                     {visibles.map((post) => (
-                                        <DepthCard key={post.slug} rounded="rounded-2xl">
-                                                <article className="relative h-full bg-white rounded-2xl border border-gray-200 hover:border-gray-300 transition-colors">
-                                                    <div className="flex flex-col h-full p-6 sm:p-7" style={depthLayerStyle}>
-                                                        <p className="text-xs text-brand-gold font-bold mb-3">
-                                                            {SERVICES[post.service].label}
-                                                        </p>
-                                                        <h2 className="text-lg sm:text-xl font-bold font-baskerville tracking-tight mb-3 leading-snug">
-                                                            <a
-                                                                href={`/blog/${post.slug}`}
-                                                                onClick={(e) => abrirArticulo(e, post.slug)}
-                                                                className="text-brand-black hover:text-brand-gold transition after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand-gold"
-                                                            >
-                                                                {post.title}
-                                                            </a>
-                                                        </h2>
-                                                        <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed mb-5 line-clamp-3">{post.excerpt}</p>
-                                                        <div className="mt-auto flex items-center justify-between gap-4 text-xs">
-                                                            <time dateTime={post.date} className="text-gray-400">{formatDate(post.date)}</time>
-                                                            <span aria-hidden="true" className="font-normal text-brand-black whitespace-nowrap">
-                                                                Leer →
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </article>
-                                        </DepthCard>
+                                        <article key={post.slug} className="group relative border-t border-gray-200 py-6 lg:py-8">
+                                            <h2 className="text-lg sm:text-xl font-bold font-baskerville tracking-tight leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">
+                                                <a
+                                                    href={`/blog/${post.slug}`}
+                                                    onClick={(e) => abrirArticulo(e, post.slug)}
+                                                    className="text-brand-black after:absolute after:inset-0 focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand-black"
+                                                >
+                                                    {post.title}
+                                                </a>
+                                            </h2>
+                                            <p className="mt-2 text-sm text-gray-600">
+                                                <span className="text-[#8A6707] font-semibold">{SERVICES[post.service].label}</span>
+                                                <Raya />
+                                                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                                            </p>
+                                            <p className="mt-3 text-[15px] text-gray-600 leading-relaxed line-clamp-3">{post.excerpt}</p>
+                                        </article>
                                     ))}
                                 </div>
                             )}
