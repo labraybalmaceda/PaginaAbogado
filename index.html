@@ -4,15 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Precarga la foto del hero solo en las páginas que la usan (portada y páginas de servicio, también en inglés), para mejorar el LCP en móvil -->
+    <!-- Precarga la foto que va arriba en cada página (portada, servicios, Nosotros y /blog), para mejorar el LCP en móvil.
+         shortcut: repite el mapa de fotos de components/fotosArea.ts, porque este script corre antes que React; si allá cambia una foto o se agrega una página, cambiarla también aquí. -->
     <script>
       (function () {
-        var p = location.pathname;
-        if (p === '/' || p.indexOf('/abogado-') === 0 || p.indexOf('/asesoria-') === 0 || p === '/en' || p.indexOf('/en/') === 0) {
+        // [archivo, ancho en px]. El ancho solo va si la foto tiene copia chica (-1200), para precargar la misma que elige la página.
+        var foto = {
+          '/': ['fotohero'],
+          '/en': ['fotohero'],
+          '/blog': ['fondo-articulo-blog', 1920],
+          '/nosotros': ['volcan-osorno-lago', 1600],
+          '/abogado-corporativo-puerto-montt': ['edificio-piedra', 1920],
+          '/abogado-civil-puerto-montt': ['fondo-articulo-blog', 1920],
+          '/abogado-insolvencia-puerto-montt': ['puerto-contenedores', 1734],
+          '/abogado-inmobiliario-puerto-montt': ['gruas-construccion', 1600],
+          '/abogado-administrativo-puerto-montt': ['caleta-los-lagos', 1600],
+          '/abogado-laboral-puerto-montt': ['casos-iglesia-puerto-varas'],
+          '/abogado-arriendo-puerto-montt': ['departamentos-blancos', 1600],
+          '/abogado-familia-puerto-montt': ['fotohero'],
+          '/en/corporate-law': ['edificio-piedra', 1920],
+          '/en/litigation': ['fondo-articulo-blog', 1920],
+          '/en/insolvency': ['puerto-contenedores', 1734],
+          '/en/real-estate-and-construction': ['gruas-construccion', 1600],
+          '/en/labor-law': ['casos-iglesia-puerto-varas']
+        }[location.pathname.replace(/\/+$/, '') || '/'];
+        if (foto) {
           var l = document.createElement('link');
           l.rel = 'preload';
           l.as = 'image';
-          l.href = '/fotohero.webp';
+          l.href = '/' + foto[0] + '.webp';
+          if (foto[1]) l.setAttribute('imagesrcset', '/' + foto[0] + '-1200.webp 1200w, ' + l.getAttribute('href') + ' ' + foto[1] + 'w');
           l.setAttribute('fetchpriority', 'high');
           document.head.appendChild(l);
         }
@@ -45,10 +66,10 @@
       gtag('config', 'G-JZ8Y51YTZK');
     </script>
 
-    <!-- Google Fonts: Libre Baskerville (títulos) y Poppins 200/300 (hero). display=optional: sin salto de letra (CLS); si la fuente no llega a tiempo en la primera visita, se usa la del sistema -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@200;300&display=optional" rel="stylesheet">
+    <!-- Letras servidas desde el sitio (@font-face en index.css). Se piden aquí para que lleguen antes de que React dibuje la página:
+         la de los títulos y la del titular de la portada (Poppins 300, 8 KB), que va con display=optional y si llega tarde no se usa. -->
+    <link rel="preload" href="./fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/poppins-300.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -105,7 +126,7 @@
               "closes": "19:00"
             }
           ],
-          "availableLanguage": { "@type": "Language", "name": "Español" },
+          "availableLanguage": [{ "@type": "Language", "name": "Español" }, { "@type": "Language", "name": "Inglés" }],
           "knowsAbout": [
             "Derecho Civil",
             "Derecho de Familia",
@@ -129,7 +150,7 @@
               "@type": "ContactPoint",
               "telephone": "+56977646224",
               "contactType": "customer service",
-              "availableLanguage": ["Spanish"],
+              "availableLanguage": ["Spanish", "English"],
               "areaServed": "CL"
             }
           ],

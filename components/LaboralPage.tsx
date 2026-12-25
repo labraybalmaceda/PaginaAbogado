@@ -74,9 +74,7 @@ const LaboralPage: React.FC = () => {
       ]
     };
 
-    const h2 = 'relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold';
-    const lista = 'border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2';
-    const linkClass = 'text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition';
+    const linkClass = 'text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition';
 
     const link = (path: string, text: string) => (
         <a href={path} onClick={(e) => { e.preventDefault(); navigateTo(path); }} className={linkClass}>{text}</a>
@@ -87,16 +85,17 @@ const LaboralPage: React.FC = () => {
             <Seo title={TITLE} description={DESCRIPTION} path={PATH} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
 
-            <ServiceShell area="Laboral" title={<>Derecho Laboral Corporativo</>}>
+            <ServiceShell area="Laboral" title={<>Derecho Laboral Corporativo</>} intro={
                 <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                    <p>Cada decisión de la empresa sobre sus trabajadores, sea un despido, un cambio de turnos, una reestructuración o la respuesta a una denuncia, tiene un costo que suele conocerse después: indemnizaciones, multas, juicios. Asesoramos esas decisiones antes de que se tomen, en forma permanente o por asunto, y defendemos a la empresa cuando ya hay una fiscalización o una demanda.</p>
-                    <p>El trabajo parte por los documentos: contratos, reglamento interno, registros de asistencia y liquidaciones, contrastados con la normativa vigente. Esa misma base sirve para la defensa si el conflicto llega, porque es lo que se exhibe ante la Inspección del Trabajo y ante el tribunal.</p>
+                    <p>Cada decisión de la empresa sobre sus trabajadores, sea un despido, un cambio de turnos, una reestructuración o la respuesta a una denuncia, tiene un costo que suele conocerse después: indemnizaciones, multas o un juicio. Asesoramos a empresas de la Región de Los Lagos antes de que decidan, en forma permanente o por asunto, y las defendemos cuando ya hay una fiscalización o una demanda.</p>
+                    <p>El trabajo comienza por revisar los documentos laborales de la empresa y contrastarlos con la normativa vigente. Si surge un conflicto, la defensa se apoya en esa misma documentación, porque es la que se exhibe ante la Inspección del Trabajo y ante el tribunal.</p>
                 </div>
+            }>
 
-                <h2 className={h2}>Materias que cubrimos</h2>
-                <div className={lista}>
+                <h2 className="titulo-seccion">Materias que cubrimos</h2>
+                <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                     <p>
-                        <strong>Contratos, jornada y reglamento interno.</strong> Redacción y revisión de contratos y anexos según el cargo y la modalidad de trabajo; organización de turnos, horarios y horas extraordinarias, y revisión del sistema de registro de asistencia, incluidos los ajustes que exige la reducción gradual de la jornada; y elaboración o actualización del reglamento interno de orden, higiene y seguridad. Sobre la jornada puede consultarse la publicación {link('/blog/jornada-de-40-horas-empleador', 'Jornada de 40 horas: obligaciones del empleador')}.
+                        <strong>Contratos, jornada y reglamento interno.</strong> Redacción y revisión de contratos y anexos según el cargo y la modalidad de trabajo, y elaboración o actualización del reglamento interno de orden, higiene y seguridad. Organización de turnos, horarios y horas extraordinarias, y revisión del sistema de registro de asistencia, con los ajustes que exige la reducción gradual de la jornada. Sobre la jornada puede consultarse la publicación {link('/blog/jornada-de-40-horas-empleador', 'Jornada de 40 horas: obligaciones del empleador')}.
                     </p>
                     <p>
                         <strong>Desvinculaciones y reorganizaciones.</strong> Análisis de la causal que corresponde invocar, carta de aviso, cálculo de indemnizaciones y demás pagos pendientes, y finiquito, con la verificación previa del pago de cotizaciones. En una fusión, una división, un cambio de dueño u otra reorganización de la empresa, análisis de sus efectos en los contratos y en los derechos de los trabajadores.
@@ -105,7 +104,7 @@ const LaboralPage: React.FC = () => {
                         <strong>Acoso laboral, acoso sexual y violencia en el trabajo (Ley Karin).</strong> Diseño o revisión del protocolo de prevención y del procedimiento de denuncia. Recibida una denuncia, asesoría en las medidas de resguardo, en la elección entre la investigación interna y la remisión de los antecedentes a la Inspección del Trabajo, y en la investigación interna hasta sus conclusiones. Las obligaciones de la empresa se explican en {link('/blog/ley-karin-obligaciones-del-empleador', 'Ley Karin: obligaciones del empleador')}.
                     </p>
                     <p>
-                        <strong>Contratistas y empresas de servicios transitorios.</strong> Revisión de los contratos con contratistas en régimen de subcontratación y de los contratos de puesta a disposición con empresas de servicios transitorios. Comprende las responsabilidades que la ley asigna a la empresa que contrata y los mecanismos de control y resguardo frente a incumplimientos del contratista.
+                        <strong>Contratistas y empresas de servicios transitorios.</strong> Revisión de los contratos con contratistas en régimen de subcontratación y de los contratos de puesta a disposición con empresas de servicios transitorios. La revisión determina qué responsabilidades asigna la ley a la empresa que contrata y de qué mecanismos de control y resguardo dispone frente a incumplimientos del contratista.
                     </p>
                     <p>
                         <strong>Fiscalizaciones y reclamos ante la Dirección del Trabajo.</strong> Asistencia al empleador durante la fiscalización, en la entrega de la documentación que requiere la Inspección del Trabajo y en los comparendos de conciliación por reclamos de trabajadores. Si se aplica una multa, la resolución se analiza para decidir, según corresponda, entre la reconsideración administrativa, la sustitución prevista para la micro y pequeña empresa o la reclamación ante el Juzgado de Letras del Trabajo.
@@ -118,14 +117,14 @@ const LaboralPage: React.FC = () => {
                     </p>
                 </div>
 
-                <h2 className={h2}>Revisión laboral preventiva</h2>
-                <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
-                    <p>Cuando no hay reclamo ni fiscalización en curso, la empresa puede encargar una revisión de sus documentos y prácticas laborales. Las materias se fijan al encargarla: contratos y anexos, servicios contratados a honorarios y contratos con contratistas o empresas de servicios transitorios; turnos, pactos de horas extraordinarias y registro de asistencia frente a la jornada legal vigente; liquidaciones de remuneraciones y pago de cotizaciones; reglamento interno, protocolo de la Ley Karin y demás políticas y controles internos; y los modelos de carta de aviso y de finiquito.</p>
-                    <p>En contratación, normas internas y término de contratos se entregan ya redactados los anexos, textos y modelos que requieren ajuste, y se redactan las políticas que falten. En jornada y remuneraciones se entrega un informe escrito que vincula cada diferencia con la obligación legal que la origina. Con la revisión o por separado, el estudio imparte capacitaciones a gerencias y equipos de recursos humanos sobre las obligaciones laborales del empleador, entre ellas las de la Ley Karin.</p>
+                <h2 className="titulo-seccion">Revisión laboral preventiva</h2>
+                <div className="max-w-[50rem] space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
+                    <p>Cuando no hay reclamo ni fiscalización en curso, la empresa puede encargar una revisión de sus documentos y prácticas laborales, y definir en ese momento las materias. En contratación, puede abarcar los contratos y anexos, los servicios contratados a honorarios y los contratos con contratistas o empresas de servicios transitorios. En jornada y remuneraciones, comprende los turnos, los pactos de horas extraordinarias y el registro de asistencia frente a la jornada legal vigente, además de las liquidaciones y el pago de cotizaciones. También puede incluir el reglamento interno, el protocolo de la Ley Karin, las demás políticas y controles internos, y los modelos de carta de aviso y de finiquito.</p>
+                    <p>Entregamos ya redactados los anexos, textos y modelos que requieren ajuste, además de las políticas que falten, y un informe escrito sobre jornada y remuneraciones que vincula cada diferencia con la obligación legal que la origina. Con la revisión o por separado, impartimos capacitaciones a gerencias y equipos de recursos humanos sobre las obligaciones laborales del empleador, entre ellas las de la Ley Karin.</p>
                 </div>
 
-                <h2 className={h2}>Servicios relacionados</h2>
-                <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
+                <h2 className="titulo-seccion">Servicios relacionados</h2>
+                <div className="max-w-[50rem] space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
                     <p>Las materias societarias y contractuales de la empresa se tratan en el área de {link('/abogado-corporativo-puerto-montt', 'Derecho Corporativo')}.</p>
                 </div>
 

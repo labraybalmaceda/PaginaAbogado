@@ -5,6 +5,7 @@ import Seo from './Seo';
 
 // Página /nosotros: presentación del estudio y preguntas frecuentes (antes en la portada).
 // Las preguntas se declaran con su texto plano (`text`) para el FAQPage del JSON-LD.
+// `text` debe decir lo mismo que la respuesta visible (`answer`): si cambia una, cambia la otra.
 
 const SITE = 'https://labraybalmaceda.cl';
 const PAGE = `${SITE}/nosotros`;
@@ -26,7 +27,7 @@ const irA = (path: string) => (e: React.MouseEvent) => {
     window.dispatchEvent(new PopStateEvent('popstate'));
 };
 
-const enlace = 'underline underline-offset-2 hover:text-brand-gold transition-colors';
+const enlace = 'underline underline-offset-2 hover:text-[#8A6707] transition-colors';
 
 const DOCUMENTOS = [
     ['Corporativo y reestructuración', 'escrituras y estatutos vigentes, pactos entre socios, poderes y últimos estados financieros.'],
@@ -36,10 +37,13 @@ const DOCUMENTOS = [
     ['Derecho concursal', 'nómina de deudas y acreedores, balances, inventario de bienes y juicios o cobranzas en curso.'],
 ];
 
+const DURACION = 'La duración varía según el tribunal, la tramitación y la materia debatida. En la primera consulta se entrega una estimación más precisa según el caso y el tribunal competente.';
+const REGION = 'Sí. La atención se concentra en Puerto Varas y Puerto Montt, y también se tramitan causas en otras comunas de la región, según el asunto.';
+
 const FAQS = [
     {
         question: '¿Cuánto cuesta una asesoría legal?',
-        text: 'La primera consulta se solicita mediante el formulario del sitio. En ella se revisa el caso y se informan las alternativas disponibles, los documentos necesarios y los pasos siguientes. Si se decide continuar, se entrega un presupuesto por escrito según la materia y el alcance del encargo, con los honorarios y los gastos asociados.',
+        text: 'La primera consulta se solicita mediante el formulario siguiente. En ella se revisa el caso y se informan las alternativas disponibles, los documentos necesarios y los pasos siguientes. Si se decide continuar, se entrega un presupuesto por escrito según la materia y el alcance del encargo, con los honorarios y los gastos asociados.',
         answer: (
             <>
                 <p className="mb-3">
@@ -53,7 +57,7 @@ const FAQS = [
     },
     {
         question: '¿Qué documentos conviene preparar para la primera consulta?',
-        text: 'Depende de la materia. Corporativo y reestructuración: ' + DOCUMENTOS[0][1] + ' Derecho laboral: ' + DOCUMENTOS[1][1] + ' Litigios civiles y comerciales: ' + DOCUMENTOS[2][1] + ' Arriendos e inmobiliario: ' + DOCUMENTOS[3][1] + ' Derecho concursal: ' + DOCUMENTOS[4][1] + ' Si falta alguno, en la consulta se indica cuáles reunir.',
+        text: 'Los que se indican abajo, según la materia. Si falta alguno, en la consulta se indica cuáles reunir. ' + DOCUMENTOS.map(([materia, docs]) => `${materia}: ${docs}`).join(' '),
         answer: (
             <>
                 <p className="mb-3">Los que se indican abajo, según la materia. Si falta alguno, en la consulta se indica cuáles reunir.</p>
@@ -67,26 +71,15 @@ const FAQS = [
     },
     {
         question: '¿Cuánto tiempo puede durar un proceso judicial?',
-        text: 'Plazos referenciales, que varían según el tribunal y la tramitación. Civil (juicio ordinario): el promedio nacional bordea los 14 a 18 meses hasta la sentencia definitiva. Juicios de arriendo: con procedimiento monitorio, por lo general entre 4 y 6 meses; si hay oposición o incidencias, pueden superar los 8 a 12 meses. En la primera consulta se entrega una estimación más precisa según el caso y el tribunal competente.',
-        answer: (
-            <>
-                <p className="mb-3">Plazos referenciales, que varían según el tribunal y la tramitación:</p>
-                <ul className="space-y-2 mb-3">
-                    <li><strong>Civil (juicio ordinario):</strong> el promedio nacional bordea los 14 a 18 meses hasta la sentencia definitiva.</li>
-                    <li><strong>Juicios de arriendo:</strong> con procedimiento monitorio, por lo general entre 4 y 6 meses. Si hay oposición o incidencias, pueden superar los 8 a 12 meses.</li>
-                </ul>
-                <p>En la primera consulta se entrega una estimación más precisa según el caso y el tribunal competente.</p>
-            </>
-        ),
+        text: DURACION,
+        answer: <p>{DURACION}</p>,
     },
     {
         question: '¿Atienden casos en toda la Región de Los Lagos?',
-        text: 'Sí. La atención se concentra en Puerto Varas y Puerto Montt, y también se tramitan causas en otras comunas de la región, según el asunto.',
-        answer: <p>Sí. La atención se concentra en Puerto Varas y Puerto Montt, y también se tramitan causas en otras comunas de la región, según el asunto.</p>,
+        text: REGION,
+        answer: <p>{REGION}</p>,
     },
 ];
-
-const h2 = 'relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold';
 
 const SCHEMA = {
     '@context': 'https://schema.org',
@@ -131,12 +124,12 @@ const NosotrosPage: React.FC = () => (
             jsonLd={SCHEMA}
         />
 
-        <ServiceShell title={<>Nosotros</>} fotoLimpia>
+        <ServiceShell title={<>Nosotros</>} intro={
             <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
                 <p>
-                    Labra & Balmaceda Abogados es un estudio profesional con presencia en Puerto Varas y en otras comunas de la Región de Los Lagos. Su conocimiento
-                    de los tribunales de la región permite asesorar a empresas y personas en diversas materias y controversias, las cuales se trabajan con la mirada
-                    puesta en lo que el cliente necesita resolver.
+                    Labra & Balmaceda Abogados es un estudio jurídico que asesora y representa a empresas y personas de la Región de Los Lagos. Nuestro enfoque es el
+                    compromiso con los intereses del cliente: lo asesoramos antes de que firme un contrato o adopte una decisión importante, y defendemos esos intereses
+                    ante los tribunales cuando surge un conflicto.
                 </p>
                 <p>
                     Representamos a nuestros clientes en{' '}
@@ -148,29 +141,30 @@ const NosotrosPage: React.FC = () => (
                     ))}
                 </p>
             </div>
+        }>
 
-            <h2 className={h2}>Cómo trabajamos</h2>
-            <div className="border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2">
+            <h2 className="titulo-seccion">Cómo trabajamos</h2>
+            <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                 <p>
                     <strong>Conocimiento local.</strong> Las causas se tramitan ante los tribunales de la Región de Los Lagos, y el estudio conoce el criterio
-                    con que resuelven y fallan. Ese conocimiento se usa para plantear la estrategia desde el primer día.
+                    con que resuelven y fallan. Ese criterio se considera al evaluar si conviene demandar y al decidir qué se pide y con qué prueba.
                 </p>
                 <p>
                     <strong>Comunicación directa.</strong> Quien consulta trata directamente con el abogado que lleva su caso y es informado de cada actuación
-                    relevante. No necesita averiguar cómo va su causa: se le informa.
+                    relevante, de modo que no necesita preguntar por el estado de su causa.
                 </p>
                 <p>
-                    <strong>Análisis previo.</strong> Antes de definir la estrategia se estudian los antecedentes y se exponen los riesgos y las alternativas.
+                    <strong>Análisis previo.</strong> Antes de definir la estrategia se estudian los antecedentes y la prueba disponible, y se exponen los riesgos y las alternativas. Si el caso no justifica un juicio, así se informa.
                     La decisión de litigar, negociar o no actuar la toma el cliente, con la información completa.
                 </p>
                 <p>
                     <strong>Transparencia.</strong> Los honorarios y el alcance del encargo se acuerdan por escrito antes de iniciar el trabajo, y los gastos
-                    de terceros, como receptor judicial o notaría, se informan antes de incurrir en ellos. El cliente sabe qué paga y por qué.
+                    de terceros, como receptor judicial o notaría, se informan antes de incurrir en ellos.
                 </p>
             </div>
 
-            <h2 className={h2}>Preguntas frecuentes</h2>
-            <FaqAccordion items={FAQS.map(({ question, answer }) => ({ question, answer }))} />
+            <h2 className="titulo-seccion">Preguntas frecuentes</h2>
+            <div className="max-w-[50rem]"><FaqAccordion items={FAQS.map(({ question, answer }) => ({ question, answer }))} /></div>
         </ServiceShell>
     </>
 );

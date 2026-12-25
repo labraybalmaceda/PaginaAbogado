@@ -196,8 +196,9 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                         width={87}
                         height={96}
                     />
+                    {/* Bajo 380 px de ancho el nombre se achica, para no montarse sobre «ES | EN». */}
                     <div className="flex flex-col leading-tight min-w-0">
-                        <span className="text-[15px] sm:text-2xl font-baskerville font-bold text-white tracking-tight uppercase not-italic whitespace-nowrap">
+                        <span className="text-[clamp(10px,calc(8vw-15.4px),15px)] sm:text-2xl font-baskerville font-bold text-white tracking-tight uppercase not-italic whitespace-nowrap">
                             LABRA & BALMACEDA
                         </span>
                         <span className="text-[9px] sm:text-xs font-semibold text-brand-gold tracking-[0.25em] uppercase not-italic">
@@ -257,10 +258,9 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                                             <a
                                                 href={a.path}
                                                 onClick={(e) => { e.preventDefault(); navigateTo(a.path, a.track); }}
-                                                className="group/l flex items-center justify-between gap-3 py-1.5 text-[15px] font-semibold text-white/90 hover:text-brand-gold transition-colors"
+                                                className="block py-1.5 text-[15px] font-semibold text-white/90 hover:text-brand-gold transition-colors"
                                             >
                                                 {a.label}
-                                                <svg className="w-4 h-4 shrink-0 opacity-50 transition-transform group-hover/l:translate-x-1 group-hover/l:opacity-100" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                                             </a>
                                         </li>
                                     ))}
@@ -287,10 +287,9 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                                 <a
                                     href="/blog"
                                     onClick={(e) => { e.preventDefault(); navigateTo('/blog', conIdioma('Blog', lang)); window.scrollTo(0, 0); }}
-                                    className="mt-auto inline-flex items-center gap-2 text-xs font-normal text-white hover:text-brand-gold transition-colors"
+                                    className="mt-auto self-start text-xs font-normal text-white hover:text-brand-gold transition-colors"
                                 >
                                     {t.verTodos}
-                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                                 </a>
                             </div>
 

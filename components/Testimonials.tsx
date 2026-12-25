@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { trackCTAClick } from '../services/tracking';
 import { useDragSwipe } from './useDragSwipe';
+import { IMAGENES, srcSet, type Imagen } from './fotosArea';
 
 // "Materias de trabajo" (antes "Casos tipo y enfoque de trabajo"): carrusel con profundidad.
 // La tarjeta activa queda al frente; las vecinas se ven detrás, más pequeñas
@@ -24,7 +25,7 @@ interface CaseType {
     /** Etiqueta visible del área. */
     label: string;
     /** Foto de public/. Encuadre con `imagePosition` (object-position). */
-    image: string;
+    image: Imagen;
     imagePosition: string;
 }
 
@@ -46,7 +47,7 @@ const cases: CaseType[] = [
         ],
         tag: 'Civil',
         label: 'Litigios Comerciales',
-        image: '/fondo-articulo-blog.jpg',
+        image: IMAGENES.bahia,
         imagePosition: '22% center',
     },
     {
@@ -59,8 +60,8 @@ const cases: CaseType[] = [
         ],
         tag: 'Corporativo',
         label: 'Corporativo',
-        image: '/foto2.jpg',
-        imagePosition: '30% center',
+        image: IMAGENES.torresVidrio,
+        imagePosition: '60% center',
     },
     {
         title: 'Reestructuración Societaria',
@@ -71,21 +72,21 @@ const cases: CaseType[] = [
         ],
         tag: 'Reestructuracion',
         label: 'Corporativo',
-        image: '/fondo-articulo-blog.jpg',
-        imagePosition: '85% center',
+        image: IMAGENES.esquinaVidrio,
+        imagePosition: '58% center',
     },
     {
         title: 'Capacitación y Asesoría Laboral Preventiva',
         situation: 'La empresa debe aplicar nuevas obligaciones del empleador para prevenir reclamos y fiscalizaciones.',
-        approach: 'Capacitación de introducción para gerencias, jefaturas y equipos de recursos humanos, y revisión del reglamento interno, del protocolo de prevención y de los contratos, con recomendaciones concretas para la empresa.',
+        approach: 'Capacitación de introducción para gerencias, jefaturas y equipos de recursos humanos, y revisión del reglamento interno, del protocolo de prevención y de los contratos.',
         links: [
             { text: 'Ley Karin: obligaciones del empleador', href: '/blog/ley-karin-obligaciones-del-empleador', kind: 'articulo' },
             { text: 'Derecho Laboral para Empresas', href: '/abogado-laboral-puerto-montt', kind: 'area' },
         ],
         tag: 'Laboral',
         label: 'Derecho Laboral',
-        image: '/foto2.jpg',
-        imagePosition: '70% center',
+        image: IMAGENES.aerea,
+        imagePosition: '55% 60%',
     },
     {
         title: 'No Pago de Rentas',
@@ -97,8 +98,8 @@ const cases: CaseType[] = [
         ],
         tag: 'Arriendo',
         label: 'Arriendos',
-        image: '/casos-puerto-varas-aereo.webp',
-        imagePosition: '55% 60%',
+        image: IMAGENES.balcones,
+        imagePosition: '0% 55%',
     },
     {
         title: 'Liquidación de la Empresa Deudora',
@@ -109,8 +110,8 @@ const cases: CaseType[] = [
         ],
         tag: 'Liquidacion',
         label: 'Derecho Concursal',
-        image: '/casos-iglesia-puerto-varas.webp',
-        imagePosition: '62% 55%',
+        image: IMAGENES.puerto,
+        imagePosition: '25% 60%',
     },
 ];
 
@@ -122,47 +123,48 @@ const relativeOffset = (i: number, active: number, n: number) => {
     return off;
 };
 
-const CaseCard: React.FC<{ c: CaseType; isActive: boolean }> = ({ c, isActive }) => (
-    <article className="relative bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-[1.15fr_1fr] md:min-h-[30rem] text-left">
-        <div className="absolute inset-x-0 top-0 h-1 bg-brand-gold z-10" aria-hidden="true" />
-
+const CaseCard: React.FC<{ c: CaseType; isActive: boolean; conFoto: boolean }> = ({ c, isActive, conFoto }) => (
+    <article className="relative bg-white rounded-md shadow-xl overflow-hidden grid md:grid-cols-[1.15fr_1fr] md:min-h-[30rem] text-left">
         {/* Foto: arriba en el teléfono, a la derecha en PC */}
-        <div className="relative h-44 sm:h-56 md:h-auto md:order-2">
-            <img
-                src={c.image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover"
-                style={{ objectPosition: c.imagePosition }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-black/50 via-transparent to-transparent md:bg-gradient-to-r md:from-brand-black/25" aria-hidden="true" />
-            <div className="absolute inset-3 sm:inset-4 rounded-2xl ring-1 ring-inset ring-white/40" aria-hidden="true" />
+        <div className="relative h-44 sm:h-56 md:h-auto md:order-2 bg-brand-black">
+            {conFoto && (
+                <img
+                    src={c.image.src}
+                    srcSet={srcSet(c.image)}
+                    alt={c.image.alt.es}
+                    width={c.image.width}
+                    height={c.image.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition: c.imagePosition }}
+                />
+            )}
         </div>
 
         {/* Texto */}
         <div className="p-6 sm:p-10 flex flex-col">
-            <span className="self-start px-3 py-1 rounded-none bg-brand-gold/10 text-brand-gold text-xs font-normal mb-4">
-                {c.label}
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-brand-black font-baskerville tracking-tight leading-tight mb-6">
+            <h3 className="text-2xl sm:text-3xl font-bold text-brand-black font-baskerville tracking-tight leading-tight mb-2">
                 {c.title}
             </h3>
+            <p className="text-[15px] font-semibold text-[#8A6707] mb-6">{c.label}</p>
 
-            <div className="space-y-5 mb-8">
-                <div>
-                    <span className="text-xs font-normal text-gray-400 block mb-1.5">Situación habitual</span>
-                    <p className="text-[15px] text-gray-600 leading-relaxed">{c.situation}</p>
-                </div>
-                <div className="border-l-2 border-brand-gold pl-4">
-                    <span className="text-xs font-normal text-gray-400 block mb-1.5">Cómo lo abordamos</span>
-                    <p className="text-[15px] text-brand-black leading-relaxed font-medium">{c.approach}</p>
-                </div>
+            <div className="space-y-4 mb-8 text-[15px] text-gray-700 leading-relaxed">
+                <p>
+                    <strong className="font-bold text-brand-black">Situación habitual:</strong> {c.situation}
+                </p>
+                <p>
+                    <strong className="font-bold text-brand-black">Cómo lo abordamos:</strong> {c.approach}
+                </p>
             </div>
 
-            <ul className="mt-auto space-y-2">
+            <ul className="mt-auto">
                 {c.links.map((link, j) => (
-                    <li key={link.href}>
+                    <li key={link.href} className="border-t border-gray-200 py-3 text-[15px] leading-relaxed">
+                        {/* Sin el tipo cuando el enlace ya empieza con «Área de», para no repetirlo. */}
+                        {!link.text.startsWith('Área de') && (
+                            <span className="text-gray-600">{link.kind === 'articulo' ? 'Artículo destacado:' : 'Área de práctica:'} </span>
+                        )}
                         <a
                             href={link.href}
                             tabIndex={isActive ? 0 : -1}
@@ -171,19 +173,9 @@ const CaseCard: React.FC<{ c: CaseType; isActive: boolean }> = ({ c, isActive })
                                 navigateToArticle(link.href);
                                 trackCTAClick(j === 0 ? `Caso ${c.tag} - Articulo` : `Caso ${c.tag} - Articulo ${j + 1}`);
                             }}
-                            className="group/link flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-gray-50 hover:bg-brand-black transition-colors duration-300"
+                            className="font-semibold text-brand-black underline underline-offset-4 hover:text-[#8A6707] transition-colors"
                         >
-                            <span>
-                                <span className="text-[13px] font-bold text-brand-gold block">
-                                    {link.kind === 'articulo' ? 'Artículo destacado' : 'Área de práctica'}
-                                </span>
-                                <span className="text-sm font-semibold text-brand-black group-hover/link:text-white transition-colors duration-300">
-                                    {link.text}
-                                </span>
-                            </span>
-                            <svg className="w-4 h-4 shrink-0 text-brand-gold transition-transform duration-300 group-hover/link:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                            </svg>
+                            {link.text}
                         </a>
                     </li>
                 ))}
@@ -192,20 +184,22 @@ const CaseCard: React.FC<{ c: CaseType; isActive: boolean }> = ({ c, isActive })
     </article>
 );
 
+// Flecha en blanco, de 28 × 44 con zona de clic de 44 × 64.
 const Flecha: React.FC<{ lado: 'izq' | 'der'; onClick: () => void }> = ({ lado, onClick }) => (
     <button
         type="button"
         onClick={onClick}
         aria-label={lado === 'izq' ? 'Materia anterior' : 'Materia siguiente'}
-        className="flex items-center justify-center w-12 h-12 rounded-full border border-brand-gold/60 text-brand-gold hover:bg-brand-gold hover:text-white transition duration-300 cursor-pointer"
+        className="flex items-center justify-center w-11 h-16 text-white hover:text-white/70 transition-colors cursor-pointer"
     >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" d={lado === 'izq' ? 'M15 19l-7-7 7-7' : 'M9 5l7 7-7 7'} />
+        <svg width="28" height="44" viewBox="0 0 28 44" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
+            <path d={lado === 'izq' ? 'M21 4 7 22l14 18' : 'M7 4l14 18L7 40'} />
         </svg>
     </button>
 );
 
 const Testimonials: React.FC = () => {
+    const conFoto = useRef(new Set<number>());
     const [active, setActive] = useState(0);
     const n = cases.length;
     const go = (step: number) => setActive((i) => (i + step + n) % n);
@@ -213,15 +207,12 @@ const Testimonials: React.FC = () => {
 
 
     return (
-        <section id="testimonios" className="py-20 sm:py-28 bg-gray-50/50 overflow-hidden">
+        <section id="testimonios" className="py-20 sm:py-28 bg-brand-black overflow-hidden">
             <div className="container mx-auto px-4 sm:px-6">
                 {/* Sin subtítulo: repetía el título. */}
-                <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-                    <div className="w-10 h-px bg-brand-gold mx-auto mb-6" aria-hidden="true" />
-                    <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold mb-6 text-brand-black tracking-tight font-baskerville not-italic">
-                        Materias de trabajo
-                    </h2>
-                </div>
+                <h2 className="mb-12 sm:mb-16 text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-white tracking-tight font-baskerville not-italic">
+                    Materias de trabajo
+                </h2>
 
                 {/* Escenario: todas las tarjetas comparten la misma celda; la profundidad la dan las transformaciones. */}
                 <div
@@ -234,7 +225,7 @@ const Testimonials: React.FC = () => {
                         if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
                     }}
                     {...drag.bind}
-                    className={`grid [--shift:90%] md:[--shift:58%] touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50 rounded-3xl ${
+                    className={`grid [--shift:90%] md:[--shift:58%] touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50 rounded-md ${
                         drag.dragging ? 'cursor-grabbing' : 'md:cursor-grab'
                     }`}
                 >
@@ -242,6 +233,8 @@ const Testimonials: React.FC = () => {
                         const off = relativeOffset(i, active, n);
                         const isActive = off === 0;
                         const isSide = Math.abs(off) === 1;
+                        // Solo descarga la foto de la tarjeta a la vista y de sus vecinas; una vez cargada, se queda.
+                        if (isActive || isSide) conFoto.current.add(i);
                         // Mientras se arrastra, todo el carrusel sigue al puntero.
                         const follow = `translateX(${drag.dx}px)`;
                         const transform = isActive
@@ -254,18 +247,17 @@ const Testimonials: React.FC = () => {
                                 key={c.title}
                                 aria-hidden={!isActive}
                                 onClick={isSide ? () => setActive(i) : undefined}
-                                className={`[grid-area:1/1] w-full max-w-4xl mx-auto transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.22,0.8,0.2,1)] motion-reduce:transition-none ${
+                                className={`[grid-area:1/1] w-full max-w-4xl mx-auto transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,0.8,0.2,1)] motion-reduce:transition-none ${
                                     isActive ? 'z-30' : isSide ? 'z-20 cursor-pointer' : 'z-10 pointer-events-none'
                                 }`}
                                 style={{
                                     transform,
                                     transition: drag.dragging ? 'none' : undefined,
                                     opacity: isActive ? 1 : isSide ? 0.55 : 0,
-                                    filter: isActive ? 'none' : 'saturate(0.6)',
                                 }}
                             >
                                 <div className={isActive ? '' : 'pointer-events-none select-none'}>
-                                    <CaseCard c={c} isActive={isActive} />
+                                    <CaseCard c={c} isActive={isActive} conFoto={conFoto.current.has(i)} />
                                 </div>
                             </div>
                         );
@@ -285,14 +277,14 @@ const Testimonials: React.FC = () => {
                                 aria-current={i === active}
                                 className="py-2 cursor-pointer"
                             >
-                                <span className={`block h-0.5 transition-all duration-300 ${i === active ? 'w-10 bg-brand-gold' : 'w-5 bg-gray-300 hover:bg-gray-400'}`} />
+                                <span className={`block h-0.5 transition-all duration-300 ${i === active ? 'w-10 bg-brand-gold' : 'w-5 bg-white/40 hover:bg-white/70'}`} />
                             </button>
                         ))}
                     </div>
                     <Flecha lado="der" onClick={() => go(1)} />
                 </div>
-                <p className="text-center text-xs text-gray-400 mt-3 tabular-nums" aria-live="polite">
-                    {String(active + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
+                <p className="sr-only" aria-live="polite">
+                    {active + 1} de {n}
                 </p>
             </div>
         </section>

@@ -9,14 +9,14 @@ import { getRelatedPosts } from '../content/blog';
 import PreferredSourceButton from './PreferredSourceButton';
 import ArticleSidebar, { type SidebarItem } from './ArticleSidebar';
 import { navigateTo, BASE_URL, LOGO_URL, formatDate } from './blogUtils';
-import PageHero from './PageHero';
+import CabeceraFoto, { Raya } from './CabeceraFoto';
+import { FOTO_ARTICULO } from './fotosArea';
 import FaqAccordion from './FaqAccordion';
-import DepthCard, { depthLayerStyle } from './DepthCard';
 
 // Enlaces dentro del texto: [texto visible](/ruta-interna) o [texto visible](https://www.bcn.cl/…).
 // shortcut: solo se aceptan rutas internas y el host www.bcn.cl (cualquier otro enlace queda como texto); agregar otro host aquí si hiciera falta.
 const LINK = /\[([^\]]+)\]\((\/[^)\s]*|https:\/\/www\.bcn\.cl\/[^)\s]*)\)/;
-const LINK_CLASS = 'text-brand-gold font-semibold underline hover:text-brand-black transition';
+const LINK_CLASS = 'text-[#8A6707] font-semibold underline hover:text-brand-black transition';
 
 // Texto plano (JSON-LD): quita la marca de enlace y deja el texto visible.
 const plain = (text: string) => text.replace(new RegExp(LINK.source, 'g'), '$1');
@@ -65,7 +65,7 @@ const renderBlock = (block: Block, i: number) => {
     switch (block.type) {
         case 'h2':
             return (
-                <h2 key={i} id={`seccion-${i}`} className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-14 mb-5 pt-5 scroll-mt-28 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">
+                <h2 key={i} id={`seccion-${i}`} className="text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-12 mb-4 scroll-mt-28">
                     {block.text}
                 </h2>
             );
@@ -85,10 +85,10 @@ const renderBlock = (block: Block, i: number) => {
             );
         case 'quote':
             return (
-                <blockquote key={i} className="border-l border-brand-gold pl-5 sm:pl-6 my-9">
+                <blockquote key={i} className="pl-6 sm:pl-10 my-9">
                     <p className={`font-baskerville italic ${CUERPO}`}>{block.text}</p>
                     {block.cite && (
-                        <cite className="block mt-3 text-[13px] text-brand-gold not-italic font-normal">
+                        <cite className="block mt-3 text-[13px] text-[#8A6707] not-italic font-normal">
                             {block.citeUrl ? (
                                 <a href={block.citeUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
                                     {block.cite}
@@ -102,8 +102,8 @@ const renderBlock = (block: Block, i: number) => {
             );
         case 'summary':
             return (
-                <div key={i} className="border-l-2 border-brand-gold pl-5 sm:pl-6 my-9">
-                    <p className="text-[13px] font-normal text-brand-gold mb-2">En resumen</p>
+                <div key={i} className="border-y border-gray-200 py-6 my-9">
+                    <p className="text-[13px] font-normal text-[#8A6707] mb-2">En resumen</p>
                     <p className={CUERPO}>{renderInline(block.text)}</p>
                 </div>
             );
@@ -120,7 +120,7 @@ const renderBlock = (block: Block, i: number) => {
 // Banda de contacto sobria (negra, sin sombras ni bordes dorados). Van dos por artículo,
 // arriba y al final, como siempre (decisión de Renato).
 const ConsultaCta: React.FC<{ post: Post; className: string }> = ({ post, className }) => (
-    <section className={`bg-brand-black text-white rounded-xl px-6 py-7 sm:px-8 sm:py-8 ${className}`}>
+    <section className={`bg-brand-black text-white rounded-md px-6 py-7 sm:px-8 sm:py-8 ${className}`}>
         <h2 className="text-lg sm:text-xl font-bold font-baskerville text-white mb-2">
             ¿Enfrenta una situación como esta?
         </h2>
@@ -236,7 +236,7 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
                 description={post.description}
                 path={`/blog/${post.slug}`}
                 type="article"
-                image={post.image}
+                image={post.image || `${BASE_URL}/compartir-${post.service}.jpg`}
                 noindex={post.noindex}
                 publishedTime={post.date}
                 modifiedTime={post.updated || post.date}
@@ -246,19 +246,26 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
 
             {/* overflow-x-clip (no hidden): así el índice lateral sigue siendo sticky. */}
             <main className="overflow-x-clip">
-                <PageHero
-                    abre
-                    eyebrow={service.label}
+                {/* Título, materia y fechas van en el cuerpo de la página, no sobre la foto (pedido del 24-12). */}
+                <CabeceraFoto
+                    foto={FOTO_ARTICULO[post.service]}
                     title={post.title}
-                    image="/fondo-articulo-blog.jpg"
-                    imageClass="bg-position-[30%_center] md:bg-center"
-                    containerClass="max-w-3xl lg:max-w-6xl"
-                    above={
-                        <nav aria-label="Migas de pan" className="mb-6 text-xs sm:text-sm text-white font-bold">
+                    linea={
+                        <>
+                            <span className="text-[#8A6707] font-semibold">{service.label}</span>
+                            <Raya />
+                            Publicado el <time dateTime={post.date}>{formatDate(post.date)}</time>
+                            {post.updated && post.updated !== post.date && (
+                                <>. Actualizado el <time dateTime={post.updated}>{formatDate(post.updated)}</time></>
+                            )}
+                        </>
+                    }
+                    antes={
+                        <nav aria-label="Migas de pan" className="mb-4 text-sm text-gray-500">
                             <a
                                 href="/"
                                 onClick={(e) => { e.preventDefault(); navigateTo('/'); }}
-                                className="hover:text-brand-gold transition"
+                                className="hover:text-brand-black hover:underline underline-offset-4 transition"
                             >
                                 Inicio
                             </a>
@@ -266,20 +273,15 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
                             <a
                                 href="/blog"
                                 onClick={(e) => { e.preventDefault(); navigateTo('/blog'); }}
-                                className="hover:text-brand-gold transition"
+                                className="hover:text-brand-black hover:underline underline-offset-4 transition"
                             >
                                 Publicaciones
                             </a>
                         </nav>
                     }
                 >
-                    <p className="mt-5 text-xs sm:text-sm text-white/65">
-                        Publicado el <time dateTime={post.date}>{formatDate(post.date)}</time>
-                        {post.updated && post.updated !== post.date && (
-                            <>. Actualizado el <time dateTime={post.updated}>{formatDate(post.updated)}</time></>
-                        )}
-                    </p>
-                </PageHero>
+                    <p className="text-[15px] sm:text-base leading-[1.8] text-gray-700">{post.excerpt}</p>
+                </CabeceraFoto>
 
                 <div className="container mx-auto px-4 sm:px-6 max-w-3xl lg:max-w-6xl py-12 sm:py-16">
                     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16 lg:items-start">
@@ -292,7 +294,7 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
 
                         {post.faq && post.faq.length > 0 && (
                             <section className="mt-14">
-                                <h2 id="preguntas-frecuentes" className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mb-6 pt-5 scroll-mt-28 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Preguntas frecuentes</h2>
+                                <h2 id="preguntas-frecuentes" className="text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mb-6 scroll-mt-28">Preguntas frecuentes</h2>
                                 <FaqAccordion items={post.faq.map((f) => ({ question: f.question, answer: renderInline(f.answer) }))} />
                             </section>
                         )}
@@ -308,23 +310,18 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
 
                     {related.length > 0 && (
                         <section className="mt-16 max-w-[40rem] mx-auto lg:mx-0">
-                            <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mb-6 pt-5 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Seguir leyendo</h2>
-                            <div className="space-y-3">
-                                {related.map((r) => (
-                                    <DepthCard key={r.slug} rounded="rounded-xl">
-                                        <a
-                                            href={`/blog/${r.slug}`}
-                                            onClick={(e) => { e.preventDefault(); navigateTo(`/blog/${r.slug}`); }}
-                                            className="block p-5 bg-white rounded-xl border border-gray-200 hover:border-gray-300 transition-colors"
-                                        >
-                                            <div style={depthLayerStyle}>
-                                                <h3 className="font-bold font-baskerville text-brand-black text-base mb-1">{r.title}</h3>
-                                                <p className="text-sm text-gray-600 leading-relaxed">{r.excerpt}</p>
-                                            </div>
-                                        </a>
-                                    </DepthCard>
-                                ))}
-                            </div>
+                            <h2 className="text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mb-6">Seguir leyendo</h2>
+                            {related.map((r) => (
+                                <a
+                                    key={r.slug}
+                                    href={`/blog/${r.slug}`}
+                                    onClick={(e) => { e.preventDefault(); navigateTo(`/blog/${r.slug}`); }}
+                                    className="group block border-t border-gray-200 py-5"
+                                >
+                                    <h3 className="font-bold font-baskerville text-brand-black text-[17px] leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">{r.title}</h3>
+                                    <p className="mt-2 text-[15px] text-gray-600 leading-relaxed">{r.excerpt}</p>
+                                </a>
+                            ))}
                         </section>
                     )}
                     </div>

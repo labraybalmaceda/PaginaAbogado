@@ -4,6 +4,8 @@ import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
 import RelatedPosts from './RelatedPosts';
 
+const LEY_20659 = 'https://www.bcn.cl/leychile/navegar?idNorma=1048718';
+
 const CorporativoPage: React.FC = () => {
 
     const faqs = [
@@ -81,33 +83,33 @@ const CorporativoPage: React.FC = () => {
             />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
             
-            <ServiceShell area="Corporativo" title={<>Derecho Corporativo</>}>
-
+            <ServiceShell area="Corporativo" title={<>Derecho Corporativo</>} intro={
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                            <p>Las decisiones que se adoptan al constituir una sociedad, y las que se omiten en el pacto de socios, determinan qué ocurre cuando ingresa un inversionista, cuando un socio decide salir o cuando la administración se paraliza. Asesoramos a sociedades de Puerto Varas, Puerto Montt y la Región de Los Lagos, desde su constitución y en las operaciones de mayor relevancia para su desarrollo.</p>
-                            <p>Las materias laborales de la empresa se tratan en el área de <a href="/abogado-laboral-puerto-montt" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/abogado-laboral-puerto-montt'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-brand-gold font-semibold underline underline-offset-2 hover:text-brand-black transition">Derecho Laboral Corporativo</a>.</p>
+                            <p>Las decisiones que se adoptan al constituir una sociedad, y las que se omiten en el pacto de socios, determinan qué ocurre cuando ingresa un inversionista, cuando un socio decide salir o cuando la administración se paraliza. Asesoramos a sociedades de Puerto Varas, Puerto Montt y la Región de Los Lagos, y a sus socios, en esas decisiones, en los contratos que las formalizan y en los conflictos que surjan después.</p>
+                            <p>Las materias laborales de la empresa se tratan en el área de <a href="/abogado-laboral-puerto-montt" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/abogado-laboral-puerto-montt'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">Derecho Laboral Corporativo</a>.</p>
                         </div>
+            }>
                         
-                        <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Materias que cubrimos</h2>
-                        <div className="border-t border-gray-200 divide-y divide-gray-200 text-[15px] sm:text-base leading-[1.8] text-gray-700 [&>p]:py-6 [&>p>strong:first-child]:block [&>p>strong:first-child]:font-baskerville [&>p>strong:first-child]:text-brand-black [&>p>strong:first-child]:text-[17px] [&>p>strong:first-child]:mb-2">
+                        <h2 className="titulo-seccion">Materias que cubrimos</h2>
+                        <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                             <p>
-                                <strong>Constitución y modificación de sociedades.</strong> La elección entre una sociedad por acciones, una de responsabilidad limitada, una anónima cerrada o una empresa individual define quién administra, cómo se regulan el ingreso y el retiro de socios y de capital, y hasta dónde responde cada socio. Constituimos por el régimen general, con escritura pública, o por el régimen simplificado de la Ley N° 20.659. También redactamos aumentos de capital, transformaciones, fusiones y disoluciones, y saneamos vicios formales conforme a la Ley N° 19.499.
+                                <strong>Constitución y modificación de sociedades.</strong> La elección entre una sociedad por acciones, una de responsabilidad limitada, una anónima cerrada o una empresa individual define quién administra, cómo se regulan el ingreso y el retiro de socios y de capital, y hasta dónde responde cada socio. Constituimos por el régimen general, con escritura pública, o por el régimen simplificado de la <a href={LEY_20659} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">Ley N° 20.659</a>. También redactamos aumentos de capital, transformaciones, fusiones y disoluciones, y saneamos vicios formales conforme a la Ley N° 19.499.
                             </p>
                             <p>
-                                <strong>Pactos de accionistas y conflictos entre socios.</strong> El pacto de accionistas regula el momento en que los socios discrepan: redactamos cláusulas de preferencia, de arrastre y acompañamiento, de bloqueo y de salida. Ante un conflicto entre los socios, actuamos en el arbitraje que la ley impone para las diferencias entre accionistas, la sociedad y sus administradores, y evaluamos la disolución judicial cuando la empresa quedó paralizada.
+                                <strong>Pactos de accionistas y conflictos entre socios.</strong> Redactamos pactos de accionistas con cláusulas de preferencia, de arrastre y acompañamiento, de bloqueo y de salida. En los conflictos entre socios, asumimos la representación en el arbitraje que la ley impone para las diferencias entre accionistas, la sociedad y sus administradores, y evaluamos la disolución judicial cuando la empresa quedó paralizada.
                             </p>
                             <p>
-                                <strong>Contratos comerciales.</strong> Prestación de servicios, distribución, proveedores, confidencialidad, arriendo de local comercial, términos y condiciones. Redactamos y revisamos el contrato antes de su firma, con atención a las cláusulas que luego concentran los reclamos: plazos, causales de término, multas, garantías y tribunal competente.
+                                <strong>Contratos comerciales.</strong> Redactamos y revisamos, antes de la firma, contratos de prestación de servicios, de distribución, con proveedores, de confidencialidad y de arriendo de local comercial, además de términos y condiciones. En cada uno revisamos con detención los plazos, las causales de término, las multas, las garantías y el tribunal competente.
                             </p>
                             <p>
-                                <strong>Compraventa de empresas y due diligence.</strong> La adquisición de una sociedad exige conocer sus contingencias: juicios en curso, deudas laborales y previsionales, contratos con cláusulas de cambio de control y bienes sujetos a prohibiciones. Realizamos la revisión legal previa y redactamos el contrato de compraventa de acciones o de derechos sociales, con las declaraciones y garantías del vendedor.
+                                <strong>Compraventa de empresas y due diligence.</strong> Antes de la compra, revisamos los juicios en curso, las deudas laborales y previsionales, los contratos con cláusulas de cambio de control y los bienes de la sociedad sujetos a prohibiciones. Con ese resultado, redactamos el contrato de compraventa de acciones o de derechos sociales, con las declaraciones y garantías del vendedor.
                             </p>
                         </div>
-
-                        <h2 className="relative text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-16 sm:mt-20 mb-6 pt-6 before:absolute before:top-0 before:left-0 before:w-10 before:h-px before:bg-brand-gold">Preguntas frecuentes</h2>
-                        <FaqAccordion items={faqs} />
 
                         <RelatedPosts service="corporativo" />
+
+                        <h2 className="titulo-seccion">Preguntas frecuentes</h2>
+                        <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
             </ServiceShell>
         </>
     );
