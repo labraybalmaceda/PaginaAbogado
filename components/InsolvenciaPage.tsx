@@ -121,7 +121,7 @@ const InsolvenciaPage: React.FC = () => {
                                 <strong>Liquidación voluntaria de la empresa.</strong> Cuando seguir operando ya no es posible, la empresa puede pedir su propia liquidación ante el juzgado de letras competente, acompañando la lista de sus bienes y los demás antecedentes que exige la ley. Un liquidador vende los bienes y paga a los acreedores según el orden de preferencia legal. Cuando la resolución de término queda firme, los saldos que no alcanzaron a pagarse se extinguen por el solo ministerio de la ley, con ciertas excepciones (artículo 255). Representamos a la empresa ante el tribunal y en las gestiones ante la Superintendencia de Insolvencia y Reemprendimiento. La responsabilidad personal de quienes administran la empresa se trata en {link('/blog/responsabilidad-de-administradores-y-directores', 'Responsabilidad de administradores y directores en Chile')}.
                             </p>
                             <p>
-                                <strong>Procedimientos simplificados para micro y pequeñas empresas.</strong> La Ley N° 21.563 creó procedimientos simplificados para las empresas que califican como micro o pequeña según el artículo segundo de la <a href={LEY_20416} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley N° 20.416</a> (ventas anuales de hasta 25.000 UF). Comprobamos si la empresa califica y la representamos en la reorganización o en la liquidación simplificada.
+                                <strong>Procedimientos simplificados para micro y pequeñas empresas.</strong> La <a href={LEY_21563} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley N° 21.563</a> creó procedimientos simplificados para las empresas que califican como micro o pequeña según el artículo segundo de la <a href={LEY_20416} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley N° 20.416</a> (ventas anuales de hasta 25.000 UF). Comprobamos si la empresa califica y la representamos en la reorganización o en la liquidación simplificada.
                             </p>
                             <p>
                                 <strong>Representación de acreedores.</strong> Cuando un deudor de la empresa entra en liquidación, los acreedores tienen 30 días desde la notificación de la Resolución de Liquidación para verificar sus créditos y alegar su preferencia (artículo 170). Verificamos el crédito, lo defendemos frente a objeciones e impugnaciones y representamos a la empresa acreedora en las juntas de acreedores. Cualquier acreedor puede, además, pedir la liquidación forzosa de una empresa que dejó de pagarle una obligación propia de su giro que consta en un título ejecutivo vencido (artículo 117). Si el deudor no está en un procedimiento concursal, el camino habitual es el {link('/blog/juicio-ejecutivo-cobro-de-deudas', 'juicio ejecutivo')}. Si la deuda consta en facturas, conviene revisar antes {link('/blog/cobro-de-facturas-medidas-precautorias', 'qué reunir y cómo asegurar el pago')}.
@@ -137,7 +137,7 @@ const InsolvenciaPage: React.FC = () => {
                         <RelatedPosts service="insolvencia" />
 
                         <h2 className="titulo-seccion">Preguntas frecuentes</h2>
-                        <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
+                        <FaqAccordion items={faqs} />
             </ServiceShell>
         </>
     );

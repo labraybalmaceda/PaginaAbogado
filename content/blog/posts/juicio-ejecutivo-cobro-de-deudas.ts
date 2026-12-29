@@ -71,7 +71,7 @@ const post: Post = {
         {
             type: 'list',
             items: [
-                'Pagaré y letra de cambio: un año desde el vencimiento (arts. 98 y 107 de la Ley 18.092).',
+                'Pagaré y letra de cambio: un año desde el vencimiento (arts. 98 y 107 de la [Ley 18.092](https://www.bcn.cl/leychile/navegar?idNorma=29517)).',
                 'Cheque: un año desde la fecha del protesto.',
                 'Factura: un año desde su vencimiento.',
                 'Escritura pública, sentencia y demás títulos: tres años, y dos más en juicio ordinario, que ya no comienza con el embargo (art. 2515 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8717776)).',
@@ -88,7 +88,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Si giró sin fondos o sobre una cuenta cerrada o inexistente y no consigna a tiempo, queda expuesto a pena de presidio (art. 22 del DFL 707, Ley sobre Cuentas Corrientes Bancarias y Cheques). Las acciones ejecutiva y penal prescriben en un año desde el protesto (art. 34 del DFL 707). Notificar pronto el protesto abre el plazo de tres días para consignar.',
+            text: 'Si giró sin fondos o sobre una cuenta cerrada o inexistente y no consigna a tiempo, queda expuesto a pena de presidio (art. 22 del [DFL 707](https://www.bcn.cl/leychile/navegar?idNorma=5594), Ley sobre Cuentas Corrientes Bancarias y Cheques). Las acciones ejecutiva y penal prescriben en un año desde el protesto (art. 34 del DFL 707). Notificar pronto el protesto abre el plazo de tres días para consignar.',
         },
         { type: 'h2', text: '5. Factura impaga: cuándo se cobra en juicio ejecutivo' },
         {

@@ -38,18 +38,19 @@ const STEP_FIELDS = [
 
 // Valores fijos (son los que llegan a Netlify); la etiqueta cambia según el idioma.
 const areaOptions = [
-    { value: "Corporativo", es: "Corporativo", en: "Corporate" },
     { value: "Civil", es: "Litigios civiles", en: "Litigation" },
-    { value: "Insolvencia", es: "Derecho Concursal", en: "Insolvency" },
+    { value: "Corporativo", es: "Corporativo", en: "Corporate" },
     { value: "Inmobiliario", es: "Inmobiliario y Construcción", en: "Real estate & construction" },
-    { value: "Administrativo", es: "Administrativo y Regulatorio", en: "Administrative & regulatory" },
+    { value: "Insolvencia", es: "Derecho Concursal", en: "Insolvency" },
     { value: "Laboral", es: "Derecho Laboral", en: "Employment law" },
-    { value: "Arriendo", es: "Arriendo", en: "Leases" },
+    { value: "Arriendo", es: "Arriendos", en: "Leases" },
+    { value: "Administrativo", es: "Administrativo y Regulatorio", en: "Administrative & regulatory" },
     { value: "Otro", es: "Otro", en: "Other" },
 ];
 
 const TEXTOS = {
     es: {
+        // Nombre de cada paso: no se ve, lo leen los lectores de pantalla.
         pasos: ['La consulta', 'El caso', 'Sus datos'],
         // Nombre visible de cada cuadro, para el aviso "Revise el cuadro…".
         campos: {
@@ -334,6 +335,9 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
 
     return (
         <section id="consulta" className="consulta-fondo relative isolate py-16 sm:py-24 lg:py-28 overflow-hidden text-white">
+            {/* Teléfono: recorte de la misma foto (mismo encuadre y altura en píxeles), con la mitad del peso. */}
+            <picture>
+            <source media="(max-width: 559.98px)" srcSet="/lago-llanquihue-movil.webp" />
             <img
                 src={IMAGENES.llanquihue.src}
                 alt={IMAGENES.llanquihue.alt[lang]}
@@ -343,16 +347,17 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                 decoding="async"
                 className="absolute inset-0 -z-20 w-full h-full object-cover object-[30%_50%] lg:object-[50%_40%]"
             />
+            </picture>
             <div className="container mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_34rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_38rem] xl:gap-16">
                 <div className="mb-8 lg:mb-0">
-                    <h2 className="text-4xl sm:text-5xl xl:text-6xl font-bold font-baskerville tracking-tight not-italic">
+                    <h2 className="text-4xl sm:text-5xl xl:text-6xl font-normal font-baskerville tracking-tight not-italic">
                         {t.titulo}
                     </h2>
                     <p className="mt-4 lg:mt-6 max-w-[26rem] text-base lg:text-lg leading-relaxed">{t.bajada}</p>
                 </div>
 
                 <div className="vidrio-denso rounded-2xl p-5 sm:p-10">
-                    {/* Progreso: una barra por paso, con su nombre. Se puede volver a un paso ya hecho, no saltar adelante. */}
+                    {/* Progreso: una barra por paso. Se puede volver a un paso ya hecho, no saltar adelante. */}
                     <ol className="grid grid-cols-3 gap-3 mb-8" aria-label={t.pasosAria}>
                         {t.pasos.map((label, i) => {
                             const done = i < step;
@@ -365,7 +370,7 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                                         disabled={!done}
                                         aria-current={current ? 'step' : undefined}
                                         aria-label={t.pasoAria(i + 1, label, done)}
-                                        className={`block w-full py-2 text-left ${done ? 'cursor-pointer' : 'cursor-default'}`}
+                                        className={`block w-full py-3 ${done ? 'cursor-pointer' : 'cursor-default'}`}
                                     >
                                         <span className="block h-[3px] bg-white/25 overflow-hidden">
                                             <span
@@ -373,7 +378,6 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                                                 style={{ width: done || current ? '100%' : '0%' }}
                                             />
                                         </span>
-                                        <span className={`block mt-2.5 text-[13px] sm:text-sm ${current ? 'font-semibold text-white' : 'text-white/75'}`}>{label}</span>
                                     </button>
                                 </li>
                             );

@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'Recuperar una propiedad arrendada exige una orden judicial: cambiar la chapa o cortar los servicios expone al arrendador a indemnizar perjuicios ([art. 1929 del Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8719952)). Si el problema es la falta de pago, el procedimiento monitorio da al arrendatario diez días corridos para pagar; si no paga ni se opone, queda condenado y se ordena su lanzamiento (art. 18-C de la Ley 18.101).',
+            text: 'Recuperar una propiedad arrendada exige una orden judicial: cambiar la chapa o cortar los servicios expone al arrendador a indemnizar perjuicios ([art. 1929 del Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8719952)). Si el problema es la falta de pago, el procedimiento monitorio da al arrendatario diez días corridos para pagar; si no paga ni se opone, queda condenado y se ordena su lanzamiento (art. 18-C de la [Ley 18.101](https://www.bcn.cl/leychile/navegar?idNorma=29526)).',
         },
         {
             type: 'p',
@@ -104,7 +104,7 @@ const post: Post = {
         { type: 'h2', text: '6. ¿Qué se puede cobrar además de la restitución?' },
         {
             type: 'p',
-            text: 'En el mismo proceso se pueden cobrar las rentas impagas, los gastos comunes y los consumos, incluidos los que se generen mientras el juicio avanza (art. 18-A N° 3 de la Ley 18.101 y art. 611 del Código de Procedimiento Civil). Las sumas atrasadas se pagan reajustadas según la variación de la unidad de fomento (art. 21 de la Ley 18.101), y la obligación de pagar la renta y los gastos comunes sigue vigente hasta que el arrendatario devuelva efectivamente el inmueble (art. 6 de la Ley 18.101).',
+            text: 'En el mismo proceso se pueden cobrar las rentas impagas, los gastos comunes y los consumos, incluidos los que se generen mientras el juicio avanza (art. 18-A N° 3 de la Ley 18.101 y art. 611 del [Código de Procedimiento Civil](https://www.bcn.cl/leychile/navegar?idNorma=22740)). Las sumas atrasadas se pagan reajustadas según la variación de la unidad de fomento (art. 21 de la Ley 18.101), y la obligación de pagar la renta y los gastos comunes sigue vigente hasta que el arrendatario devuelva efectivamente el inmueble (art. 6 de la Ley 18.101).',
         },
         {
             type: 'p',
@@ -137,7 +137,7 @@ const post: Post = {
         },
         {
             question: '¿Se puede cambiar la chapa o cortar la luz si el arrendatario no paga?',
-            answer: 'No. Mientras no haya una orden judicial, el arrendatario conserva el derecho a usar el inmueble, y si el arrendador lo perturba en ese uso debe indemnizarle los perjuicios ([art. 1929 del Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8719952)). Si además hay violencia, puede configurarse una falta penal (art. 494 N° 16 y N° 20 del Código Penal). La restitución se obtiene con una demanda, y el lanzamiento lo ordena el tribunal.',
+            answer: 'No. Mientras no haya una orden judicial, el arrendatario conserva el derecho a usar el inmueble, y si el arrendador lo perturba en ese uso debe indemnizarle los perjuicios ([art. 1929 del Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8719952)). Si además hay violencia, puede configurarse una falta penal (art. 494 N° 16 y N° 20 del [Código Penal](https://www.bcn.cl/leychile/navegar?idNorma=1984)). La restitución se obtiene con una demanda, y el lanzamiento lo ordena el tribunal.',
         },
         {
             question: '¿Puede el arrendatario detener el juicio pagando lo que debe?',

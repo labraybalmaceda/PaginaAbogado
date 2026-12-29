@@ -35,7 +35,7 @@ const FOCO = 'focus-visible:outline-2 focus-visible:outline-white';
 
 const LaminaInicial: React.FC<{ lang: Lang }> = ({ lang }) => (
     <>
-        <p className="font-baskerville font-bold text-[34px] max-md:[@media(max-height:620px)]:text-[28px] md:text-5xl lg:text-6xl 2xl:text-7xl leading-[1.12] md:leading-[1.12] lg:leading-[1.12] 2xl:leading-[1.12] tracking-[-0.02em] text-balance">
+        <p className="font-baskerville font-normal text-[34px] max-md:[@media(max-height:620px)]:text-[28px] md:text-5xl lg:text-6xl 2xl:text-7xl leading-[1.12] md:leading-[1.12] lg:leading-[1.12] 2xl:leading-[1.12] tracking-[-0.02em] text-balance">
             {TEXTOS[lang].frase}
         </p>
         <h1 className="mt-5 md:mt-7 font-fina font-light text-xl md:text-[26px] lg:text-3xl 2xl:text-[32px] leading-[1.35] md:leading-[1.35] lg:leading-[1.35] 2xl:leading-[1.35]">
@@ -60,7 +60,7 @@ const BotonConsulta: React.FC<{ lang: Lang }> = ({ lang }) => {
         <DepthCard rounded="rounded-md" className="flex-1 sm:flex-none" maxTilt={BUTTON_TILT} parallax={1}>
             <a
                 href="#consulta"
-                className={`flex w-full sm:w-auto h-14 px-4 sm:px-8 items-center justify-center text-sm font-bold uppercase tracking-widest rounded-md glass-light border border-white/40 text-white hover:bg-white/20 hover:border-white/60 transition duration-300 ${FOCO} focus-visible:outline-offset-4`}
+                className={`flex w-full sm:w-auto h-14 px-4 sm:px-8 items-center justify-center text-sm font-normal uppercase tracking-widest rounded-md glass-light border border-white/40 text-white hover:bg-white/20 hover:border-white/60 transition duration-300 ${FOCO} focus-visible:outline-offset-4`}
                 onClick={(e) => { handleScrollClick(e); trackCTAClick(conIdioma('Hero CTA Principal', lang)); }}
             >
                 <span style={depthLayerStyle}>{TEXTOS[lang].cta}</span>

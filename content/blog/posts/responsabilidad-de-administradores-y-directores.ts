@@ -25,11 +25,11 @@ const post: Post = {
         { type: 'h2', text: '1. La regla: la empresa responde de sus deudas' },
         {
             type: 'p',
-            text: 'La sociedad es una persona distinta de sus dueños y de sus administradores. El gerente que firma un crédito o un contrato de trabajo a nombre de la empresa contrae la obligación para ella. En materia laboral el gerente o administrador representa al empleador y lo obliga frente a los trabajadores (art. 4 del Código del Trabajo).',
+            text: 'La sociedad es una persona distinta de sus dueños y de sus administradores. El gerente que firma un crédito o un contrato de trabajo a nombre de la empresa contrae la obligación para ella. En materia laboral el gerente o administrador representa al empleador y lo obliga frente a los trabajadores (art. 4 del [Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436)).',
         },
         {
             type: 'p',
-            text: 'Esa protección desaparece cuando el administrador asume la deuda como propia. Así ocurre cuando firma como aval, fiador o codeudor solidario de un crédito o un arriendo de la empresa. La fianza obliga a quien la otorga a pagar una deuda ajena si el deudor principal no la paga (art. 2335 del Código Civil).',
+            text: 'Esa protección desaparece cuando el administrador asume la deuda como propia. Así ocurre cuando firma como aval, fiador o codeudor solidario de un crédito o un arriendo de la empresa. La fianza obliga a quien la otorga a pagar una deuda ajena si el deudor principal no la paga (art. 2335 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)).',
         },
         {
             type: 'p',
@@ -52,7 +52,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'En la SpA, el estatuto regula la administración y, en lo no previsto, rigen las normas de la sociedad anónima cerrada (art. 424 del Código de Comercio). En la sociedad de responsabilidad limitada, el socio administrador que aplica fondos sociales a negocios propios debe restituirlos, entregar las ganancias e indemnizar los daños. Así lo dispone el artículo 404 del Código de Comercio, aplicable por remisión de la Ley 3.918.',
+            text: 'En la SpA, el estatuto regula la administración y, en lo no previsto, rigen las normas de la sociedad anónima cerrada (art. 424 del [Código de Comercio](https://www.bcn.cl/leychile/navegar?idNorma=1974)). En la sociedad de responsabilidad limitada, el socio administrador que aplica fondos sociales a negocios propios debe restituirlos, entregar las ganancias e indemnizar los daños. Así lo dispone el artículo 404 del Código de Comercio, aplicable por remisión de la [Ley 3.918](https://www.bcn.cl/leychile/navegar?idNorma=24349).',
         },
         { type: 'h2', text: '3. Conductas que comprometen al administrador' },
         {
@@ -75,16 +75,16 @@ const post: Post = {
         { type: 'h2', text: '4. Deudas con el SII y cotizaciones de los trabajadores' },
         {
             type: 'p',
-            text: 'Los impuestos adeudados son deuda de la sociedad. Las sanciones corporales por infracciones tributarias se aplican a gerentes y administradores solo si incurrieron personalmente en la infracción (art. 99 del Código Tributario). La sanción exige haber tomado parte en el hecho o haberlo facilitado.',
+            text: 'Los impuestos adeudados son deuda de la sociedad. Las sanciones corporales por infracciones tributarias se aplican a gerentes y administradores solo si incurrieron personalmente en la infracción (art. 99 del [Código Tributario](https://www.bcn.cl/leychile/navegar?idNorma=6374)). La sanción exige haber tomado parte en el hecho o haberlo facilitado.',
         },
         {
             type: 'p',
-            text: 'Las cotizaciones previsionales impagas tienen como consecuencia la exposición a sanciones, y eventuales acciones judiciales por la institución previsional. (arts. 12 y 14 de la Ley 17.322).',
+            text: 'Las cotizaciones previsionales impagas tienen como consecuencia la exposición a sanciones, y eventuales acciones judiciales por la institución previsional. (arts. 12 y 14 de la [Ley 17.322](https://www.bcn.cl/leychile/navegar?idNorma=28919)).',
         },
         { type: 'h2', text: '5. Si la empresa cae en insolvencia' },
         {
             type: 'p',
-            text: 'Cuando la empresa no puede pagar, algunas decisiones del administrador pasan a tener consecuencias penales. Dentro de los dos años anteriores a la resolución de reorganización o de liquidación, es delito favorecer a unos acreedores en desmedro de otros. La ley lo describe como pagar deudas aún no exigibles u otorgar garantías por deudas que no las tenían (art. 463 bis del Código Penal).',
+            text: 'Cuando la empresa no puede pagar, algunas decisiones del administrador pasan a tener consecuencias penales. Dentro de los dos años anteriores a la resolución de reorganización o de liquidación, es delito favorecer a unos acreedores en desmedro de otros. La ley lo describe como pagar deudas aún no exigibles u otorgar garantías por deudas que no las tenían (art. 463 bis del [Código Penal](https://www.bcn.cl/leychile/navegar?idNorma=1984)).',
         },
         {
             type: 'p',

@@ -167,7 +167,7 @@
   margin: 4rem 0 1.5rem;
   font-family: var(--font-baskerville);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.25;
   color: var(--color-brand-black);
   text-wrap: balance;
@@ -253,9 +253,15 @@
    izquierda y la capa se aclara hacia la derecha, donde no hay texto. */
 .hero-fondo {
   background-color: #111111;
-  background-image: linear-gradient(to bottom, rgb(17 17 17 / 0.7), rgb(17 17 17 / 0.8)), url('/fotohero.webp');
+  /* Teléfono: recorte central de la misma foto, a la misma altura en píxeles; pesa menos y se ve igual. */
+  background-image: linear-gradient(to bottom, rgb(17 17 17 / 0.7), rgb(17 17 17 / 0.8)), url('/fotohero-movil.webp');
   background-position: center;
   background-size: cover;
+}
+@media (min-width: 560px) {
+  .hero-fondo {
+    background-image: linear-gradient(to bottom, rgb(17 17 17 / 0.7), rgb(17 17 17 / 0.8)), url('/fotohero.webp');
+  }
 }
 @media (min-width: 48rem) {
   .hero-fondo { background-position: center 20%; }

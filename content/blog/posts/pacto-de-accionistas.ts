@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'El pacto de accionistas es un contrato entre los socios de una empresa que fija cómo se decide en la empresa y en qué condiciones se retira un socio. La ley no lo exige y obliga, en principio, a solo a quienes lo firman ([art. 1545 del Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)). Su utilidad está en acordar esas reglas mientras los socios todavía quieren lo mismo.',
+            text: 'El pacto de accionistas es un contrato entre los socios de una empresa que fija cómo se decide en la empresa y en qué condiciones se retira un socio. La ley no lo exige y obliga, en principio, solo a quienes lo firman ([art. 1545 del Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)). Su utilidad está en acordar esas reglas mientras los socios todavía quieren lo mismo.',
         },
         {
             type: 'p',
@@ -29,7 +29,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'En la SpA, la ley permite fijar libremente en el estatuto los derechos y obligaciones de los accionistas y el régimen de administración (art. 424 del Código de Comercio). El criterio práctico es este: lo que deba obligar a la sociedad y a los futuros accionistas va al estatuto. Los acuerdos personales entre los socios, como la dedicación de cada uno o lo que recibe por trabajar en la empresa, pueden quedar en el pacto.',
+            text: 'En la SpA, la ley permite fijar libremente en el estatuto los derechos y obligaciones de los accionistas y el régimen de administración (art. 424 del [Código de Comercio](https://www.bcn.cl/leychile/navegar?idNorma=1974)). El criterio práctico es este: lo que deba obligar a la sociedad y a los futuros accionistas va al estatuto. Los acuerdos personales entre los socios, como la dedicación de cada uno o lo que recibe por trabajar en la empresa, pueden quedar en el pacto.',
         },
         {
             type: 'p',
@@ -96,7 +96,7 @@ const post: Post = {
                 'Revisión del estatuto: el pacto no debe contradecirlo, y lo que deba obligar a los futuros accionistas se lleva al estatuto mediante una modificación.',
                 'Redacción y negociación: el borrador circula entre los socios hasta que cada cláusula tenga un mecanismo de aplicación, con plazos y precio, y no solo una intención.',
                 'Firma: el pacto no requiere escritura pública, pero conviene autorizar las firmas ante notario para que después no se discuta quién firmó ni cuándo.',
-                'Depósito y registro: se entrega una copia a la sociedad y se deja constancia en el registro de accionistas. En la sociedad anónima, sin ese depósito, el pacto sobre venta de acciones no puede oponerse a terceros (art. 14 de la Ley 18.046);',
+                'Depósito y registro: se entrega una copia a la sociedad y se deja constancia en el registro de accionistas. En la sociedad anónima, sin ese depósito, el pacto sobre venta de acciones no puede oponerse a terceros (art. 14 de la [Ley 18.046](https://www.bcn.cl/leychile/navegar?idNorma=29473));',
             ],
         },
         {
@@ -106,7 +106,7 @@ const post: Post = {
         { type: 'h2', text: '5. Cuándo revisar el pacto' },
         {
             type: 'p',
-            text: 'El pacto se revisa antes de firmarlo, especialmente cuando se presenta un:',
+            text: 'Conviene revisar el pacto ya firmado cuando ocurre alguno de estos hechos:',
         },
         {
             type: 'list',

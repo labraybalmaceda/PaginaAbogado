@@ -3,7 +3,7 @@ import Header from './Header';
 import Footer from './Footer';
 import WhatsAppButton from './WhatsAppButton';
 import Seo from './Seo';
-import { indexablePosts } from '../content/blog';
+import { listedPosts } from '../content/blog';
 import { SERVICES } from '../content/blog/services';
 import type { ServiceKey } from '../content/blog/types';
 import { navigateTo, BASE_URL, formatDate } from './blogUtils';
@@ -21,6 +21,12 @@ const ETIQUETA_CORTA: Record<ServiceKey, string> = {
     laboral: 'Laboral',
 };
 
+/** Artículo que va arriba en /blog (slug). Si no existe, va el más reciente. Elegido el 29-12-2026: es la materia por la que más interesa que consulten las empresas. */
+const DESTACADO = 'incumplimiento-de-contrato';
+
+// Orden de los filtros: el mismo de las áreas en la portada.
+const ORDEN_AREAS: ServiceKey[] = ['civil', 'corporativo', 'inmobiliario', 'insolvencia', 'laboral', 'arriendos', 'familia'];
+
 /** Minúsculas y sin tildes, para que "particion" encuentre "partición". */
 const normalizar = (texto: string): string =>
     texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -33,7 +39,7 @@ const abrirArticulo = (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => 
 };
 
 const BlogIndex: React.FC = () => {
-    const posts = indexablePosts;
+    const posts = listedPosts;
 
     const jsonLd = useMemo(
         () => [
@@ -43,7 +49,7 @@ const BlogIndex: React.FC = () => {
                 '@id': `${BASE_URL}/blog#blog`,
                 name: 'Blog legal | Labra & Balmaceda Abogados',
                 description:
-                    'Artículos sobre arriendos, familia, herencias y deudas, explicados por abogados de Puerto Varas y Puerto Montt.',
+                    'Artículos sobre contratos, cobro de deudas, sociedades, construcción, insolvencia, derecho laboral, arriendos y herencias, por abogados de Puerto Varas y Puerto Montt.',
                 url: `${BASE_URL}/blog`,
                 inLanguage: 'es-CL',
                 isPartOf: { '@id': 'https://labraybalmaceda.cl/#website' },
@@ -76,7 +82,7 @@ const BlogIndex: React.FC = () => {
 
     // Solo se ofrecen como filtro las áreas que tienen artículos publicados.
     const areas = useMemo(
-        () => (Object.keys(SERVICES) as ServiceKey[]).filter((key) => posts.some((p) => p.service === key)),
+        () => ORDEN_AREAS.filter((key) => posts.some((p) => p.service === key)),
         [posts]
     );
 
@@ -88,6 +94,9 @@ const BlogIndex: React.FC = () => {
             return normalizar(`${p.title} ${p.excerpt} ${SERVICES[p.service].label}`).includes(q);
         });
     }, [posts, area, query]);
+
+    // Sin filtro ni búsqueda, el destacado va arriba, a todo el ancho.
+    const destacado = area === 'todas' && !query.trim() ? visibles.find((p) => p.slug === DESTACADO) ?? visibles[0] : undefined;
 
     const limpiarFiltros = () => {
         setArea('todas');
@@ -106,7 +115,7 @@ const BlogIndex: React.FC = () => {
         <div className="min-h-screen bg-hueso text-brand-black">
             <Seo
                 title="Blog legal | Labra & Balmaceda Abogados"
-                description="Artículos sobre arriendos, divorcio, herencias, pensión de alimentos y deudas, explicados en simple por abogados de Puerto Varas y Puerto Montt."
+                description="Artículos sobre contratos, cobros, sociedades, construcción, insolvencia, derecho laboral y arriendos, por abogados de Puerto Varas y Puerto Montt."
                 path="/blog"
                 jsonLd={jsonLd}
             />
@@ -165,8 +174,31 @@ const BlogIndex: React.FC = () => {
                                     </button>
                                 </div>
                             ) : (
+                                <>
+                                {destacado && (
+                                    <article className="group relative border-t border-gray-200 pt-8 pb-10 lg:pt-10 lg:pb-14 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-12">
+                                        <div>
+                                            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-normal font-baskerville tracking-tight leading-tight text-balance underline-offset-[6px] decoration-1 group-hover:underline">
+                                                <a
+                                                    href={`/blog/${destacado.slug}`}
+                                                    onClick={(e) => abrirArticulo(e, destacado.slug)}
+                                                    className="text-brand-black after:absolute after:inset-0 focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand-black"
+                                                >
+                                                    {destacado.title}
+                                                </a>
+                                            </h2>
+                                            <p className="mt-4 text-sm text-gray-600">
+                                                <span className="text-[#8A6707] font-semibold">{SERVICES[destacado.service].label}</span>
+                                                <Raya />
+                                                {destacado.updated && 'Actualizado el '}
+                                                <time dateTime={destacado.updated || destacado.date}>{formatDate(destacado.updated || destacado.date)}</time>
+                                            </p>
+                                        </div>
+                                        <p className="mt-4 lg:mt-1 text-base lg:text-[17px] text-gray-700 leading-relaxed">{destacado.excerpt}</p>
+                                    </article>
+                                )}
                                 <div className="grid md:grid-cols-2 md:gap-x-12">
-                                    {visibles.map((post) => (
+                                    {visibles.filter((post) => post !== destacado).map((post) => (
                                         <article key={post.slug} className="group relative border-t border-gray-200 py-6 lg:py-8">
                                             <h2 className="text-lg sm:text-xl font-bold font-baskerville tracking-tight leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">
                                                 <a
@@ -186,6 +218,7 @@ const BlogIndex: React.FC = () => {
                                         </article>
                                     ))}
                                 </div>
+                                </>
                             )}
                         </>
                     )}

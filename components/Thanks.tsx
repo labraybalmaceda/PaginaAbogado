@@ -4,10 +4,7 @@ const Thanks: React.FC = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
         if (typeof (window as any).gtag === 'function') {
-            (window as any).gtag('consent', 'update', {
-                'ad_storage': 'granted',
-                'ad_user_data': 'granted',
-            });
+            // El consentimiento lo decide solo el aviso de cookies: aquí no se modifica.
             (window as any).gtag('event', 'conversion', {
                 'send_to': 'AW-18229137722/gRs4CNjg3sUcELqiqvRD',
                 'value': 1.0,
@@ -54,13 +51,13 @@ const Thanks: React.FC = () => {
                     </div>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl font-bold text-brand-black mb-6 font-baskerville not-italic">
+                <h1 className="text-3xl sm:text-4xl font-normal text-brand-black mb-6 font-baskerville not-italic">
                     ¡Consulta recibida con éxito!
                 </h1>
                 
                 <div className="space-y-6 text-gray-600 leading-relaxed text-base sm:text-lg">
                     <p className="font-medium">
-                        Un abogado de LABRA & BALMACEDA ABOGADOS revisará sus antecedentes y le contactará en el plazo indicado (24 horas).
+                        Un abogado de LABRA & BALMACEDA ABOGADOS revisará sus antecedentes y le contactará.
                     </p>
                     <p className="text-sm text-gray-400 italic">
                         Hemos recibido su información de manera segura y confidencial.
@@ -68,7 +65,7 @@ const Thanks: React.FC = () => {
                 </div>
 
                 <div className="mt-12">
-                    <a href="/" onClick={handleBack} className="inline-block px-12 py-4 bg-brand-black text-white font-normal rounded-xl hover:bg-brand-gold transition shadow-xl text-sm transform hover:-translate-y-1">
+                    <a href="/" onClick={handleBack} className="inline-block px-12 py-4 bg-brand-black text-white font-normal rounded-xl hover:bg-brand-gold hover:text-brand-black transition shadow-xl text-sm transform hover:-translate-y-1">
                         Volver al inicio
                     </a>
                 </div>
@@ -76,7 +73,7 @@ const Thanks: React.FC = () => {
 
             <footer className="py-10 text-center border-t border-gray-50">
                 <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">
-                    LABRA & BALMACEDA ABOGADOS, 2026
+                    LABRA & BALMACEDA ABOGADOS, {new Date().getFullYear()}
                 </p>
             </footer>
         </div>

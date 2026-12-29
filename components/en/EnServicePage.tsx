@@ -135,7 +135,7 @@ const EnServicePage: React.FC<{ serviceKey: EnServiceKey }> = ({ serviceKey }) =
                 {d.faqs && (
                     <>
                         <h2 className="titulo-seccion">Frequently asked questions</h2>
-                        <div className="max-w-[50rem]"><FaqAccordion items={d.faqs.map((faq) => ({ question: faq.question, answer: renderLinks(faq.answer) }))} /></div>
+                        <FaqAccordion items={d.faqs.map((faq) => ({ question: faq.question, answer: renderLinks(faq.answer) }))} />
                     </>
                 )}
 

@@ -10,11 +10,10 @@ import { navigateTo } from './blogUtils';
 const LINKS = [
     { label: 'Ir al inicio', path: '/' },
     { label: 'Ver publicaciones', path: '/blog' },
-    { label: 'Corporativo', path: '/abogado-corporativo-puerto-montt' },
     { label: 'Litigios', path: '/abogado-civil-puerto-montt' },
+    { label: 'Corporativo', path: '/abogado-corporativo-puerto-montt' },
     { label: 'Derecho Concursal', path: '/abogado-insolvencia-puerto-montt' },
     { label: 'Arriendos', path: '/abogado-arriendo-puerto-montt' },
-    { label: 'Familia', path: '/abogado-familia-puerto-montt' },
 ];
 
 const NotFound: React.FC = () => {
@@ -40,7 +39,7 @@ const NotFound: React.FC = () => {
                 Página no encontrada
             </p>
 
-            <h1 className="text-2xl sm:text-4xl font-bold mb-6 font-baskerville uppercase tracking-tight not-italic leading-tight">
+            <h1 className="text-2xl sm:text-4xl font-normal mb-6 font-baskerville uppercase tracking-tight not-italic leading-tight">
                 Esta página no existe o cambió de dirección
             </h1>
 

@@ -19,6 +19,18 @@ export interface FaqAccordionItem {
     answer: React.ReactNode;
 }
 
+/** Enlaza la primera aparición de cada norma en una respuesta de texto. El texto no cambia, así que el FAQPage del JSON-LD sigue igual. */
+const conNormas = (answer: React.ReactNode, normas?: Record<string, string>): React.ReactNode => {
+    if (typeof answer !== 'string' || !normas) return answer;
+    return Object.entries(normas).reduce<React.ReactNode[]>((partes, [nombre, url]) => {
+        const i = partes.findIndex((p) => typeof p === 'string' && p.includes(nombre));
+        if (i < 0) return partes;
+        const [antes, ...resto] = (partes[i] as string).split(nombre);
+        const enlace = <a key={nombre} href={url} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">{nombre}</a>;
+        return [...partes.slice(0, i), antes, enlace, resto.join(nombre), ...partes.slice(i + 1)];
+    }, [answer]);
+};
+
 const FaqRow: React.FC<FaqAccordionItem> = ({ question, answer }) => {
     const [open, setOpen] = useState(isAutomatedAgent);
     const panelId = useId();
@@ -70,7 +82,7 @@ const FaqRow: React.FC<FaqAccordionItem> = ({ question, answer }) => {
                 className={`grid transition-[grid-template-rows] duration-500 ease-in-out motion-reduce:transition-none ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
             >
                 <div className="overflow-hidden">
-                    <div ref={contenido} className="pb-6 text-[15px] sm:text-base leading-[1.8] text-gray-600">
+                    <div ref={contenido} className="max-w-[50rem] pb-6 text-[15px] sm:text-base leading-[1.8] text-gray-600">
                         {answer}
                     </div>
                 </div>
@@ -79,9 +91,9 @@ const FaqRow: React.FC<FaqAccordionItem> = ({ question, answer }) => {
     );
 };
 
-const FaqAccordion: React.FC<{ items: FaqAccordionItem[] }> = ({ items }) => (
+const FaqAccordion: React.FC<{ items: FaqAccordionItem[]; normas?: Record<string, string> }> = ({ items, normas }) => (
     <div className="border-t border-gray-200">
-        {items.map((item) => <FaqRow key={item.question} {...item} />)}
+        {items.map((item) => <FaqRow key={item.question} question={item.question} answer={conNormas(item.answer, normas)} />)}
     </div>
 );
 

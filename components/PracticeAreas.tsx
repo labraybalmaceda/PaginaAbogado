@@ -20,9 +20,23 @@ interface Area {
 const AREAS: Record<Lang, Area[]> = {
     es: [
         {
+            title: 'Litigios Civiles y Comerciales',
+            path: '/abogado-civil-puerto-montt',
+            promise: 'Contratos, cobros y conflictos patrimoniales, desde la negociación hasta la ejecución de la sentencia.',
+            services: [
+                'Incumplimiento de Contrato e Indemnización de Perjuicios',
+                'Juicios Ejecutivos y Embargos',
+                'Arbitrajes',
+                'Acciones Constitucionales'
+            ],
+            ctaText: 'Ver Litigios',
+            trackingId: 'Derecho Civil',
+            foto: FOTOS.Civil
+        },
+        {
             title: 'Corporativo',
             path: '/abogado-corporativo-puerto-montt',
-            promise: 'Definir por escrito quién administra la sociedad, cómo entra un inversionista y cómo se retira un socio.',
+            promise: 'Definir quién administra la sociedad, cómo ingresa un inversionista y cómo se retira un socio, y resolver los conflictos que surjan entre los socios.',
             services: [
                 'Constitución y Modificación de Sociedades',
                 'Pactos de Accionistas y Estatutos',
@@ -34,32 +48,18 @@ const AREAS: Record<Lang, Area[]> = {
             foto: FOTOS.Corporativo
         },
         {
-            title: 'Derecho Laboral',
-            path: '/abogado-laboral-puerto-montt',
-            promise: 'Asesoría a la empresa antes de decidir sobre sus trabajadores y defensa ante la Inspección del Trabajo y los tribunales.',
+            title: 'Inmobiliario y Construcción',
+            path: '/abogado-inmobiliario-puerto-montt',
+            promise: 'Compraventas, arriendos comerciales y obras: revisar antes de firmar y defender cuando hay conflicto.',
             services: [
-                'Contratos de Trabajo y Reglamento Interno',
-                'Jornada de Trabajo y Ley Karin',
-                'Término de la Relación Laboral y Finiquitos',
-                'Fiscalizaciones y Juicios Laborales'
+                'Compraventa, Promesa y Estudio de Títulos',
+                'Arriendos Comerciales',
+                'Contratos de Construcción',
+                'Litigios por Incumplimiento y Defectos de Construcción'
             ],
-            ctaText: 'Ver Derecho Laboral',
-            trackingId: 'Laboral',
-            foto: FOTOS.Laboral
-        },
-        {
-            title: 'Litigios Civiles y Comerciales',
-            path: '/abogado-civil-puerto-montt',
-            promise: 'Contratos, cobros y conflictos patrimoniales, desde la negociación hasta la ejecución de la sentencia.',
-            services: [
-                'Incumplimiento de Contrato e Indemnización de Perjuicios',
-                'Juicios Ejecutivos y Embargos',
-                'Arbitrajes Nacionales e Internacionales',
-                'Acciones Constitucionales: Protección e Inaplicabilidad'
-            ],
-            ctaText: 'Ver Litigios',
-            trackingId: 'Derecho Civil',
-            foto: FOTOS.Civil
+            ctaText: 'Ver Inmobiliario y Construcción',
+            trackingId: 'Inmobiliario',
+            foto: FOTOS.Inmobiliario
         },
         {
             title: 'Derecho Concursal',
@@ -76,18 +76,32 @@ const AREAS: Record<Lang, Area[]> = {
             foto: FOTOS.Insolvencia
         },
         {
-            title: 'Inmobiliario y Construcción',
-            path: '/abogado-inmobiliario-puerto-montt',
-            promise: 'Compraventas, arriendos comerciales y obras: revisar antes de firmar y defender cuando hay conflicto.',
+            title: 'Derecho Laboral',
+            path: '/abogado-laboral-puerto-montt',
+            promise: 'Asesoría a la empresa en la relación laboral con sus trabajadores y defensa ante los tribunales y la Inspección del Trabajo.',
             services: [
-                'Compraventa, Promesa y Estudio de Títulos',
-                'Arriendos Comerciales',
-                'Contratos de Construcción',
-                'Litigios por Incumplimiento y Defectos de Construcción'
+                'Contratos de Trabajo y Reglamento Interno',
+                'Jornada de Trabajo y Ley Karin',
+                'Término de la Relación Laboral y Finiquitos',
+                'Fiscalizaciones y Juicios Laborales'
             ],
-            ctaText: 'Ver Inmobiliario y Construcción',
-            trackingId: 'Inmobiliario',
-            foto: FOTOS.Inmobiliario
+            ctaText: 'Ver Derecho Laboral',
+            trackingId: 'Laboral',
+            foto: FOTOS.Laboral
+        },
+        {
+            title: 'Arriendos',
+            path: '/abogado-arriendo-puerto-montt',
+            promise: 'Asesoría a propietarios en el arriendo de sus inmuebles, desde la redacción del contrato hasta el cobro de las rentas y la restitución.',
+            services: [
+                'Redacción y Revisión de Contratos',
+                'Terminación de Contrato y Lanzamiento',
+                'Cobro de Rentas Impagas y Perjuicios',
+                'Demandas de Precario'
+            ],
+            ctaText: 'Ver Arriendos',
+            trackingId: 'Juicios Arriendo',
+            foto: FOTOS.Arriendo
         },
         {
             title: 'Administrativo y Regulatorio',
@@ -106,6 +120,20 @@ const AREAS: Record<Lang, Area[]> = {
     ],
     en: [
         {
+            title: 'Civil and Commercial Litigation',
+            path: '/en/litigation',
+            promise: 'Contracts, collections and property disputes, from negotiation to enforcement of the judgment.',
+            services: [
+                'Breach of Contract and Damages',
+                'Enforcement Proceedings and Attachments',
+                'Arbitration',
+                'Constitutional Actions'
+            ],
+            ctaText: 'Litigation',
+            trackingId: 'Derecho Civil EN',
+            foto: FOTOS.Civil
+        },
+        {
             title: 'Corporate Law',
             path: '/en/corporate-law',
             promise: 'Setting up, structuring and protecting the company before any conflict arises.',
@@ -120,32 +148,18 @@ const AREAS: Record<Lang, Area[]> = {
             foto: FOTOS.Corporativo
         },
         {
-            title: 'Labor Law',
-            path: '/en/labor-law',
-            promise: 'Employment contracts, working hours and harassment prevention, and defense of the employer before the Labor Inspectorate and the courts.',
+            title: 'Real Estate and Construction',
+            path: '/en/real-estate-and-construction',
+            promise: 'Sales, commercial leases and building works: review before signing and defense when there is a dispute.',
             services: [
-                'Employment Contracts and Internal Regulations',
-                'Working Hours and Ley Karin',
-                'Termination of Employment and Settlements',
-                'Inspections and Labor Lawsuits'
+                'Sales, Promissory Agreements and Title Review',
+                'Commercial Leases',
+                'Building Contracts',
+                'Litigation for Breach and Construction Defects'
             ],
-            ctaText: 'Labor Law',
-            trackingId: 'Laboral EN',
-            foto: FOTOS.Laboral
-        },
-        {
-            title: 'Civil and Commercial Litigation',
-            path: '/en/litigation',
-            promise: 'Contracts, collections and property disputes, from negotiation to enforcement of the judgment.',
-            services: [
-                'Breach of Contract and Damages',
-                'Enforcement Proceedings and Attachments',
-                'National and International Arbitration',
-                'Constitutional Actions: Protection and Inapplicability'
-            ],
-            ctaText: 'Litigation',
-            trackingId: 'Derecho Civil EN',
-            foto: FOTOS.Civil
+            ctaText: 'Real Estate and Construction',
+            trackingId: 'Inmobiliario EN',
+            foto: FOTOS.Inmobiliario
         },
         {
             title: 'Insolvency Law',
@@ -162,18 +176,18 @@ const AREAS: Record<Lang, Area[]> = {
             foto: FOTOS.Insolvencia
         },
         {
-            title: 'Real Estate and Construction',
-            path: '/en/real-estate-and-construction',
-            promise: 'Sales, commercial leases and building works: review before signing and defense when there is a dispute.',
+            title: 'Labor Law',
+            path: '/en/labor-law',
+            promise: 'Employment contracts, working hours and harassment prevention, and defense of the employer before the Labor Inspectorate and the courts.',
             services: [
-                'Sales, Promissory Agreements and Title Review',
-                'Commercial Leases',
-                'Building Contracts',
-                'Litigation for Breach and Construction Defects'
+                'Employment Contracts and Internal Regulations',
+                'Working Hours and Ley Karin',
+                'Termination of Employment and Settlements',
+                'Inspections and Labor Lawsuits'
             ],
-            ctaText: 'Real Estate and Construction',
-            trackingId: 'Inmobiliario EN',
-            foto: FOTOS.Inmobiliario
+            ctaText: 'Labor Law',
+            trackingId: 'Laboral EN',
+            foto: FOTOS.Laboral
         },
     ],
 };
@@ -221,7 +235,7 @@ const PracticeAreas: React.FC<{ lang?: Lang }> = ({ lang = 'es' }) => {
     return (
         <section id="practicas" className="py-20 sm:py-28 bg-white">
             <div className="container mx-auto px-4 sm:px-6">
-                <h2 className="mb-8 sm:mb-12 text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-brand-black tracking-tight font-baskerville not-italic">
+                <h2 className="mb-8 sm:mb-12 text-3xl sm:text-4xl md:text-[2.75rem] font-normal text-brand-black tracking-tight font-baskerville not-italic">
                     {TITULOS[lang]}
                 </h2>
 

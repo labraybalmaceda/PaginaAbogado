@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'La copia cedible de una factura se cobra en juicio ejecutivo si consta el recibo de la mercadería o del servicio y el cliente no la reclamó dentro de ocho días corridos (arts. 3 y 5 de la Ley 19.983). Durante el juicio, el tribunal puede decretar retención, prohibición de celebrar actos o intervención si hay antecedentes que lo justifiquen (arts. 290 y 298 del Código de Procedimiento Civil).',
+            text: 'La copia cedible de una factura se cobra en juicio ejecutivo si consta el recibo de la mercadería o del servicio y el cliente no la reclamó dentro de ocho días corridos (arts. 3 y 5 de la [Ley 19.983](https://www.bcn.cl/leychile/navegar?idNorma=233421)). Durante el juicio, el tribunal puede decretar retención, prohibición de celebrar actos o intervención si hay antecedentes que lo justifiquen (arts. 290 y 298 del [Código de Procedimiento Civil](https://www.bcn.cl/leychile/navegar?idNorma=22740)).',
         },
         {
             type: 'p',

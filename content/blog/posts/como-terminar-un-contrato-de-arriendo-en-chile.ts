@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'Un arriendo urbano termina por vencimiento del plazo, desahucio, mutuo acuerdo, incumplimiento contractual, destrucción de la cosa o pérdida del derecho del arrendador (arts. 1489, 1545 y 1950 del Código Civil). El contrato de plazo fijo expira sin aviso. En el mes a mes o indefinido, el arrendador debe dar el desahucio judicialmente o por notificación personal de un notario, y el arrendatario dispone de dos a seis meses para salir (art. 3 de la Ley 18.101).',
+            text: 'Un arriendo urbano termina por vencimiento del plazo, desahucio, mutuo acuerdo, incumplimiento contractual, destrucción de la cosa o pérdida del derecho del arrendador (arts. 1489, 1545 y 1950 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)). El contrato de plazo fijo expira sin aviso. En el mes a mes o indefinido, el arrendador debe dar el desahucio judicialmente o por notificación personal de un notario, y el arrendatario dispone de dos a seis meses para salir (art. 3 de la [Ley 18.101](https://www.bcn.cl/leychile/navegar?idNorma=29526)).',
         },
         {
             type: 'p',

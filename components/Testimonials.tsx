@@ -47,8 +47,8 @@ const cases: CaseType[] = [
         ],
         tag: 'Civil',
         label: 'Litigios Comerciales',
-        image: IMAGENES.bahia,
-        imagePosition: '22% center',
+        image: IMAGENES.tribunales,
+        imagePosition: '50% 12%',
     },
     {
         title: 'Constitución de Sociedades',
@@ -210,7 +210,7 @@ const Testimonials: React.FC = () => {
         <section id="testimonios" className="py-20 sm:py-28 bg-brand-black overflow-hidden">
             <div className="container mx-auto px-4 sm:px-6">
                 {/* Sin subtítulo: repetía el título. */}
-                <h2 className="mb-12 sm:mb-16 text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-white tracking-tight font-baskerville not-italic">
+                <h2 className="mb-12 sm:mb-16 text-3xl sm:text-4xl md:text-[2.75rem] font-normal text-white tracking-tight font-baskerville not-italic">
                     Materias de trabajo
                 </h2>
 

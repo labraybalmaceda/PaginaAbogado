@@ -6,12 +6,26 @@ interface ConsentSettings {
     analytics: boolean;
 }
 
+/** Vuelve a abrir el aviso, para cambiar la elección (pie de página y política de privacidad). */
+export const abrirCookies = () => window.dispatchEvent(new Event('abrir-cookies'));
+
+/** Al volver a «Solo necesarias», borra las cookies de Google que hubieran quedado de una aceptación anterior. */
+const borrarCookiesDeGoogle = () => {
+    const dominio = window.location.hostname.replace(/^www\./, '');
+    document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => /^_(ga|gcl)/.test(n)).forEach((n) => {
+        document.cookie = `${n}=; path=/; max-age=0`;
+        document.cookie = `${n}=; path=/; domain=.${dominio}; max-age=0`;
+    });
+};
+
 const CookieBanner: React.FC = () => {
     const [isVisible, setIsVisible] = useState(false);
-    const [settings, setSettings] = useState<ConsentSettings>({
-        marketing: false,
-        analytics: false
-    });
+
+    useEffect(() => {
+        const abrir = () => setIsVisible(true);
+        window.addEventListener('abrir-cookies', abrir);
+        return () => window.removeEventListener('abrir-cookies', abrir);
+    }, []);
 
     useEffect(() => {
         const consent = localStorage.getItem('cookie_consent_v2');
@@ -47,6 +61,7 @@ const CookieBanner: React.FC = () => {
         const allOff = { marketing: false, analytics: false };
         localStorage.setItem('cookie_consent_v2', JSON.stringify(allOff));
         applyConsent(allOff);
+        borrarCookiesDeGoogle();
         setIsVisible(false);
     };
 
@@ -69,10 +84,10 @@ const CookieBanner: React.FC = () => {
                             {en ? 'Privacy and Cookies' : 'Privacidad y Cookies'}
                         </h3>
                         <p className="text-[11px] sm:text-sm text-gray-600 leading-snug sm:leading-relaxed">
-                            {en ? 'We use cookies to improve your experience and measure our campaigns.' : 'Usamos cookies para mejorar su experiencia y medir nuestras campañas.'}
+                            {en ? 'Without your permission, we only use necessary cookies. If you accept all, Google also measures visits and campaigns.' : 'Sin su autorización, solo se usan las cookies necesarias. Si acepta todas, Google mide además las visitas y los anuncios.'}
                             <button
                                 onClick={handleNavigateToPrivacy}
-                                className="text-brand-gold font-bold ml-1 hover:underline transition-all"
+                                className="text-[#8A6707] font-bold ml-1 hover:underline transition-all"
                             >
                                 {en ? 'Full policy (in Spanish).' : 'Ver política completa.'}
                             </button>
@@ -87,7 +102,7 @@ const CookieBanner: React.FC = () => {
                         </button>
                         <button
                             onClick={handleAcceptAll}
-                            className="flex-1 md:flex-none px-3 sm:px-8 py-2 sm:py-2.5 text-xs font-normal text-white bg-brand-gold rounded-lg hover:bg-brand-black transition-all shadow-lg transform hover:-translate-y-0.5 whitespace-nowrap"
+                            className="flex-1 md:flex-none px-3 sm:px-8 py-2 sm:py-2.5 text-xs font-normal text-brand-black bg-brand-gold rounded-lg hover:bg-brand-black hover:text-white transition-all shadow-lg transform hover:-translate-y-0.5 whitespace-nowrap"
                         >
                             {en ? 'Accept all' : 'Aceptar todo'}
                         </button>

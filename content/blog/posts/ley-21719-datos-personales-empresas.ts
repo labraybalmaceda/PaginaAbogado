@@ -16,7 +16,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Una empresa de Puerto Varas o de Puerto Montt trata datos personales todos los días: la planilla de clientes, las liquidaciones de remuneraciones, las cámaras del local y los contactos que llegan por WhatsApp. La Ley 21.719 reescribió la Ley 19.628 y convirtió cada uno de esos usos en una obligación que la empresa debe poder acreditar.',
+            text: 'Una empresa de Puerto Varas o de Puerto Montt trata datos personales todos los días: la planilla de clientes, las liquidaciones de remuneraciones, las cámaras del local y los contactos que llegan por WhatsApp. La Ley 21.719 reescribió la [Ley 19.628](https://www.bcn.cl/leychile/navegar?idNorma=141599) y convirtió cada uno de esos usos en una obligación que la empresa debe poder acreditar.',
         },
         {
             type: 'p',

@@ -28,6 +28,8 @@
           '/en/real-estate-and-construction': ['gruas-construccion', 1600],
           '/en/labor-law': ['casos-iglesia-puerto-varas']
         }[location.pathname.replace(/\/+$/, '') || '/'];
+        // En el teléfono, la portada usa su propio recorte (ver .hero-fondo en index.css).
+        if (/^\/(en\/?)?$/.test(location.pathname) && matchMedia('(max-width: 559.98px)').matches) foto = ['fotohero-movil'];
         if (foto) {
           var l = document.createElement('link');
           l.rel = 'preload';
@@ -42,7 +44,7 @@
 
     <!-- SEO Optimizado para Puerto Montt y Puerto Varas -->
     <title>Abogados en Puerto Varas y Puerto Montt | Labra & Balmaceda</title>
-    <meta name="description" content="¿Buscas abogados en Puerto Varas? Labra & Balmaceda: Derecho Civil, Familia, Arriendos y Derecho Concursal. Atendemos también en Puerto Montt y Llanquihue.">
+    <meta name="description" content="Abogados en Puerto Varas y Puerto Montt: derecho civil, corporativo, concursal, inmobiliario y construcción, laboral y arriendos, para empresas y personas.">
     <meta name="keywords" content="abogado puerto varas, abogado puerto montt, abogados puerto varas, abogados puerto montt, divorcio puerto varas, divorcio puerto montt, deudas puerto montt, herencias puerto montt, abogados region de los lagos, renato labra abogado">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     
@@ -52,7 +54,7 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       
-      // Inicializar consentimiento como denegado (Requisito Ley de datos personales 2026)
+      // Inicializar consentimiento como denegado y así queda mientras la persona no elija «Aceptar todo» (ver components/CookieBanner.tsx)
       gtag('consent', 'default', {
         'ad_storage': 'denied',
         'ad_user_data': 'denied',
@@ -75,7 +77,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://labraybalmaceda.cl/">
     <meta property="og:title" content="Abogados en Puerto Varas y Puerto Montt | Labra & Balmaceda">
-    <meta property="og:description" content="¿Buscas abogados en Puerto Varas? Labra & Balmaceda: Derecho Civil, Familia, Arriendos y Derecho Concursal. Atendemos también en Puerto Montt y Llanquihue.">
+    <meta property="og:description" content="Abogados en Puerto Varas y Puerto Montt: derecho civil, corporativo, concursal, inmobiliario y construcción, laboral y arriendos, para empresas y personas.">
     <meta property="og:image" content="https://res.cloudinary.com/dt36zhzde/image/upload/w_1200,h_630,c_pad,b_white/v1781805477/LOGO_e4oacu.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -104,7 +106,7 @@
           "image": "https://res.cloudinary.com/dt36zhzde/image/upload/w_1200,h_630,c_pad,b_white/v1781805477/LOGO_e4oacu.png",
           "telephone": "+56977646224",
           "email": "contacto@labraybalmaceda.cl",
-          "description": "Estudio de abogados especializado en Derecho Civil, Derecho Corporativo, Arriendos, Derecho Concursal y Familia. Atención con cita previa en Puerto Varas y Puerto Montt, y online en todo Chile.",
+          "description": "Estudio de abogados especializado en derecho civil, corporativo, concursal, inmobiliario y de la construcción, laboral, administrativo y arriendos. Atención con cita previa en Puerto Varas y Puerto Montt, y online en todo Chile.",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Puerto Varas",
@@ -129,7 +131,6 @@
           "availableLanguage": [{ "@type": "Language", "name": "Español" }, { "@type": "Language", "name": "Inglés" }],
           "knowsAbout": [
             "Derecho Civil",
-            "Derecho de Familia",
             "Arrendamiento de inmuebles urbanos",
             "Derecho Concursal",
             "Reorganización y liquidación de empresas",
@@ -166,24 +167,6 @@
               },
               {
                 "@type": "Service",
-                "@id": "https://labraybalmaceda.cl/abogado-arriendo-puerto-montt#service",
-                "name": "Arrendamientos",
-                "url": "https://labraybalmaceda.cl/abogado-arriendo-puerto-montt"
-              },
-              {
-                "@type": "Service",
-                "@id": "https://labraybalmaceda.cl/abogado-familia-puerto-montt#service",
-                "name": "Derecho de Familia",
-                "url": "https://labraybalmaceda.cl/abogado-familia-puerto-montt"
-              },
-              {
-                "@type": "Service",
-                "@id": "https://labraybalmaceda.cl/abogado-insolvencia-puerto-montt#service",
-                "name": "Derecho Concursal",
-                "url": "https://labraybalmaceda.cl/abogado-insolvencia-puerto-montt"
-              },
-              {
-                "@type": "Service",
                 "@id": "https://labraybalmaceda.cl/abogado-corporativo-puerto-montt#service",
                 "name": "Derecho Corporativo",
                 "url": "https://labraybalmaceda.cl/abogado-corporativo-puerto-montt"
@@ -196,15 +179,27 @@
               },
               {
                 "@type": "Service",
-                "@id": "https://labraybalmaceda.cl/abogado-administrativo-puerto-montt#service",
-                "name": "Derecho Administrativo y Regulatorio",
-                "url": "https://labraybalmaceda.cl/abogado-administrativo-puerto-montt"
+                "@id": "https://labraybalmaceda.cl/abogado-insolvencia-puerto-montt#service",
+                "name": "Derecho Concursal",
+                "url": "https://labraybalmaceda.cl/abogado-insolvencia-puerto-montt"
               },
               {
                 "@type": "Service",
                 "@id": "https://labraybalmaceda.cl/abogado-laboral-puerto-montt#service",
                 "name": "Derecho Laboral para Empresas",
                 "url": "https://labraybalmaceda.cl/abogado-laboral-puerto-montt"
+              },
+              {
+                "@type": "Service",
+                "@id": "https://labraybalmaceda.cl/abogado-arriendo-puerto-montt#service",
+                "name": "Arriendos",
+                "url": "https://labraybalmaceda.cl/abogado-arriendo-puerto-montt"
+              },
+              {
+                "@type": "Service",
+                "@id": "https://labraybalmaceda.cl/abogado-administrativo-puerto-montt#service",
+                "name": "Derecho Administrativo y Regulatorio",
+                "url": "https://labraybalmaceda.cl/abogado-administrativo-puerto-montt"
               }
             ]
           },
@@ -247,18 +242,6 @@
       <input type="checkbox" name="consentimiento" />
     </form>
 
-    <!-- desactivar DevTools del f12  -->
-    <script>
-      (function () {
-        document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-        document.addEventListener('keydown', function (e) {
-          var k = e.keyCode || e.which;
-          if (k === 123) { e.preventDefault(); return false; }                                   // F12
-          if (e.ctrlKey && e.shiftKey && (k === 73 || k === 74 || k === 67)) { e.preventDefault(); return false; } // Ctrl+Shift+I / J / C
-          if (e.ctrlKey && k === 85) { e.preventDefault(); return false; }                        // Ctrl+U (ver codigo fuente)
-        });
-      })();
-    </script>
     <script type="module" src="/index.tsx"></script>
 </body>
 </html>

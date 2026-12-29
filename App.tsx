@@ -256,7 +256,7 @@ const App: React.FC = () => {
             {pantallaIntro}
             <Seo
                 title="Abogados en Puerto Varas y Puerto Montt | Labra & Balmaceda"
-                description="¿Buscas abogados en Puerto Varas? Labra & Balmaceda: Derecho Civil, Familia, Arriendos y Derecho Concursal. Atendemos también en Puerto Montt y Llanquihue."
+                description="Abogados en Puerto Varas y Puerto Montt: derecho civil, corporativo, concursal, inmobiliario y construcción, laboral y arriendos, para empresas y personas."
                 path="/"
                 jsonLd={WEBPAGE_HOME}
             />

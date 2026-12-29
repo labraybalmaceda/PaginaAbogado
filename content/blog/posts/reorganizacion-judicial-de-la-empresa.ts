@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'La reorganización judicial permite a una empresa con dificultades de pago renegociar sus deudas con los acreedores bajo la supervisión de un tribunal. Desde la notificación de la resolución respectiva, y por sesenta días prorrogables, no se pueden iniciar juicios ejecutivos ni liquidarla. El acuerdo aprobado obliga a todos los acreedores comprendidos (arts. 57 y 91 de la Ley 20.720).',
+            text: 'La reorganización judicial permite a una empresa con dificultades de pago renegociar sus deudas con los acreedores bajo la supervisión de un tribunal. Desde la notificación de la resolución respectiva, y por sesenta días prorrogables, no se pueden iniciar juicios ejecutivos ni liquidarla. El acuerdo aprobado obliga a todos los acreedores comprendidos (arts. 57 y 91 de la [Ley 20.720](https://www.bcn.cl/leychile/navegar?idNorma=1058072)).',
         },
         {
             type: 'p',
@@ -82,7 +82,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Los trabajadores no son parte del acuerdo, y sus derechos siguen regidos por el Código del Trabajo. Si la propuesta se rechaza, el tribunal dicta la liquidación, salvo que la junta decida otra cosa con quórum especial (art. 96).',
+            text: 'Los trabajadores no son parte del acuerdo, y sus derechos siguen regidos por el [Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436). Si la propuesta se rechaza, el tribunal dicta la liquidación, salvo que la junta decida otra cosa con quórum especial (art. 96).',
         },
         { type: 'h2', text: '5. Reorganización o liquidación: cuándo conviene cada una' },
         {

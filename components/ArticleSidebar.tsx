@@ -115,7 +115,7 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
                 )}
                 <div
                     className={`fixed right-0 top-[38%] z-50 flex items-start transition-transform duration-300 ease-out ${
-                        open ? 'translate-x-0' : 'translate-x-[calc(100%-2rem)]'
+                        open ? 'translate-x-0' : 'translate-x-[calc(100%-1.125rem)]'
                     }`}
                 >
                     <button
@@ -123,17 +123,18 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
                         onClick={() => setOpen((v) => !v)}
                         aria-expanded={open}
                         aria-label={open ? 'Cerrar índice del artículo' : 'Abrir índice del artículo'}
-                        className="relative w-8 h-14 shrink-0 flex flex-col items-end justify-center gap-1.5 pr-2 rounded-l-xl bg-brand-black text-brand-gold shadow-xl border-y border-l border-brand-gold/60"
+                        // Mide 18 px, para caber en el margen de la página sin tapar el texto; el área que se toca es más ancha y alta (before).
+                        className="relative w-[1.125rem] h-16 shrink-0 flex flex-col items-center justify-center gap-1.5 rounded-l-md bg-brand-black text-brand-gold before:absolute before:-inset-y-3 before:-left-3 before:right-0"
                     >
-                        <span aria-hidden="true" className="h-0.5 w-4 rounded-full bg-current" />
                         <span aria-hidden="true" className="h-0.5 w-2.5 rounded-full bg-current" />
-                        <span aria-hidden="true" className="h-0.5 w-3.5 rounded-full bg-current" />
+                        <span aria-hidden="true" className="h-0.5 w-2.5 rounded-full bg-current" />
+                        <span aria-hidden="true" className="h-0.5 w-2.5 rounded-full bg-current" />
                     </button>
                     <div className="w-[68vw] max-w-[250px] max-h-[46vh] overflow-y-auto bg-white shadow-2xl rounded-bl-2xl border-t-4 border-brand-gold">
                         <div className="h-0.5 bg-gray-100" role="presentation">
                             <div className="h-full bg-brand-gold" style={{ width: `${progress}%` }} />
                         </div>
-                        <p className="px-4 pt-3 pb-2 text-xs font-normal text-brand-gold">
+                        <p className="px-4 pt-3 pb-2 text-xs font-normal text-[#8A6707]">
                             En este artículo
                         </p>
                         <nav
@@ -161,7 +162,7 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
                         />
                     </div>
                     <div className="pt-6">
-                        <p className="text-[13px] font-normal text-brand-gold mb-4">
+                        <p className="text-[13px] font-normal text-[#8A6707] mb-4">
                             En este artículo
                         </p>
                         <nav aria-label="Índice del artículo">

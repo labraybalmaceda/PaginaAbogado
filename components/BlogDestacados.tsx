@@ -39,7 +39,7 @@ export const LaminaArticulo: React.FC<{ post: Post }> = ({ post }) => (
         }}
         className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white"
     >
-        <p className="font-baskerville font-bold text-[28px] md:text-[38px] lg:text-[46px] leading-[1.18] tracking-[-0.02em] text-balance">
+        <p className="font-baskerville font-normal text-[28px] md:text-[38px] lg:text-[46px] leading-[1.18] tracking-[-0.02em] text-balance">
             {tituloCorto(post.title)}
         </p>
         {/* El corte a 5 líneas es un seguro: a 375 px caben todos; en teléfonos más angostos se cortan los más largos. */}

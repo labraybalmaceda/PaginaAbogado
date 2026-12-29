@@ -12,6 +12,7 @@ import { navigateTo, BASE_URL, LOGO_URL, formatDate } from './blogUtils';
 import CabeceraFoto, { Raya } from './CabeceraFoto';
 import { FOTO_ARTICULO } from './fotosArea';
 import FaqAccordion from './FaqAccordion';
+import ConsultationForm from './ConsultationForm';
 
 // Enlaces dentro del texto: [texto visible](/ruta-interna) o [texto visible](https://www.bcn.cl/…).
 // shortcut: solo se aceptan rutas internas y el host www.bcn.cl (cualquier otro enlace queda como texto); agregar otro host aquí si hiciera falta.
@@ -117,23 +118,23 @@ const renderBlock = (block: Block, i: number) => {
     }
 };
 
-// Banda de contacto sobria (negra, sin sombras ni bordes dorados). Van dos por artículo,
-// arriba y al final, como siempre (decisión de Renato).
+// Banda de contacto sobria (negra, sin sombras ni bordes dorados). Va una, arriba. Al final del
+// artículo va el formulario de consulta en vez de la segunda banda (29-12-2026).
 const ConsultaCta: React.FC<{ post: Post; className: string }> = ({ post, className }) => (
     <section className={`bg-brand-black text-white rounded-md px-6 py-7 sm:px-8 sm:py-8 ${className}`}>
         <h2 className="text-lg sm:text-xl font-bold font-baskerville text-white mb-2">
             ¿Enfrenta una situación como esta?
         </h2>
         <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed mb-6">
-            Revisamos su caso y le indicamos con claridad qué alternativas tiene.
+            Revisamos su caso y le indicamos qué alternativas tiene.
             {SERVICES[post.service] && (
-                <> Conozca nuestra área de <a href={SERVICES[post.service].path} onClick={(e) => { e.preventDefault(); navigateTo(SERVICES[post.service].path); }} className="text-brand-gold font-semibold underline hover:text-white transition">{SERVICES[post.service].label} en Puerto Varas y Puerto Montt</a>.</>
+                <> Conozca nuestra área de <a href={SERVICES[post.service].path} onClick={(e) => { e.preventDefault(); navigateTo(SERVICES[post.service].path); }} className="text-brand-gold font-semibold underline hover:text-white transition">{SERVICES[post.service].label}</a>.</>
             )}
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
             <a
-                href="/#consulta"
-                onClick={(e) => { e.preventDefault(); navigateTo('/#consulta'); }}
+                href="#consulta"
+                onClick={(e) => { e.preventDefault(); document.getElementById('consulta')?.scrollIntoView({ behavior: 'smooth' }); }}
                 className="flex-1 sm:flex-none text-center px-6 py-3.5 sm:px-8 text-[13px] font-normal rounded-md bg-brand-gold text-brand-black hover:bg-white transition-colors duration-300"
             >
                 Agendar con un abogado
@@ -283,7 +284,7 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
                     <p className="text-[15px] sm:text-base leading-[1.8] text-gray-700">{post.excerpt}</p>
                 </CabeceraFoto>
 
-                <div className="container mx-auto px-4 sm:px-6 max-w-3xl lg:max-w-6xl py-12 sm:py-16">
+                <div className="container mx-auto px-5 sm:px-6 max-w-3xl lg:max-w-6xl py-12 sm:py-16">
                     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16 lg:items-start">
                     <div className="min-w-0">
                     <ArticleSidebar items={sidebarItems} articleId="articulo" variant="mobile" />
@@ -299,35 +300,38 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
                             </section>
                         )}
 
-                        <ConsultaCta post={post} className="mt-14" />
-
                         <PreferredSourceButton key={post.slug} className="mt-10 pt-8 border-t border-gray-200 text-center" />
 
                         <p className="mt-8 text-[11px] text-gray-500 italic leading-relaxed text-center">
                             Este artículo es informativo y no constituye asesoría legal para un caso particular.
                         </p>
                     </article>
-
-                    {related.length > 0 && (
-                        <section className="mt-16 max-w-[40rem] mx-auto lg:mx-0">
-                            <h2 className="text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mb-6">Seguir leyendo</h2>
-                            {related.map((r) => (
-                                <a
-                                    key={r.slug}
-                                    href={`/blog/${r.slug}`}
-                                    onClick={(e) => { e.preventDefault(); navigateTo(`/blog/${r.slug}`); }}
-                                    className="group block border-t border-gray-200 py-5"
-                                >
-                                    <h3 className="font-bold font-baskerville text-brand-black text-[17px] leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">{r.title}</h3>
-                                    <p className="mt-2 text-[15px] text-gray-600 leading-relaxed">{r.excerpt}</p>
-                                </a>
-                            ))}
-                        </section>
-                    )}
                     </div>
                     <ArticleSidebar items={sidebarItems} articleId="articulo" variant="desktop" />
                     </div>
                 </div>
+
+                {/* El mismo formulario de las páginas de área, con la materia del artículo ya marcada. */}
+                <ConsultationForm area={service?.area} />
+
+                {related.length > 0 && (
+                    <section className="container mx-auto px-5 sm:px-6 max-w-3xl lg:max-w-6xl py-14 sm:py-16">
+                        <h2 className="text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mb-6">Seguir leyendo</h2>
+                        <div className="lg:grid lg:grid-cols-2 lg:gap-x-16">
+                        {related.map((r) => (
+                            <a
+                                key={r.slug}
+                                href={`/blog/${r.slug}`}
+                                onClick={(e) => { e.preventDefault(); navigateTo(`/blog/${r.slug}`); }}
+                                className="group block border-t border-gray-200 py-5"
+                            >
+                                <h3 className="font-bold font-baskerville text-brand-black text-[17px] leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">{r.title}</h3>
+                                <p className="mt-2 text-[15px] text-gray-600 leading-relaxed">{r.excerpt}</p>
+                            </a>
+                        ))}
+                        </div>
+                    </section>
+                )}
             </main>
 
             <Footer />

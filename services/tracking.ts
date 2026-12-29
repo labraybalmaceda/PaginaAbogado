@@ -24,17 +24,12 @@ export const trackWhatsAppClick = (source?: string) => {
 };
 
 /**
- * Clic en un enlace de WhatsApp: actualiza el consentimiento de anuncios, registra la
- * conversión de Google Ads de WhatsApp y el evento de seguimiento. Es lo que hacían
- * el botón flotante; úsese en cualquier enlace nuevo a WhatsApp.
+ * Clic en un enlace de WhatsApp: registra la conversión de Google Ads de WhatsApp y el
+ * evento de seguimiento. No toca el consentimiento: lo decide solo el aviso de cookies.
  */
 export const trackWhatsAppConversion = (source: string) => {
   const gtag = (window as any).gtag;
   if (typeof gtag === 'function') {
-    gtag('consent', 'update', {
-      'ad_storage': 'granted',
-      'ad_user_data': 'granted',
-    });
     gtag('event', 'conversion', {
       'send_to': 'AW-18229137722/JKXKCOXx5MkcELqiqvRD',
       'value': 1.0,

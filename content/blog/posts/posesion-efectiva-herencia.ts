@@ -11,7 +11,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'La posesión efectiva es la resolución que reconoce quiénes son los herederos de una persona fallecida. Si no hubo testamento, se pide al Registro Civil según la Ley 19.903; si lo hubo, a un juez de letras. Sin ella inscrita, los herederos no pueden disponer de los bienes de la herencia (artículo 25 de la Ley 16.271) ni vender los inmuebles (artículo 688 del Código Civil).',
+            text: 'La posesión efectiva es la resolución que reconoce quiénes son los herederos de una persona fallecida. Si no hubo testamento, se pide al Registro Civil según la [Ley 19.903](https://www.bcn.cl/leychile/navegar?idNorma=215613); si lo hubo, a un juez de letras. Sin ella inscrita, los herederos no pueden disponer de los bienes de la herencia (artículo 25 de la [Ley 16.271](https://www.bcn.cl/leychile/navegar?idNorma=172986)) ni vender los inmuebles (artículo 688 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)).',
         },
         {
             type: 'p',
@@ -43,11 +43,11 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Esto significa que, si la persona murió sin testamento y con último domicilio en Chile, el trámite es administrativo y se hace en el Registro Civil. Todos los demás casos, partiendo por los que tienen testamento, van a un juez de letras con el procedimiento de los artículos 877 y siguientes del Código de Procedimiento Civil.',
+            text: 'Esto significa que, si la persona murió sin testamento y con último domicilio en Chile, el trámite es administrativo y se hace en el Registro Civil. Todos los demás casos, partiendo por los que tienen testamento, van a un juez de letras con el procedimiento de los artículos 877 y siguientes del [Código de Procedimiento Civil](https://www.bcn.cl/leychile/navegar?idNorma=22740).',
         },
         {
             type: 'p',
-            text: 'Por eso lo primero es averiguar si hay testamento. Los testamentos otorgados o protocolizados ante notario deben figurar en el Registro Nacional de Testamentos, que lleva el Registro Civil (artículo 439 del Código Orgánico de Tribunales).',
+            text: 'Por eso lo primero es averiguar si hay testamento. Los testamentos otorgados o protocolizados ante notario deben figurar en el Registro Nacional de Testamentos, que lleva el Registro Civil (artículo 439 del [Código Orgánico de Tribunales](https://www.bcn.cl/leychile/navegar?idNorma=25563)).',
         },
         { type: 'h2', text: 'Quiénes heredan si no hay testamento' },
         {
