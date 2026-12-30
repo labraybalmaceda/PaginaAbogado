@@ -148,7 +148,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'En Labra & Balmaceda Abogados asesoramos a empresas y contratantes en las acciones por incumplimiento y en el cobro de las indemnizaciones que correspondan.',
+            text: 'En Labra & Balmaceda Abogados asesoramos a empresas y personas afectadas por el incumplimiento de un contrato, tanto en la negociación como en el juicio. Evaluamos si conviene exigir el cumplimiento o pedir el término del contrato, qué perjuicios se pueden cobrar y qué medidas solicitar para resguardar el pago. Agende una consulta y revisaremos su contrato.',
         },
     ],
     faq: [

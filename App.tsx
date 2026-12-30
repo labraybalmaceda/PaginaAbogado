@@ -3,7 +3,6 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import PracticeAreas from './components/PracticeAreas';
 import Testimonials from './components/Testimonials';
-import WhyChooseUs from './components/WhyChooseUs';
 import ConsultationForm from './components/ConsultationForm';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -265,7 +264,6 @@ const App: React.FC = () => {
                 <Hero />
                 <PracticeAreas />
                 <Testimonials />
-                <WhyChooseUs />
                 <ConsultationForm />
             </main>
             <Footer />

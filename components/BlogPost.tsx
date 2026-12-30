@@ -59,20 +59,21 @@ const renderInline = (text: string): React.ReactNode => {
 };
 
 // Cuerpo del artículo (ronda 3, 20-11): sobrio, con aire y líneas finas en vez de cajas.
-// Tamaños de letra del 16-11 (16 px en PC, 15 px en el teléfono, H2 de 22 px) y texto justificado.
+// Desde 1024 px, la misma letra de las páginas de servicio (18 px; clase .cuerpo-servicio de index.css, que
+// reconoce los párrafos por leading-[1.8]). Más angosto: 16 px, y 15 px en el teléfono. Texto justificado.
 const CUERPO = 'text-[15px] sm:text-base text-gray-700 leading-[1.8] text-justify hyphens-auto';
 
 const renderBlock = (block: Block, i: number) => {
     switch (block.type) {
         case 'h2':
             return (
-                <h2 key={i} id={`seccion-${i}`} className="text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mt-12 mb-4 scroll-mt-28">
+                <h2 key={i} id={`seccion-${i}`} className="text-xl sm:text-[22px] lg:text-[26px] lg:leading-snug font-bold font-baskerville text-brand-black mt-12 lg:mt-14 mb-4 lg:mb-5 scroll-mt-28">
                     {block.text}
                 </h2>
             );
         case 'h3':
             return (
-                <h3 key={i} className="text-lg font-bold font-baskerville text-brand-black mt-10 mb-3">
+                <h3 key={i} className="text-lg lg:text-[21px] font-bold font-baskerville text-brand-black mt-10 mb-3">
                     {block.text}
                 </h3>
             );
@@ -89,7 +90,7 @@ const renderBlock = (block: Block, i: number) => {
                 <blockquote key={i} className="pl-6 sm:pl-10 my-9">
                     <p className={`font-baskerville italic ${CUERPO}`}>{block.text}</p>
                     {block.cite && (
-                        <cite className="block mt-3 text-[13px] text-[#8A6707] not-italic font-normal">
+                        <cite className="block mt-3 text-[13px] lg:text-[15px] text-[#8A6707] not-italic font-normal">
                             {block.citeUrl ? (
                                 <a href={block.citeUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
                                     {block.cite}
@@ -104,7 +105,7 @@ const renderBlock = (block: Block, i: number) => {
         case 'summary':
             return (
                 <div key={i} className="border-y border-gray-200 py-6 my-9">
-                    <p className="text-[13px] font-normal text-[#8A6707] mb-2">En resumen</p>
+                    <p className="text-[13px] lg:text-[15px] font-normal text-[#8A6707] mb-2">En resumen</p>
                     <p className={CUERPO}>{renderInline(block.text)}</p>
                 </div>
             );
@@ -122,10 +123,10 @@ const renderBlock = (block: Block, i: number) => {
 // artículo va el formulario de consulta en vez de la segunda banda (29-12-2026).
 const ConsultaCta: React.FC<{ post: Post; className: string }> = ({ post, className }) => (
     <section className={`bg-brand-black text-white rounded-md px-6 py-7 sm:px-8 sm:py-8 ${className}`}>
-        <h2 className="text-lg sm:text-xl font-bold font-baskerville text-white mb-2">
+        <h2 className="text-lg sm:text-xl lg:text-[22px] font-bold font-baskerville text-white mb-2">
             ¿Enfrenta una situación como esta?
         </h2>
-        <p className="text-sm sm:text-[15px] text-white/75 leading-relaxed mb-6">
+        <p className="text-sm sm:text-[15px] lg:text-[17px] text-white/75 leading-relaxed mb-6">
             Revisamos su caso y le indicamos qué alternativas tiene.
             {SERVICES[post.service] && (
                 <> Conozca nuestra área de <a href={SERVICES[post.service].path} onClick={(e) => { e.preventDefault(); navigateTo(SERVICES[post.service].path); }} className="text-brand-gold font-semibold underline hover:text-white transition">{SERVICES[post.service].label}</a>.</>
@@ -135,7 +136,7 @@ const ConsultaCta: React.FC<{ post: Post; className: string }> = ({ post, classN
             <a
                 href="#consulta"
                 onClick={(e) => { e.preventDefault(); document.getElementById('consulta')?.scrollIntoView({ behavior: 'smooth' }); }}
-                className="flex-1 sm:flex-none text-center px-6 py-3.5 sm:px-8 text-[13px] font-normal rounded-md bg-brand-gold text-brand-black hover:bg-white transition-colors duration-300"
+                className="flex-1 sm:flex-none text-center px-6 py-3.5 sm:px-8 text-[13px] lg:text-[15px] font-normal rounded-md bg-brand-gold text-brand-black hover:bg-white transition-colors duration-300"
             >
                 Agendar con un abogado
             </a>
@@ -143,7 +144,7 @@ const ConsultaCta: React.FC<{ post: Post; className: string }> = ({ post, classN
                 href="https://wa.me/56977646224"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 sm:flex-none px-6 py-3.5 sm:px-8 text-[13px] font-normal rounded-md border border-white/30 text-white hover:bg-white/10 transition-colors duration-300 flex items-center justify-center gap-2"
+                className="flex-1 sm:flex-none px-6 py-3.5 sm:px-8 text-[13px] lg:text-[15px] font-normal rounded-md border border-white/30 text-white hover:bg-white/10 transition-colors duration-300 flex items-center justify-center gap-2"
                 onClick={() => {
                     if (typeof (window as any).gtag === 'function') {
                         (window as any).gtag('event', 'conversion', {
@@ -288,21 +289,21 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
                     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16 lg:items-start">
                     <div className="min-w-0">
                     <ArticleSidebar items={sidebarItems} articleId="articulo" variant="mobile" />
-                    <article id="articulo" className="max-w-[40rem] mx-auto lg:mx-0">
+                    <article id="articulo" className="cuerpo-servicio max-w-[40rem] lg:max-w-[45rem] mx-auto lg:mx-0">
                         <ConsultaCta post={post} className="mb-12 abre abre-2" />
 
                         <div className="abre abre-3">{post.blocks.map(renderBlock)}</div>
 
                         {post.faq && post.faq.length > 0 && (
                             <section className="mt-14">
-                                <h2 id="preguntas-frecuentes" className="text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mb-6 scroll-mt-28">Preguntas frecuentes</h2>
+                                <h2 id="preguntas-frecuentes" className="text-xl sm:text-[22px] lg:text-[26px] font-bold font-baskerville text-brand-black mb-6 scroll-mt-28">Preguntas frecuentes</h2>
                                 <FaqAccordion items={post.faq.map((f) => ({ question: f.question, answer: renderInline(f.answer) }))} />
                             </section>
                         )}
 
                         <PreferredSourceButton key={post.slug} className="mt-10 pt-8 border-t border-gray-200 text-center" />
 
-                        <p className="mt-8 text-[11px] text-gray-500 italic leading-relaxed text-center">
+                        <p className="mt-8 text-[11px] lg:text-[13px] text-gray-500 italic leading-relaxed text-center">
                             Este artículo es informativo y no constituye asesoría legal para un caso particular.
                         </p>
                     </article>
@@ -316,7 +317,7 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
 
                 {related.length > 0 && (
                     <section className="container mx-auto px-5 sm:px-6 max-w-3xl lg:max-w-6xl py-14 sm:py-16">
-                        <h2 className="text-xl sm:text-[22px] font-bold font-baskerville text-brand-black mb-6">Seguir leyendo</h2>
+                        <h2 className="text-xl sm:text-[22px] lg:text-[26px] font-bold font-baskerville text-brand-black mb-6">Seguir leyendo</h2>
                         <div className="lg:grid lg:grid-cols-2 lg:gap-x-16">
                         {related.map((r) => (
                             <a
@@ -325,8 +326,8 @@ const BlogPost: React.FC<{ post: Post }> = ({ post }) => {
                                 onClick={(e) => { e.preventDefault(); navigateTo(`/blog/${r.slug}`); }}
                                 className="group block border-t border-gray-200 py-5"
                             >
-                                <h3 className="font-bold font-baskerville text-brand-black text-[17px] leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">{r.title}</h3>
-                                <p className="mt-2 text-[15px] text-gray-600 leading-relaxed">{r.excerpt}</p>
+                                <h3 className="font-bold font-baskerville text-brand-black text-[17px] lg:text-[19px] leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">{r.title}</h3>
+                                <p className="mt-2 text-[15px] lg:text-[17px] text-gray-600 leading-relaxed">{r.excerpt}</p>
                             </a>
                         ))}
                         </div>

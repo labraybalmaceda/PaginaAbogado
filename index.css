@@ -210,7 +210,7 @@
   }
 }
 
-/* Páginas de servicio (ServiceShell) en pantallas grandes: letra mayor y texto justificado.
+/* Páginas de servicio (ServiceShell) y artículos (BlogPost) en pantallas grandes: letra mayor y texto justificado.
    Los párrafos se reconocen por su interlineado leading-[1.8], que llevan todas esas páginas y sus FAQ. */
 @media (min-width: 64rem) {
   .cuerpo-servicio [class~="leading-[1.8]"] {

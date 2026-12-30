@@ -75,7 +75,7 @@ const LineList: React.FC<{ items: SidebarItem[]; active: number }> = ({ items, a
                         href={`#${item.id}`}
                         onClick={(e) => goTo(e, item.id)}
                         aria-current={isActive ? 'true' : undefined}
-                        className={`block py-2 pl-7 pr-2 text-[13px] leading-snug transition-colors duration-300 ${
+                        className={`block py-2 pl-7 pr-2 text-[13px] lg:text-[15px] leading-snug transition-colors duration-300 ${
                             isActive
                                 ? 'font-bold text-brand-black'
                                 : 'text-gray-500 hover:text-brand-black'
@@ -162,7 +162,7 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
                         />
                     </div>
                     <div className="pt-6">
-                        <p className="text-[13px] font-normal text-[#8A6707] mb-4">
+                        <p className="text-[13px] lg:text-[15px] font-normal text-[#8A6707] mb-4">
                             En este artículo
                         </p>
                         <nav aria-label="Índice del artículo">

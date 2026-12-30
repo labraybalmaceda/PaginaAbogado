@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { trackCTAClick, trackNavClick } from '../services/tracking';
 import { listedPosts } from '../content/blog';
-import { currentLang, homeOf, switchTarget, conIdioma, normalizePath, type Lang } from './i18n';
+import { currentLang, homeOf, switchTarget, conIdioma, type Lang } from './i18n';
 
 // Barra superior con menú de tarjetas desplegables. Hecha a mano, sin librerías.
 // Sigue recta, de ancho completo y con el logo a la izquierda (decisión del 10-11).
@@ -39,7 +39,6 @@ const AREAS_EN = [
 
 const TEXTOS = {
     es: {
-        cta: 'Agendar Consulta',
         menu: 'Menú',
         cerrar: 'Cerrar',
         abrir: 'Abrir menú',
@@ -55,7 +54,6 @@ const TEXTOS = {
         idioma: 'Idioma',
     },
     en: {
-        cta: 'Book a Consultation',
         menu: 'Menu',
         cerrar: 'Close',
         abrir: 'Open menu',
@@ -101,11 +99,6 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
     const lang: Lang = currentLang();
     const t = TEXTOS[lang];
     const areas = lang === 'en' ? AREAS_EN : AREAS_ES;
-    // En la portada (/ y /en) la barra no lleva "Agendar Consulta": ya están el botón del hero
-    // y el formulario (decisión del 20-11). Tampoco en los artículos (/blog/...), que tienen sus
-    // banda de contacto arriba y el formulario al final (decisión del 22-12). En el menú desplegable sí se mantiene.
-    const ruta = typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '';
-    const sinBotonConsulta = ['/', '/en'].includes(ruta) || ruta.startsWith('/blog/');
 
     useEffect(() => {
         const handleScroll = () => setIsScrolled(window.scrollY > UMBRAL_SCROLL);
@@ -148,6 +141,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
         window.dispatchEvent(new PopStateEvent('popstate'));
         trackCTAClick(conIdioma(origen, lang));
         setIsMenuOpen(false);
+        setAreasAbiertas(false);
     };
 
     const cambiarIdioma = (to: Lang) => {
@@ -222,11 +216,11 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                     </div>
                 </a>
 
-                {/* A la derecha: idioma, botón de consulta (PC) y el menú desplegable */}
+                {/* A la derecha: accesos directos, idioma y el menú desplegable */}
                 <div className="flex items-center gap-1 sm:gap-4 shrink-0">
-                    {/* Accesos directos, desde 1024 px. Más angosto, están en «Menú». */}
-                    <nav aria-label={t.menuPrincipal} className="hidden lg:flex items-center gap-1 xl:gap-3 mr-1 xl:mr-3 text-sm">
-                        <div data-areas className="relative">
+                    {/* Accesos directos, desde 1024 px («Agendar consulta», desde 768). Más angosto, están en «Menú». */}
+                    <nav aria-label={t.menuPrincipal} className="hidden md:flex items-center gap-1 xl:gap-3 mr-1 xl:mr-3 text-sm">
+                        <div data-areas className="relative hidden lg:block">
                             <button
                                 type="button"
                                 aria-expanded={areasAbiertas}
@@ -261,24 +255,19 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                                 </div>
                             </div>
                         </div>
-                        <a href="/blog" onClick={(e) => { e.preventDefault(); navigateTo('/blog', conIdioma('Blog', lang)); window.scrollTo(0, 0); }} className={ENLACE_BARRA}>{t.publicaciones}</a>
-                        {/* Bajo 1280 px no cabe junto a «Agendar Consulta»: queda en «Menú». */}
+                        <a href="/blog" onClick={(e) => { e.preventDefault(); navigateTo('/blog', conIdioma('Blog', lang)); window.scrollTo(0, 0); }} className={`${ENLACE_BARRA} hidden lg:inline-block`}>{t.publicaciones}</a>
+                        {/* Bajo 1280 px no cabe junto a «Agendar consulta»: queda en «Menú». */}
                         {lang === 'es' && (
                             <a href="/nosotros" onClick={(e) => { e.preventDefault(); navigateTo('/nosotros', 'Nosotros'); window.scrollTo(0, 0); }} className={`${ENLACE_BARRA} hidden xl:inline-block`}>Nosotros</a>
                         )}
+                        {/* En todas las páginas; reemplaza el botón del hero y el recuadro dorado (30-12-2026). */}
+                        <a href={`${homeOf(lang)}#consulta`} onClick={(e) => { e.preventDefault(); irAConsulta('Header CTA'); }} className={ENLACE_BARRA}>{t.agendar}</a>
                     </nav>
                     <nav aria-label={t.idioma} className="flex items-center text-sm font-normal">
                         {enlaceIdioma('es')}
                         <span aria-hidden="true" className="mx-2 h-3 w-px bg-white/40" />
                         {enlaceIdioma('en')}
                     </nav>
-                    {!sinBotonConsulta && <button
-                        type="button"
-                        onClick={() => irAConsulta('Header CTA')}
-                        className="hidden md:inline-flex text-brand-black bg-brand-gold hover:bg-white px-5 py-2.5 rounded-lg transition duration-300 text-xs font-normal cursor-pointer"
-                    >
-                        {t.cta}
-                    </button>}
                     <button
                         type="button"
                         onClick={() => { setIsMenuOpen((v) => !v); setAreasAbiertas(false); }}

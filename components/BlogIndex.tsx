@@ -105,7 +105,7 @@ const BlogIndex: React.FC = () => {
 
     // Filtros como texto: el elegido queda en negro y subrayado en dorado.
     const filtroClass = (activa: boolean) =>
-        `py-2 text-[15px] cursor-pointer underline-offset-8 decoration-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-black focus-visible:outline-offset-4 ${
+        `py-2 text-[15px] lg:text-base cursor-pointer underline-offset-8 decoration-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-black focus-visible:outline-offset-4 ${
             activa
                 ? 'font-semibold text-brand-black underline decoration-brand-gold'
                 : 'text-gray-600 hover:text-brand-black hover:underline decoration-gray-300'
@@ -160,7 +160,7 @@ const BlogIndex: React.FC = () => {
                                     maxLength={80}
                                     aria-label="Buscar artículos"
                                     placeholder="Buscar"
-                                    className="w-full bg-white border-b border-gray-300 pl-8 pr-2 py-2.5 text-base lg:text-[15px] text-brand-black placeholder:text-gray-500 focus:outline-none focus:border-brand-black transition-colors"
+                                    className="w-full bg-white border-b border-gray-300 pl-8 pr-2 py-2.5 text-base text-brand-black placeholder:text-gray-500 focus:outline-none focus:border-brand-black transition-colors"
                                 />
                             </div>
 
@@ -187,20 +187,20 @@ const BlogIndex: React.FC = () => {
                                                     {destacado.title}
                                                 </a>
                                             </h2>
-                                            <p className="mt-4 text-sm text-gray-600">
+                                            <p className="mt-4 text-sm lg:text-[15px] text-gray-600">
                                                 <span className="text-[#8A6707] font-semibold">{SERVICES[destacado.service].label}</span>
                                                 <Raya />
                                                 {destacado.updated && 'Actualizado el '}
                                                 <time dateTime={destacado.updated || destacado.date}>{formatDate(destacado.updated || destacado.date)}</time>
                                             </p>
                                         </div>
-                                        <p className="mt-4 lg:mt-1 text-base lg:text-[17px] text-gray-700 leading-relaxed">{destacado.excerpt}</p>
+                                        <p className="mt-4 lg:mt-1 text-base lg:text-lg text-gray-700 leading-relaxed">{destacado.excerpt}</p>
                                     </article>
                                 )}
                                 <div className="grid md:grid-cols-2 md:gap-x-12">
                                     {visibles.filter((post) => post !== destacado).map((post) => (
                                         <article key={post.slug} className="group relative border-t border-gray-200 py-6 lg:py-8">
-                                            <h2 className="text-lg sm:text-xl font-bold font-baskerville tracking-tight leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">
+                                            <h2 className="text-lg sm:text-xl lg:text-[22px] font-bold font-baskerville tracking-tight leading-snug underline-offset-4 decoration-1 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-1 group-hover:underline">
                                                 <a
                                                     href={`/blog/${post.slug}`}
                                                     onClick={(e) => abrirArticulo(e, post.slug)}
@@ -209,12 +209,12 @@ const BlogIndex: React.FC = () => {
                                                     {post.title}
                                                 </a>
                                             </h2>
-                                            <p className="mt-2 text-sm text-gray-600">
+                                            <p className="mt-2 text-sm lg:text-[15px] text-gray-600">
                                                 <span className="text-[#8A6707] font-semibold">{SERVICES[post.service].label}</span>
                                                 <Raya />
                                                 <time dateTime={post.date}>{formatDate(post.date)}</time>
                                             </p>
-                                            <p className="mt-3 text-[15px] text-gray-600 leading-relaxed line-clamp-3">{post.excerpt}</p>
+                                            <p className="mt-3 text-[15px] lg:text-[17px] text-gray-600 leading-relaxed line-clamp-3">{post.excerpt}</p>
                                         </article>
                                     ))}
                                 </div>
