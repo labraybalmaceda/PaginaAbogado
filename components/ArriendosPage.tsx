@@ -5,8 +5,8 @@ import Seo from './Seo';
 import RelatedPosts from './RelatedPosts';
 import { navigateTo } from './blogUtils';
 
-const LEY_18101 = 'https://www.bcn.cl/leychile/navegar?idNorma=29526';
 const LEY_21461 = 'https://www.bcn.cl/leychile/navegar?idNorma=1178004';
+const LEY_18101 = 'https://www.bcn.cl/leychile/navegar?idNorma=29526';
 
 const ArriendosPage: React.FC = () => {
 
@@ -93,8 +93,7 @@ const ArriendosPage: React.FC = () => {
             
             <ServiceShell area="Arriendo" title={<>Arriendos</>} intro={
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                            <p>En Labra & Balmaceda asesoramos a propietarios en el arriendo de viviendas, locales y bodegas: la redacción del contrato, el cobro de las rentas y la restitución del inmueble, desde la demanda hasta el lanzamiento. Mientras un inmueble sigue ocupado sin pago, el activo permanece inmovilizado, y la pérdida se acumula cuando son varias propiedades.</p>
-                            <p>La duración del juicio depende del tipo de conflicto. Un caso de no pago bajo la <a href={LEY_21461} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley Devuélveme mi Casa</a> puede resolverse en meses. Los juicios de mayor complejidad, como los daños al inmueble, los vicios del contrato o la ocupación sin título, toman más tiempo.</p>
+                            <p>En Labra & Balmaceda asesoramos a propietarios en el arriendo de inmuebles: la redacción del contrato, el cobro de las rentas y la restitución del inmueble, desde la demanda hasta el lanzamiento. Mientras un inmueble sigue ocupado sin pago, el activo permanece inmovilizado, y la pérdida se acumula cuando son varias propiedades.</p>
                         </div>
             }>
                         
@@ -110,9 +109,6 @@ const ArriendosPage: React.FC = () => {
                                 <strong>Cobro de rentas y perjuicios.</strong> Además de la restitución del inmueble, es posible demandar el cobro de las rentas impagas y los daños causados al inmueble durante la ocupación. Evaluamos en cada caso qué pretensiones conviene ejercer y cuáles tienen mayor probabilidad de cobrarse.
                             </p>
                             <p>
-                                <strong>Defensa del arrendatario.</strong> También representamos a arrendatarios cuando el contrato tiene vicios, cuando el arrendador incumple sus obligaciones de mantenimiento o cuando la notificación fue defectuosa, lo que puede afectar la validez del proceso.
-                            </p>
-                            <p>
                                 <strong>Revisión y redacción de contratos.</strong> Revisamos el contrato antes de la firma, o lo redactamos según el destino del inmueble, con sus cláusulas de garantía, reajuste de la renta y causales de término. Los arriendos de locales, oficinas y bodegas que forman parte de un proyecto o de una compraventa se tratan en el área de {link('/abogado-inmobiliario-puerto-montt', 'Inmobiliario y Construcción')}.
                             </p>
                         </div>
@@ -120,7 +116,7 @@ const ArriendosPage: React.FC = () => {
                         <RelatedPosts service="arriendos" />
 
                         <h2 className="titulo-seccion">Preguntas frecuentes</h2>
-                        <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
+                        <FaqAccordion items={faqs} normas={{ 'Ley N° 21.461': LEY_21461 }} />
             </ServiceShell>
         </>
     );

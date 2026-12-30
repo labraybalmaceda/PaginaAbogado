@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'Toda empresa debe prevenir, investigar y sancionar el acoso sexual, el acoso laboral y la violencia en el trabajo, según la Ley 21.643 (Ley Karin). Debe contar con un protocolo de prevención, recibir denuncias, adoptar medidas de resguardo de inmediato y concluir la investigación en treinta días (arts. 211-A a 211-E del Código del Trabajo).',
+            text: 'Toda empresa debe prevenir, investigar y sancionar el acoso sexual, el acoso laboral y la violencia en el trabajo, según la [Ley 21.643](https://www.bcn.cl/leychile/navegar?idNorma=1200096) (Ley Karin). Debe contar con un protocolo de prevención, recibir denuncias, adoptar medidas de resguardo de inmediato y concluir la investigación en treinta días (arts. 211-A a 211-E del [Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436)).',
         },
         {
             type: 'p',
@@ -34,7 +34,7 @@ const post: Post = {
         { type: 'h2', text: '2. Protocolo de prevención: qué debe contener' },
         {
             type: 'p',
-            text: 'El empleador debe elaborar el protocolo y ponerlo a disposición de los trabajadores, con la asistencia técnica del organismo administrador de la Ley 16.744 al que esté afiliado. Debe incluir, como mínimo:',
+            text: 'El empleador debe elaborar el protocolo y ponerlo a disposición de los trabajadores, con la asistencia técnica del organismo administrador de la [Ley 16.744](https://www.bcn.cl/leychile/navegar?idNorma=28650) al que esté afiliado. Debe incluir, como mínimo:',
         },
         {
             type: 'list',

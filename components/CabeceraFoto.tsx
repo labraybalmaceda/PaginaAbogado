@@ -30,8 +30,8 @@ const CabeceraFoto: React.FC<CabeceraFotoProps> = ({ foto, title, linea, antes, 
         </div>
 
         <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-cols-2">
-            {/* La foto no se anima: es lo que Google mide como carga. */}
-            <div className="relative overflow-hidden h-52 sm:h-80 lg:h-auto lg:min-h-[35rem]">
+            {/* La foto sube y aparece junto con el texto (clase .abre, en index.css). */}
+            <div className="abre relative overflow-hidden h-52 sm:h-80 lg:h-auto lg:min-h-[35rem]">
                 <img
                     src={foto.src}
                     srcSet={srcSet(foto)}
@@ -48,9 +48,9 @@ const CabeceraFoto: React.FC<CabeceraFotoProps> = ({ foto, title, linea, antes, 
                 />
             </div>
 
-            <div className="cuerpo-servicio abre container mx-auto lg:mx-0 lg:max-w-[46rem] flex flex-col justify-center px-4 sm:px-6 pt-8 sm:pt-12 lg:py-16 lg:pl-10 xl:pl-16">
+            <div className="cuerpo-servicio abre container mx-auto lg:mx-0 lg:max-w-[46rem] flex flex-col justify-center px-4 sm:px-6 pt-8 sm:pt-12 lg:py-16 lg:px-10 xl:px-16">
                 {antes}
-                <h1 className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-bold font-baskerville tracking-tight leading-tight text-balance text-brand-black">
+                <h1 className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-normal font-baskerville tracking-tight leading-tight text-balance text-brand-black">
                     {title}
                 </h1>
                 {linea && <p className="mt-3 mb-6 lg:mb-7 text-[15px] text-gray-600">{linea}</p>}

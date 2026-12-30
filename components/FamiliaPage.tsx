@@ -115,7 +115,7 @@ const FamiliaPage: React.FC = () => {
                         <RelatedPosts service="familia" />
 
                         <h2 className="titulo-seccion">Preguntas frecuentes</h2>
-                        <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
+                        <FaqAccordion items={faqs} />
             </ServiceShell>
         </>
     );

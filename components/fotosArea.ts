@@ -39,6 +39,10 @@ export const IMAGENES = {
         src: '/fondo-articulo-blog.webp', width: 1920, height: 1280, chica: true,
         alt: { es: 'Costanera de Puerto Varas al atardecer, vista desde el lago Llanquihue', en: 'Puerto Varas waterfront at dusk, seen from Lake Llanquihue' },
     },
+    tribunales: {
+        src: '/palacio-tribunales.webp', width: 1194, height: 1592,
+        alt: { es: 'Fachada del Palacio de los Tribunales de Justicia, en Santiago', en: 'Facade of the Palace of the Courts of Justice in Santiago, Chile' },
+    },
     puerto: {
         src: '/puerto-contenedores.webp', width: 1734, height: 1246, chica: true,
         alt: { es: 'Grúas portuarias de color naranjo en un puerto de carga', en: 'Orange cranes at a cargo port' },

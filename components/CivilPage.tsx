@@ -4,8 +4,20 @@ import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
 import RelatedPosts from './RelatedPosts';
 
-// Artículo 1317 del Código Civil, el mismo enlace que usa el artículo sobre el juicio de partición.
+// Textos oficiales en bcn.cl. CC_1317: artículo 1317 del Código Civil, el mismo enlace que usa el artículo sobre el juicio de partición.
+const CODIGO_CIVIL = 'https://www.bcn.cl/leychile/navegar?idNorma=172986';
+const CONSTITUCION = 'https://www.bcn.cl/leychile/navegar?idNorma=242302';
 const CC_1317 = 'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8719241';
+
+// Orden de «Artículos sobre este tema».
+const ARTICULOS_PRIMERO = [
+    'incumplimiento-de-contrato',
+    'juicio-ejecutivo-cobro-de-deudas',
+    'cobro-de-facturas-medidas-precautorias',
+    'promesa-de-compraventa-incumplimiento',
+    'medidas-cautelares-y-precautorias-asegurar-el-juicio',
+    'juicio-de-particion-herederos-sin-acuerdo',
+];
 
 const CivilPage: React.FC = () => {
 
@@ -90,7 +102,7 @@ const CivilPage: React.FC = () => {
             
             <ServiceShell area="Civil" title={<>Litigios Civiles y Comerciales</>} intro={
                         <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700 ">
-                            <p>Los litigios civiles y comerciales son una de nuestras principales áreas de práctica. Nos especializamos en causas por incumplimientos contractuales, ya sean civiles o derivadas de relaciones comerciales, en la interposición de acciones constitucionales y en arbitrajes nacionales e internacionales.</p>
+                            <p>Los litigios civiles y comerciales son una de nuestras principales áreas de práctica. Nos especializamos en causas por incumplimientos contractuales, ya sean civiles o derivadas de relaciones comerciales, en la interposición de acciones constitucionales y en arbitrajes.</p>
                             <p>Cada litigio parte por una evaluación de su conveniencia: la prueba disponible, el tiempo que puede tomar el proceso y la existencia de bienes del demandado con que se pueda hacer efectiva la sentencia. Una sentencia favorable vale en la medida en que puede cobrarse: por eso, desde el inicio se identifica el patrimonio del demandado y, cuando procede, se piden medidas precautorias para asegurarlo y que exista dónde cobrar lo que se ordene pagar.</p>
                         </div>
             }>
@@ -110,17 +122,17 @@ const CivilPage: React.FC = () => {
                                 <strong>Herencias y conflictos entre herederos.</strong> Los bienes de una herencia quedan en comunidad entre los herederos hasta que se dividen. Ninguno está obligado a permanecer en esa indivisión, y la partición puede pedirse siempre, salvo que los herederos hayan pactado lo contrario (<a href={CC_1317} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">art. 1317 del Código Civil</a>). Representamos a los herederos en los juicios de partición, asesoramos en la compra o venta de derechos hereditarios y de los inmuebles que forman parte de la sucesión, junto con la tramitación de la posesión efectiva.
                             </p>
                             <p>
-                                <strong>Acciones reivindicatorias y de restitución.</strong> La acción reivindicatoria es la que tiene el dueño de una cosa de la que no está en posesión, para que quien la posee sea condenado a restituírsela (art. 889 del Código Civil). La acción de precario permite recuperar un bien ocupado sin contrato y por ignorancia o mera tolerancia del dueño (art. 2195 del Código Civil). Las acciones de restitución, en cambio, se dirigen contra quien tiene la cosa en virtud de un contrato y debe devolverla, por ejemplo al término de un arriendo o de un comodato. Evaluamos cuál corresponde según el título del ocupante y la prueba del dominio o del contrato.
+                                <strong>Acciones reivindicatorias y de restitución.</strong> La acción reivindicatoria es la que tiene el dueño de una cosa de la que no está en posesión, para que quien la posee sea condenado a restituírsela (art. 889 del <a href={CODIGO_CIVIL} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">Código Civil</a>). La acción de precario permite recuperar un bien ocupado sin contrato y por ignorancia o mera tolerancia del dueño (art. 2195 del Código Civil). Las acciones de restitución, en cambio, se dirigen contra quien tiene la cosa en virtud de un contrato y debe devolverla, por ejemplo al término de un arriendo o de un comodato. Evaluamos cuál corresponde según el título del ocupante y la prueba del dominio o del contrato.
                             </p>
                             <p>
-                                <strong>Acciones constitucionales.</strong> Cuando un acto arbitrario o ilegal afecta derechos que la Constitución garantiza, existen acciones para pedir su protección. Las más requeridas en materia empresarial y patrimonial son: el recurso de protección por afectación del derecho de propiedad (art. 19 N° 24), de la libertad para desarrollar una actividad económica (N° 21), de la igualdad ante la ley (N° 2) o del derecho a vivir en un medio ambiente libre de contaminación (N° 8), por ejemplo frente a sanciones, clausuras o resoluciones arbitrarias o ilegales de la autoridad.
+                                <strong>Acciones constitucionales.</strong> Cuando un acto arbitrario o ilegal afecta derechos que la <a href={CONSTITUCION} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">Constitución</a> garantiza, existen acciones para pedir su protección. Las más requeridas en materia empresarial y patrimonial son: el recurso de protección por afectación del derecho de propiedad (art. 19 N° 24), de la libertad para desarrollar una actividad económica (N° 21), de la igualdad ante la ley (N° 2) o del derecho a vivir en un medio ambiente libre de contaminación (N° 8), por ejemplo frente a sanciones, clausuras o resoluciones arbitrarias o ilegales de la autoridad.
                             </p>
                         </div>
 
-                        <RelatedPosts service="civil" />
+                        <RelatedPosts service="civil" primero={ARTICULOS_PRIMERO} />
 
                         <h2 className="titulo-seccion">Preguntas frecuentes</h2>
-                        <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
+                        <FaqAccordion items={faqs} />
             </ServiceShell>
         </>
     );

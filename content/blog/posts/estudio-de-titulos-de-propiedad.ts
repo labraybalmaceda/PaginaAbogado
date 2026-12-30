@@ -11,7 +11,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'El estudio de títulos es la revisión jurídica del historial registral de un inmueble antes de comprarlo: quién figura como dueño, qué cargas tiene y si la cadena de inscripciones de los dueños anteriores sostiene el derecho del vendedor. La ley no lo exige, pero como el dominio de un inmueble se transfiere por inscripción en el Conservador (art. 686 del Código Civil), conviene conocer ese historial antes de pagar.',
+            text: 'El estudio de títulos es la revisión jurídica del historial registral de un inmueble antes de comprarlo: quién figura como dueño, qué cargas tiene y si la cadena de inscripciones de los dueños anteriores sostiene el derecho del vendedor. La ley no lo exige, pero como el dominio de un inmueble se transfiere por inscripción en el Conservador (art. 686 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)), conviene conocer ese historial antes de pagar.',
         },
         {
             type: 'p',
@@ -48,7 +48,7 @@ const post: Post = {
                 'Hipotecas y gravámenes: las hipotecas, los usufructos y las servidumbres, las cuales constan en un registro propio del Conservador, distinto del registro de propiedad.',
                 'Prohibiciones y litigios: el embargo, el litigio y otros impedimentos para enajenar se inscriben en el Registro de Interdicciones y Prohibiciones de Enajenar (arts. 31 y 53 del Reglamento del Conservador).',
                 'Vendedor persona natural: si está casado en sociedad conyugal o el inmueble es bien familiar, la venta puede exigir la autorización específica del cónyuge. Si el inmueble viene de una sucesión, los herederos solo pueden disponer de él una vez inscritas la [posesión efectiva y hechas las inscripciones especiales de herencia](/blog/posesion-efectiva-herencia).',
-                'Vendedor sociedad: que quien firma tenga facultades para vender y que se hayan adoptado los acuerdos societarios que correspondan. En las sociedades anónimas, la enajenación de 50 % o más del activo es materia de junta extraordinaria (arts. 57 y 67 de la Ley 18.046).',
+                'Vendedor sociedad: que quien firma tenga facultades para vender y que se hayan adoptado los acuerdos societarios que correspondan. En las sociedades anónimas, la enajenación de 50 % o más del activo es materia de junta extraordinaria (arts. 57 y 67 de la [Ley 18.046](https://www.bcn.cl/leychile/navegar?idNorma=29473)).',
                 'Estado urbanístico y ocupación: permisos de edificación y recepción final de lo construido, y existencia de arrendatarios u ocupantes.',
             ],
         },
@@ -80,7 +80,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Cuando el inmueble es para un proyecto o para la operación, el estudio se ordena según el calendario del negocio: antes de comprometer diseño, permisos o financiamiento. Importa el estado de lo construido: ninguna obra puede habitarse ni destinarse a uso alguno antes de su recepción definitiva o del archivo de la declaración jurada correspondiente (art. 145 de la Ley General de Urbanismo y Construcciones).',
+            text: 'Cuando el inmueble es para un proyecto o para la operación, el estudio se ordena según el calendario del negocio: antes de comprometer diseño, permisos o financiamiento. Importa el estado de lo construido: ninguna obra puede habitarse ni destinarse a uso alguno antes de su recepción definitiva o del archivo de la declaración jurada correspondiente (art. 145 de la [Ley General de Urbanismo y Construcciones](https://www.bcn.cl/leychile/navegar?idNorma=13560)).',
         },
         {
             type: 'p',

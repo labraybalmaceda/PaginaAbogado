@@ -19,7 +19,7 @@ const WhyChooseUs: React.FC = () => {
         <section id="beneficios" className="py-20 sm:py-28 bg-gray-50">
             <div className="container mx-auto px-4 sm:px-6">
                 {/* Sin subtítulo: el trato directo con el abogado se dice una sola vez en la portada (tarjeta «Comunicación directa»). */}
-                <h2 className="mb-12 sm:mb-16 text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-brand-black tracking-tight font-baskerville not-italic">
+                <h2 className="mb-12 sm:mb-16 text-3xl sm:text-4xl md:text-[2.75rem] font-normal text-brand-black tracking-tight font-baskerville not-italic">
                     Cómo trabajamos
                 </h2>
 

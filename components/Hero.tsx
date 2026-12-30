@@ -1,29 +1,24 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { trackCTAClick } from '../services/tracking';
-import DepthCard, { depthLayerStyle } from './DepthCard';
-import { conIdioma, type Lang } from './i18n';
+import type { Lang } from './i18n';
 import { isAutomatedAgent } from './automation';
 import { useDragSwipe } from './useDragSwipe';
 import { destacados, LaminaArticulo, tituloCorto } from './BlogDestacados';
 
 // Portada: un giro cuya primera lámina es la frase del estudio (con el H1) y las siguientes, artículos del blog.
 // La foto es una sola y va en la clase .hero-fondo (index.css). En inglés no hay giro, porque el
-// blog está solo en español: queda la primera lámina con el botón.
+// blog está solo en español: queda solo la primera lámina.
+// Sin botón de consulta (30-12-2026): está en la barra y, en teléfono, en «Menú».
 
-// Inclinación del botón al pasar el mouse, leve (pedido del 23-12; antes 8°).
-const BUTTON_TILT = 3;
 const INTERVALO_MS = 10000;
 
 const TEXTOS = {
     es: {
         h1: <>Abogados en <span className="font-light whitespace-nowrap">Puerto Varas</span> y <span className="font-light whitespace-nowrap">Puerto Montt</span>.</>,
         frase: 'Asesoría legal para empresas y personas en el sur de Chile.',
-        cta: 'Agendar Consulta',
     },
     en: {
         h1: <>Lawyers in <span className="font-light whitespace-nowrap">Puerto Varas</span> and <span className="font-light whitespace-nowrap">Puerto Montt</span>.</>,
         frase: 'Legal counsel for companies and individuals in southern Chile.',
-        cta: 'Book a Consultation',
     },
 };
 
@@ -35,7 +30,7 @@ const FOCO = 'focus-visible:outline-2 focus-visible:outline-white';
 
 const LaminaInicial: React.FC<{ lang: Lang }> = ({ lang }) => (
     <>
-        <p className="font-baskerville font-bold text-[34px] max-md:[@media(max-height:620px)]:text-[28px] md:text-5xl lg:text-6xl 2xl:text-7xl leading-[1.12] md:leading-[1.12] lg:leading-[1.12] 2xl:leading-[1.12] tracking-[-0.02em] text-balance">
+        <p className="font-baskerville font-normal text-[34px] max-md:[@media(max-height:620px)]:text-[28px] md:text-5xl lg:text-6xl 2xl:text-7xl leading-[1.12] md:leading-[1.12] lg:leading-[1.12] 2xl:leading-[1.12] tracking-[-0.02em] text-balance">
             {TEXTOS[lang].frase}
         </p>
         <h1 className="mt-5 md:mt-7 font-fina font-light text-xl md:text-[26px] lg:text-3xl 2xl:text-[32px] leading-[1.35] md:leading-[1.35] lg:leading-[1.35] 2xl:leading-[1.35]">
@@ -43,31 +38,6 @@ const LaminaInicial: React.FC<{ lang: Lang }> = ({ lang }) => (
         </h1>
     </>
 );
-
-const BotonConsulta: React.FC<{ lang: Lang }> = ({ lang }) => {
-    const handleScrollClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault();
-        const href = event.currentTarget.getAttribute('href');
-        if (href?.startsWith('#')) {
-            const targetElement = document.querySelector(href);
-            if (targetElement) {
-                targetElement.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-    };
-
-    return (
-        <DepthCard rounded="rounded-md" className="flex-1 sm:flex-none" maxTilt={BUTTON_TILT} parallax={1}>
-            <a
-                href="#consulta"
-                className={`flex w-full sm:w-auto h-14 px-4 sm:px-8 items-center justify-center text-sm font-bold uppercase tracking-widest rounded-md glass-light border border-white/40 text-white hover:bg-white/20 hover:border-white/60 transition duration-300 ${FOCO} focus-visible:outline-offset-4`}
-                onClick={(e) => { handleScrollClick(e); trackCTAClick(conIdioma('Hero CTA Principal', lang)); }}
-            >
-                <span style={depthLayerStyle}>{TEXTOS[lang].cta}</span>
-            </a>
-        </DepthCard>
-    );
-};
 
 const Flecha: React.FC<{ lado: 'izq' | 'der'; onClick: () => void; className: string }> = ({ lado, onClick, className }) => (
     <button
@@ -154,7 +124,7 @@ const Giro: React.FC = () => {
         >
             <Flecha lado="izq" onClick={() => mover(-1)} className="hidden md:flex h-16 self-center" />
 
-            {/* Todas las láminas ocupan la misma celda, alineadas abajo: no saltan el alto ni el botón. */}
+            {/* Todas las láminas ocupan la misma celda, alineadas abajo: no salta el alto. */}
             <div
                 ref={celda}
                 tabIndex={-1}
@@ -188,20 +158,17 @@ const Giro: React.FC = () => {
             <Flecha lado="der" onClick={() => mover(1)} className="hidden md:flex h-16 self-center" />
 
             {/* Posición: línea fina con un tramo que se desplaza. */}
-            <div className={`${COLUMNA} relative w-full h-px my-5 md:mt-8 md:mb-7 bg-white/30`} aria-hidden="true">
+            <div className={`${COLUMNA} relative w-full h-px my-5 md:mt-8 md:mb-0 bg-white/30`} aria-hidden="true">
                 <div
                     className="absolute -top-px left-0 h-[3px] bg-white transition-transform duration-500 motion-reduce:transition-none"
                     style={{ width: `${100 / total}%`, transform: `translateX(${actual * 100}%)` }}
                 />
             </div>
 
-            {/* En el teléfono, las flechas van junto al botón; desde 768 px, a los lados de la lámina. */}
-            <div className={`${COLUMNA} w-full flex items-center gap-2`}>
-                <BotonConsulta lang="es" />
-                <div className="flex -mr-3 sm:ml-auto md:hidden">
-                    <Flecha lado="izq" onClick={() => mover(-1)} className="flex h-14" />
-                    <Flecha lado="der" onClick={() => mover(1)} className="flex h-14" />
-                </div>
+            {/* En teléfono, las flechas van bajo la línea; desde 768 px, a los lados de la lámina. */}
+            <div className="flex justify-end -mr-3 md:hidden">
+                <Flecha lado="izq" onClick={() => mover(-1)} className="flex h-14" />
+                <Flecha lado="der" onClick={() => mover(1)} className="flex h-14" />
             </div>
 
             <p className="sr-only" aria-live="polite">{aviso}</p>
@@ -210,7 +177,7 @@ const Giro: React.FC = () => {
 };
 
 // En teléfono el contenido parte a 100 px del borde y, si la pantalla es muy baja, hasta 20 px más
-// arriba, para que el aviso de cookies no tape el botón.
+// arriba, para que el aviso de cookies no tape las flechas.
 const Hero: React.FC<{ lang?: Lang }> = ({ lang = 'es' }) => (
     <section
         id="hero"
@@ -220,8 +187,6 @@ const Hero: React.FC<{ lang?: Lang }> = ({ lang = 'es' }) => (
             {lang === 'es' ? <Giro /> : (
                 <div className={REJILLA}>
                     <div className={COLUMNA}><LaminaInicial lang={lang} /></div>
-                    {/* Mismo espacio que ocupa la línea de posición en español. */}
-                    <div className={`${COLUMNA} mt-[41px] md:mt-[61px] flex`}><BotonConsulta lang={lang} /></div>
                 </div>
             )}
         </div>

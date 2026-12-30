@@ -17,6 +17,10 @@ export const posts: Post[] = ALL.filter((p) => !p.draft);
 /** Artículos que van al sitemap y al índice: publicados y indexables. */
 export const indexablePosts: Post[] = posts.filter((p) => !p.noindex);
 
+/** Los que se muestran en listas (/blog y menú). Los de Familia siguen publicados en su dirección, pero no se
+ *  listan por ahora (decisión del 29-12-2026). Para volver a mostrarlos: quitar el filtro aquí y en scripts/generate-llms-txt.mjs. */
+export const listedPosts: Post[] = indexablePosts.filter((p) => p.service !== 'familia');
+
 export const getPost = (slug: string): Post | undefined =>
     posts.find((p) => p.slug === slug);
 

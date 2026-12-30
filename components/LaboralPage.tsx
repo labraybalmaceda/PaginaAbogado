@@ -32,6 +32,9 @@ const URL = `https://labraybalmaceda.cl${PATH}`;
 const TITLE = 'Abogado Laboral para Empresas en Puerto Montt';
 const DESCRIPTION = 'Derecho laboral para empresas en Puerto Montt y Puerto Varas: contratos, finiquitos, Ley Karin, subcontratación, fiscalizaciones y defensa en juicios laborales.';
 
+// Textos oficiales en bcn.cl: el enlace va en la palabra, sin citar artículos.
+const LEY_KARIN = 'https://www.bcn.cl/leychile/navegar?idNorma=1200096';
+
 const LaboralPage: React.FC = () => {
 
     const schemaData = {
@@ -101,7 +104,7 @@ const LaboralPage: React.FC = () => {
                         <strong>Desvinculaciones y reorganizaciones.</strong> Análisis de la causal que corresponde invocar, carta de aviso, cálculo de indemnizaciones y demás pagos pendientes, y finiquito, con la verificación previa del pago de cotizaciones. En una fusión, una división, un cambio de dueño u otra reorganización de la empresa, análisis de sus efectos en los contratos y en los derechos de los trabajadores.
                     </p>
                     <p>
-                        <strong>Acoso laboral, acoso sexual y violencia en el trabajo (Ley Karin).</strong> Diseño o revisión del protocolo de prevención y del procedimiento de denuncia. Recibida una denuncia, asesoría en las medidas de resguardo, en la elección entre la investigación interna y la remisión de los antecedentes a la Inspección del Trabajo, y en la investigación interna hasta sus conclusiones. Las obligaciones de la empresa se explican en {link('/blog/ley-karin-obligaciones-del-empleador', 'Ley Karin: obligaciones del empleador')}.
+                        <strong>Acoso laboral, acoso sexual y violencia en el trabajo (<a href={LEY_KARIN} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley Karin</a>).</strong> Diseño o revisión del protocolo de prevención y del procedimiento de denuncia. Recibida una denuncia, asesoría en las medidas de resguardo, en la elección entre la investigación interna y la remisión de los antecedentes a la Inspección del Trabajo, y en la investigación interna hasta sus conclusiones. Las obligaciones de la empresa se explican en {link('/blog/ley-karin-obligaciones-del-empleador', 'Ley Karin: obligaciones del empleador')}.
                     </p>
                     <p>
                         <strong>Contratistas y empresas de servicios transitorios.</strong> Revisión de los contratos con contratistas en régimen de subcontratación y de los contratos de puesta a disposición con empresas de servicios transitorios. La revisión determina qué responsabilidades asigna la ley a la empresa que contrata y de qué mecanismos de control y resguardo dispone frente a incumplimientos del contratista.

@@ -11,7 +11,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'Las medidas precautorias son órdenes provisionales del tribunal para que el demandado no disponga de sus bienes mientras dura el juicio. La ley contempla cuatro principales: secuestro, interventor, retención de bienes y prohibición de celebrar actos y contratos (art. 290 del Código de Procedimiento Civil), sin perjuicio de las demás que autoricen las leyes. Se pueden pedir en cualquier estado del juicio o antes de demandar, y por regla general exigen comprobantes que constituyan presunción grave del derecho reclamado.',
+            text: 'Las medidas precautorias son órdenes provisionales del tribunal para que el demandado no disponga de sus bienes mientras dura el juicio. La ley contempla cuatro principales: secuestro, interventor, retención de bienes y prohibición de celebrar actos y contratos (art. 290 del [Código de Procedimiento Civil](https://www.bcn.cl/leychile/navegar?idNorma=22740)), sin perjuicio de las demás que autoricen las leyes. Se pueden pedir en cualquier estado del juicio o antes de demandar, y por regla general exigen comprobantes que constituyan presunción grave del derecho reclamado.',
         },
         {
             type: 'p',
@@ -28,7 +28,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'El deudor responde con todos sus bienes, presentes y futuros, salvo los no embargables (art. 2465 del Código Civil), y mientras no exista una medida que se lo impida puede disponer de ellos. La medida cubre solo los bienes que el tribunal determine, y no equivale al embargo del [juicio ejecutivo](/blog/juicio-ejecutivo-cobro-de-deudas), que procede si el deudor no paga en el acto al ser requerido. Las facturas impagas se tratan en otro artículo: [cobro de facturas y medidas precautorias](/blog/cobro-de-facturas-medidas-precautorias).',
+            text: 'El deudor responde con todos sus bienes, presentes y futuros, salvo los no embargables (art. 2465 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)), y mientras no exista una medida que se lo impida puede disponer de ellos. La medida cubre solo los bienes que el tribunal determine, y no equivale al embargo del [juicio ejecutivo](/blog/juicio-ejecutivo-cobro-de-deudas), que procede si el deudor no paga en el acto al ser requerido. Las facturas impagas se tratan en otro artículo: [cobro de facturas y medidas precautorias](/blog/cobro-de-facturas-medidas-precautorias).',
         },
         { type: 'h2', text: '2. Las cuatro medidas y el riesgo que cubre cada una' },
         {

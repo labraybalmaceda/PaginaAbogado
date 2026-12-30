@@ -41,6 +41,9 @@ export interface EnServicePageData {
     faqs?: EnFaq[];
 }
 
+const LEY_19499 = 'https://www.bcn.cl/leychile/navegar?idNorma=70549';
+const LEY_21563 = 'https://www.bcn.cl/leychile/navegar?idNorma=1191960';
+const CONSTITUCION = 'https://www.bcn.cl/leychile/navegar?idNorma=242302';
 const LEY_20720 = 'https://www.bcn.cl/leychile/navegar?idNorma=1058072';
 const LEY_20416 = 'https://www.bcn.cl/leychile/navegar?idNorma=1010668';
 const CODIGO_CIVIL = 'https://www.bcn.cl/leychile/navegar?idNorma=172986';
@@ -77,7 +80,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         sections: [
             {
                 heading: 'Incorporation and amendment of companies.',
-                body: `Choosing between a sociedad por acciones (simplified joint-stock company), a sociedad de responsabilidad limitada (limited liability company), a sociedad anónima cerrada (closely held corporation) or an empresa individual (sole proprietorship company) is not a formality: it defines who is in charge, how capital comes in and goes out, and how far each partner is liable. We incorporate companies under the general regime, by public deed, or under the simplified regime of [Ley N° 20.659](${LEY_20659}). We also draft capital increases, transformations, mergers and dissolutions, and cure formal defects under Ley N° 19.499. The types of company and the steps after incorporation are explained in our article on [how to incorporate a company in Chile (in Spanish)](/blog/como-constituir-una-empresa-en-chile).`,
+                body: `Choosing between a sociedad por acciones (simplified joint-stock company), a sociedad de responsabilidad limitada (limited liability company), a sociedad anónima cerrada (closely held corporation) or an empresa individual (sole proprietorship company) is not a formality: it defines who is in charge, how capital comes in and goes out, and how far each partner is liable. We incorporate companies under the general regime, by public deed, or under the simplified regime of [Ley N° 20.659](${LEY_20659}). We also draft capital increases, transformations, mergers and dissolutions, and cure formal defects under [Ley N° 19.499](${LEY_19499}). The types of company and the steps after incorporation are explained in our article on [how to incorporate a company in Chile (in Spanish)](/blog/como-constituir-una-empresa-en-chile).`,
             },
             {
                 heading: 'Shareholder agreements and disputes between partners.',
@@ -123,7 +126,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
         breadcrumbName: 'Civil and Commercial Litigation',
         contactSource: 'Landing Civil EN',
         intro: [
-            'We represent companies and individuals in civil, commercial and constitutional litigation, and in national and international arbitration: debt collection and enforcement proceedings, contractual and non-contractual liability, damages claims, inheritances and partitions, and the recovery of properties occupied without title. We act for both plaintiffs and defendants.',
+            'We represent companies and individuals in civil, commercial and constitutional litigation, and in arbitration: debt collection and enforcement proceedings, contractual and non-contractual liability, damages claims, inheritances and partitions, and the recovery of properties occupied without title. We act for both plaintiffs and defendants.',
             'Every case starts with an assessment of whether litigation makes sense: the available evidence, how long the process may take and whether the defendant has assets from which the judgment can be enforced. A favourable judgment is worth only what can be collected: for that reason, the defendant’s assets are identified from the outset and, where appropriate, precautionary measures are requested to secure them, so that there is something against which to enforce what the court orders to be paid.',
         ],
         sectionsTitle: 'Matters we cover',
@@ -146,11 +149,11 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Arbitration.',
-                body: 'We represent companies and individuals in national and international arbitration, from the appointment of the arbitrator and the proceedings to compliance with the award.',
+                body: 'We represent companies and individuals in arbitration, from the appointment of the arbitrator and the proceedings to compliance with the award.',
             },
             {
                 heading: 'Constitutional actions.',
-                body: 'When an arbitrary or unlawful act affects rights guaranteed by the Constitution, there are actions to seek their protection. The most requested in business and property matters are: the recurso de protección (protection writ) for infringement of the right of property (Constitution, art. 19 No. 24), of the freedom to carry on an economic activity (No. 21), of equality before the law (No. 2) or of the right to live in a pollution-free environment (No. 8), for example against arbitrary or unlawful penalties, closures or decisions of the authorities; the inaplicabilidad por inconstitucionalidad (challenge of inapplicability) before the Constitutional Court (art. 93 No. 6), to prevent a statute contrary to the Constitution from being applied in a pending case; and the nulidad de derecho público (public-law nullity, art. 7), against acts of the authorities issued without competence or without following the form required by law. We prepare and handle these actions before the courts of appeal, the Supreme Court and the Constitutional Court.',
+                body: `When an arbitrary or unlawful act affects rights guaranteed by the [Constitution](${CONSTITUCION}), there are actions to seek their protection. The most requested in business and property matters are: the recurso de protección (protection writ) for infringement of the right of property (Constitution, art. 19 No. 24), of the freedom to carry on an economic activity (No. 21), of equality before the law (No. 2) or of the right to live in a pollution-free environment (No. 8), for example against arbitrary or unlawful penalties, closures or decisions of the authorities; the inaplicabilidad por inconstitucionalidad (challenge of inapplicability) before the Constitutional Court (art. 93 No. 6), to prevent a statute contrary to the Constitution from being applied in a pending case; and the nulidad de derecho público (public-law nullity, art. 7), against acts of the authorities issued without competence or without following the form required by law. We prepare and handle these actions before the courts of appeal, the Supreme Court and the Constitutional Court.`,
             },
         ],
         faqs: [
@@ -207,7 +210,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Simplified procedures for micro and small companies.',
-                body: `Ley N° 21.563 created shorter procedures for companies that qualify as micro or small under article 2 of [Ley N° 20.416](${LEY_20416}) (annual sales of up to 25,000 UF, Unidades de Fomento).`,
+                body: `[Ley N° 21.563](${LEY_21563}) created shorter procedures for companies that qualify as micro or small under article 2 of [Ley N° 20.416](${LEY_20416}) (annual sales of up to 25,000 UF, Unidades de Fomento).`,
             },
             {
                 heading: 'Representation of creditors.',
@@ -352,7 +355,7 @@ export const EN_SERVICES: Record<EnServiceKey, EnServicePageData> = {
             },
             {
                 heading: 'Workplace harassment, sexual harassment and violence at work (Ley Karin).',
-                body: 'Design or review of the prevention protocol and of the complaint procedure. Once a complaint is received, advice on the protective measures, on the choice between an internal investigation and referral of the matter to the Inspección del Trabajo (Labor Inspectorate), and on the internal investigation through to its conclusions. The company’s obligations are explained in our article on [Ley Karin (in Spanish)](/blog/ley-karin-obligaciones-del-empleador).',
+                body: `Design or review of the prevention protocol and of the complaint procedure. Once a complaint is received, advice on the protective measures, on the choice between an internal investigation and referral of the matter to the Inspección del Trabajo (Labor Inspectorate), and on the internal investigation through to its conclusions. The company’s obligations are explained in our article on [Ley Karin (in Spanish)](/blog/ley-karin-obligaciones-del-empleador).`,
             },
             {
                 heading: 'Contractors and temporary staffing agencies.',

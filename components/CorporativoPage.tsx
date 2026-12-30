@@ -4,6 +4,8 @@ import FaqAccordion from './FaqAccordion';
 import Seo from './Seo';
 import RelatedPosts from './RelatedPosts';
 
+const LEY_19499 = 'https://www.bcn.cl/leychile/navegar?idNorma=70549';
+const CODIGO_COMERCIO = 'https://www.bcn.cl/leychile/navegar?idNorma=1974';
 const LEY_20659 = 'https://www.bcn.cl/leychile/navegar?idNorma=1048718';
 
 const CorporativoPage: React.FC = () => {
@@ -93,7 +95,7 @@ const CorporativoPage: React.FC = () => {
                         <h2 className="titulo-seccion">Materias que cubrimos</h2>
                         <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                             <p>
-                                <strong>Constitución y modificación de sociedades.</strong> La elección entre una sociedad por acciones, una de responsabilidad limitada, una anónima cerrada o una empresa individual define quién administra, cómo se regulan el ingreso y el retiro de socios y de capital, y hasta dónde responde cada socio. Constituimos por el régimen general, con escritura pública, o por el régimen simplificado de la <a href={LEY_20659} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">Ley N° 20.659</a>. También redactamos aumentos de capital, transformaciones, fusiones y disoluciones, y saneamos vicios formales conforme a la Ley N° 19.499.
+                                <strong>Constitución y modificación de sociedades.</strong> La elección entre una sociedad por acciones, una de responsabilidad limitada, una anónima cerrada o una empresa individual define quién administra, cómo se regulan el ingreso y el retiro de socios y de capital, y hasta dónde responde cada socio. Constituimos por el régimen general, con escritura pública, o por el régimen simplificado de la <a href={LEY_20659} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">Ley N° 20.659</a>. También redactamos aumentos de capital, transformaciones, fusiones y disoluciones, y saneamos vicios formales conforme a la <a href={LEY_19499} target="_blank" rel="noopener noreferrer" className="text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition">Ley N° 19.499</a>.
                             </p>
                             <p>
                                 <strong>Pactos de accionistas y conflictos entre socios.</strong> Redactamos pactos de accionistas con cláusulas de preferencia, de arrastre y acompañamiento, de bloqueo y de salida. En los conflictos entre socios, asumimos la representación en el arbitraje que la ley impone para las diferencias entre accionistas, la sociedad y sus administradores, y evaluamos la disolución judicial cuando la empresa quedó paralizada.
@@ -109,7 +111,7 @@ const CorporativoPage: React.FC = () => {
                         <RelatedPosts service="corporativo" />
 
                         <h2 className="titulo-seccion">Preguntas frecuentes</h2>
-                        <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
+                        <FaqAccordion items={faqs} normas={{ 'Código de Comercio': CODIGO_COMERCIO }} />
             </ServiceShell>
         </>
     );

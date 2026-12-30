@@ -11,14 +11,14 @@ const SITE = 'https://labraybalmaceda.cl';
 const PAGE = `${SITE}/nosotros`;
 
 const AREAS = [
-    { path: '/abogado-corporativo-puerto-montt', label: 'derecho corporativo' },
+    // Mismo orden de la portada. Familia queda fuera por ahora (decisión del 29-12-2026).
     { path: '/abogado-civil-puerto-montt', label: 'litigios civiles y comerciales' },
-    { path: '/abogado-insolvencia-puerto-montt', label: 'derecho concursal' },
+    { path: '/abogado-corporativo-puerto-montt', label: 'derecho corporativo' },
     { path: '/abogado-inmobiliario-puerto-montt', label: 'asuntos inmobiliarios y de construcción' },
-    { path: '/abogado-administrativo-puerto-montt', label: 'derecho administrativo y regulatorio' },
+    { path: '/abogado-insolvencia-puerto-montt', label: 'derecho concursal' },
     { path: '/abogado-laboral-puerto-montt', label: 'derecho laboral' },
     { path: '/abogado-arriendo-puerto-montt', label: 'arriendos' },
-    { path: '/abogado-familia-puerto-montt', label: 'derecho de familia' },
+    { path: '/abogado-administrativo-puerto-montt', label: 'derecho administrativo y regulatorio' },
 ];
 
 const irA = (path: string) => (e: React.MouseEvent) => {
@@ -30,11 +30,11 @@ const irA = (path: string) => (e: React.MouseEvent) => {
 const enlace = 'underline underline-offset-2 hover:text-[#8A6707] transition-colors';
 
 const DOCUMENTOS = [
-    ['Corporativo y reestructuración', 'escrituras y estatutos vigentes, pactos entre socios, poderes y últimos estados financieros.'],
-    ['Derecho laboral', 'contratos de trabajo, reglamento interno, citaciones o actas de la Dirección del Trabajo y contratos por revisar.'],
     ['Litigios civiles y comerciales', 'contratos, facturas, pagarés, cheques, correos y comprobantes de pago.'],
+    ['Corporativo y reestructuración', 'escrituras y estatutos vigentes, pactos entre socios, poderes y últimos estados financieros.'],
     ['Arriendos e inmobiliario', 'contratos de arriendo o de construcción, títulos de dominio, certificados y comprobantes de pago.'],
     ['Derecho concursal', 'nómina de deudas y acreedores, balances, inventario de bienes y juicios o cobranzas en curso.'],
+    ['Derecho laboral', 'contratos de trabajo, reglamento interno, citaciones o actas de la Dirección del Trabajo y contratos por revisar.'],
 ];
 
 const DURACION = 'La duración varía según el tribunal, la tramitación y la materia debatida. En la primera consulta se entrega una estimación más precisa según el caso y el tribunal competente.';
@@ -127,9 +127,12 @@ const NosotrosPage: React.FC = () => (
         <ServiceShell title={<>Nosotros</>} intro={
             <div className="space-y-6 text-[15px] sm:text-base leading-[1.8] text-gray-700">
                 <p>
-                    Labra & Balmaceda Abogados es un estudio jurídico que asesora y representa a empresas y personas de la Región de Los Lagos. Nuestro enfoque es el
-                    compromiso con los intereses del cliente: lo asesoramos antes de que firme un contrato o adopte una decisión importante, y defendemos esos intereses
-                    ante los tribunales cuando surge un conflicto.
+                    Labra & Balmaceda Abogados es un estudio jurídico que asesora y representa a empresas y personas de la Región de Los Lagos.
+                    Nuestro compromiso es con los intereses del cliente: cada recomendación parte por lo que necesita proteger, lo que arriesga y el resultado que le conviene.
+                </p>
+                <p>
+                    Una asesoría eficaz es la preventiva, antes de firmar un contrato o de adoptar una decisión importante, cuando todavía se pueden negociar
+                    las condiciones y prevenir un juicio. Y si el conflicto ya existe, asumimos su defensa ante los tribunales con una estrategia preparada para su caso.
                 </p>
                 <p>
                     Representamos a nuestros clientes en{' '}
@@ -164,7 +167,7 @@ const NosotrosPage: React.FC = () => (
             </div>
 
             <h2 className="titulo-seccion">Preguntas frecuentes</h2>
-            <div className="max-w-[50rem]"><FaqAccordion items={FAQS.map(({ question, answer }) => ({ question, answer }))} /></div>
+            <FaqAccordion items={FAQS.map(({ question, answer }) => ({ question, answer }))} />
         </ServiceShell>
     </>
 );

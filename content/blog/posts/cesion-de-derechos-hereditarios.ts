@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'La cuota de una herencia puede venderse a otra persona mediante una cesión de derechos hereditarios, que debe constar en escritura pública (art. 1801 del Código Civil). Lo que se cede es la cuota de participación en la herencia, no bienes determinados, y quien la cede sin especificar los bienes responde solo de su calidad de heredero (art. 1909 del Código Civil).',
+            text: 'La cuota de una herencia puede venderse a otra persona mediante una cesión de derechos hereditarios, que debe constar en escritura pública (art. 1801 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)). Lo que se cede es la cuota de participación en la herencia, no bienes determinados, y quien la cede sin especificar los bienes responde solo de su calidad de heredero (art. 1909 del Código Civil).',
         },
         {
             type: 'p',
@@ -62,7 +62,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Si el difunto no dejó testamento y la sucesión se abrió en Chile, la [posesión efectiva](/blog/posesion-efectiva-herencia) se pide al Registro Civil; en las demás, al tribunal (art. 1 de la Ley 19.903). De ahí que la posesión efectiva inscrita sea el primer antecedente que conviene pedir al cedente.',
+            text: 'Si el difunto no dejó testamento y la sucesión se abrió en Chile, la [posesión efectiva](/blog/posesion-efectiva-herencia) se pide al Registro Civil; en las demás, al tribunal (art. 1 de la [Ley 19.903](https://www.bcn.cl/leychile/navegar?idNorma=215613)). De ahí que la posesión efectiva inscrita sea el primer antecedente que conviene pedir al cedente.',
         },
         {
             type: 'h2',
@@ -150,7 +150,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'La cesión no extingue el impuesto a la herencia, que debe declararse y pagarse dentro de dos años contados desde que la asignación se defiere (art. 50 de la Ley 16.271). Por regla general, la asignación se defiere al fallecer el causante; si el llamamiento es condicional, al cumplirse la condición (art. 956 del Código Civil).',
+            text: 'La cesión no extingue el impuesto a la herencia, que debe declararse y pagarse dentro de dos años contados desde que la asignación se defiere (art. 50 de la [Ley 16.271](https://www.bcn.cl/leychile/navegar?idNorma=172986)). Por regla general, la asignación se defiere al fallecer el causante; si el llamamiento es condicional, al cumplirse la condición (art. 956 del Código Civil).',
         },
         {
             type: 'p',

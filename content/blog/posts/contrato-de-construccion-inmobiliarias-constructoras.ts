@@ -11,7 +11,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'En Chile, el contrato de construcción se rige por lo pactado y, a falta de pacto, por los arts. 1996 y siguientes del Código Civil. En la suma alzada, el contratista no puede cobrar más por alzas de materiales o jornales (art. 2003). Ante los compradores, las acciones contra el primer vendedor prescriben en 10, 5 o 3 años, y este puede repetir contra la constructora (art. 18 LGUC).',
+            text: 'En Chile, el contrato de construcción se rige por lo pactado y, a falta de pacto, por los arts. 1996 y siguientes del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986). En la suma alzada, el contratista no puede cobrar más por alzas de materiales o jornales (art. 2003). Ante los compradores, las acciones contra el primer vendedor prescriben en 10, 5 o 3 años, y este puede repetir contra la constructora (art. 18 LGUC).',
         },
         {
             type: 'p',
@@ -172,7 +172,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Cuando el dueño contrata una constructora que a su vez subcontrata, la empresa principal responde solidariamente de las obligaciones laborales y previsionales de dar respecto de los trabajadores de la constructora, limitadas al período en que prestaron servicios en la obra, y responde de las que afecten a los subcontratistas cuando no pueda hacerse efectiva la responsabilidad del contratista (art. 183-B del Código del Trabajo). Para controlar ese riesgo, la ley permite exigir a los contratistas certificados de la Inspección del Trabajo, u otros medios idóneos, sobre el cumplimiento laboral y previsional, y retener de los pagos el monto de que la empresa principal es responsable si no se acredita (art. 183-C).',
+            text: 'Cuando el dueño contrata una constructora que a su vez subcontrata, la empresa principal responde solidariamente de las obligaciones laborales y previsionales de dar respecto de los trabajadores de la constructora, limitadas al período en que prestaron servicios en la obra, y responde de las que afecten a los subcontratistas cuando no pueda hacerse efectiva la responsabilidad del contratista (art. 183-B del [Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436)). Para controlar ese riesgo, la ley permite exigir a los contratistas certificados de la Inspección del Trabajo, u otros medios idóneos, sobre el cumplimiento laboral y previsional, y retener de los pagos el monto de que la empresa principal es responsable si no se acredita (art. 183-C).',
         },
         {
             type: 'h2',
@@ -184,7 +184,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'La insolvencia de la constructora tiene una regla propia. Durante la Protección Financiera Concursal, que dura sesenta días desde la notificación de la resolución de reorganización y es prorrogable, los contratos del deudor mantienen su vigencia y no pueden terminarse unilateralmente, exigirse anticipadamente ni hacerse efectivas las garantías contratadas invocando solo el inicio de la reorganización; el crédito de quien lo haga queda pospuesto, previa declaración incidental del tribunal (art. 57 N° 1 letra c de la Ley 20.720).',
+            text: 'La insolvencia de la constructora tiene una regla propia. Durante la Protección Financiera Concursal, que dura sesenta días desde la notificación de la resolución de reorganización y es prorrogable, los contratos del deudor mantienen su vigencia y no pueden terminarse unilateralmente, exigirse anticipadamente ni hacerse efectivas las garantías contratadas invocando solo el inicio de la reorganización; el crédito de quien lo haga queda pospuesto, previa declaración incidental del tribunal (art. 57 N° 1 letra c de la [Ley 20.720](https://www.bcn.cl/leychile/navegar?idNorma=1058072)).',
         },
         {
             type: 'p',
