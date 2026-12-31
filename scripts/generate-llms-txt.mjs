@@ -17,25 +17,25 @@ const OUTPUT = join(ROOT, 'public', 'llms.txt');
 const BASE_URL = 'https://labraybalmaceda.cl';
 
 const SERVICES = [
+    // Familia queda fuera por ahora: ni su página ni sus artículos (decisión del 29-12-2026).
     ['Litigios Civiles y Comerciales', '/abogado-civil-puerto-montt', 'Contratos, cobros, herencias, posesión efectiva, partición, precario e indemnización de perjuicios.'],
-    ['Derecho Inmobiliario y Construcción', '/abogado-inmobiliario-puerto-montt', 'Compraventas y promesas, estudio de títulos, arriendos comerciales, contratos de construcción, normativa urbanística y permisos, y litigios por incumplimiento o por defectos de construcción.'],
-    ['Derecho Administrativo y Regulatorio', '/abogado-administrativo-puerto-montt', 'Defensa ante denuncias por la Ley de Pesca y Acuicultura y de la Dirección General de Aguas, contencioso administrativo y representación de agentes de mercados regulados.'],
-    ['Derecho Laboral para Empresas', '/abogado-laboral-puerto-montt', 'Cumplimiento laboral de la empresa, contratos de trabajo y reglamento interno, jornada de trabajo, Ley Karin, término de la relación laboral y defensa ante la Inspección del Trabajo y en juicios laborales.'],
-    ['Arrendamientos', '/abogado-arriendo-puerto-montt', 'Terminación de contrato por no pago, lanzamiento, cobro de rentas y defensa del arrendatario.'],
-    ['Derecho de Familia', '/abogado-familia-puerto-montt', 'Divorcio, pensión de alimentos y su cobro, cuidado personal y compensación económica.'],
-    ['Derecho Concursal', '/abogado-insolvencia-puerto-montt', 'Reorganización y liquidación de empresas (Ley N° 20.720), procedimientos simplificados para micro y pequeñas empresas, representación de acreedores y defensa en juicios ejecutivos.'],
     ['Derecho Corporativo', '/abogado-corporativo-puerto-montt', 'Constitución y modificación de sociedades, pactos de accionistas, contratos comerciales, compraventa de empresas y conflictos entre socios.'],
+    ['Derecho Inmobiliario y Construcción', '/abogado-inmobiliario-puerto-montt', 'Compraventas y promesas, estudio de títulos, arriendos comerciales, contratos de construcción, normativa urbanística y permisos, y litigios por incumplimiento o por defectos de construcción.'],
+    ['Derecho Concursal', '/abogado-insolvencia-puerto-montt', 'Reorganización y liquidación de empresas (Ley N° 20.720), procedimientos simplificados para micro y pequeñas empresas, representación de acreedores y defensa en juicios ejecutivos.'],
+    ['Derecho Laboral para Empresas', '/abogado-laboral-puerto-montt', 'Cumplimiento laboral de la empresa, contratos de trabajo y reglamento interno, jornada de trabajo, Ley Karin, término de la relación laboral y defensa ante la Inspección del Trabajo y en juicios laborales.'],
+    ['Arriendos', '/abogado-arriendo-puerto-montt', 'Terminación de contrato por no pago, lanzamiento, cobro de rentas y redacción de contratos, para propietarios.'],
+    ['Derecho Administrativo y Regulatorio', '/abogado-administrativo-puerto-montt', 'Defensa ante denuncias por la Ley de Pesca y Acuicultura y de la Dirección General de Aguas, contencioso administrativo y representación de agentes de mercados regulados.'],
 ];
 
 // Versión en inglés (portada y 4 páginas de empresa). El blog está solo en español.
 // shortcut: lista copiada a mano de PAGE_PAIRS (components/i18n.ts) y de content/en/services.ts; si cambia una página en inglés, actualizar aquí también.
 const SERVICES_EN = [
     ['Home (English)', '/en', 'Legal counsel for companies and individuals in southern Chile.'],
-    ['Corporate Law', '/en/corporate-law', 'Incorporation and amendment of companies, shareholder agreements, commercial contracts and purchase and sale of companies.'],
     ['Civil and Commercial Litigation', '/en/litigation', 'Enforcement proceedings, inheritances and probate, precario actions and damages claims.'],
+    ['Corporate Law', '/en/corporate-law', 'Incorporation and amendment of companies, shareholder agreements, commercial contracts and purchase and sale of companies.'],
     ['Real Estate and Construction', '/en/real-estate-and-construction', 'Sales and promissory agreements, title review, commercial leases, building contracts, urban planning permits and construction litigation.'],
-    ['Labor Law for Companies', '/en/labor-law', 'Employment contracts, internal regulations, Ley Karin, subcontracting, terminations, labor inspections and defense of employers in labor lawsuits.'],
     ['Insolvency Law', '/en/insolvency', 'Reorganization and liquidation of companies under Ley N° 20.720, simplified procedures for micro and small companies and representation of creditors.'],
+    ['Labor Law for Companies', '/en/labor-law', 'Employment contracts, internal regulations, Ley Karin, subcontracting, terminations, labor inspections and defense of employers in labor lawsuits.'],
 ];
 
 const match = (source, pattern) => {
@@ -59,6 +59,7 @@ const readPosts = () => {
 
         if (/\bdraft:\s*true/.test(source)) continue;
         if (/\bnoindex:\s*true/.test(source)) continue;
+        if (/\bservice:\s*'familia'/.test(source)) continue;
 
         const slug = match(source, /slug:\s*'([^']+)'/);
         const title = match(source, /\n\s+title:\s*'([^']+)'/);
@@ -95,7 +96,7 @@ const postLines = posts
 
 const content = `# Labra & Balmaceda Abogados
 
-> Estudio jurídico chileno con base en Puerto Varas. Atiende con cita previa en Puerto Varas y Puerto Montt, y de forma online en todo Chile. Áreas: Derecho Corporativo, Litigios Civiles y Comerciales, Derecho Concursal, Derecho Inmobiliario y Construcción, Derecho Laboral para Empresas, Arrendamientos y Derecho de Familia. Fundado por el abogado Renato Labra.
+> Estudio jurídico chileno con base en Puerto Varas. Atiende con cita previa en Puerto Varas y Puerto Montt, y de forma online en todo Chile. Áreas: Litigios Civiles y Comerciales, Derecho Corporativo, Derecho Inmobiliario y Construcción, Derecho Concursal, Derecho Laboral para Empresas, Arriendos y Derecho Administrativo y Regulatorio. Fundado por el abogado Renato Labra.
 
 Contacto: +56 9 7764 6224 (teléfono y WhatsApp) | contacto@labraybalmaceda.cl
 Horario: lunes a viernes, de 09:00 a 19:00 (hora de Chile).

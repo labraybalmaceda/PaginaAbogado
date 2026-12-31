@@ -3,7 +3,6 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import PracticeAreas from './components/PracticeAreas';
 import Testimonials from './components/Testimonials';
-import WhyChooseUs from './components/WhyChooseUs';
 import ConsultationForm from './components/ConsultationForm';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -256,7 +255,7 @@ const App: React.FC = () => {
             {pantallaIntro}
             <Seo
                 title="Abogados en Puerto Varas y Puerto Montt | Labra & Balmaceda"
-                description="¿Buscas abogados en Puerto Varas? Labra & Balmaceda: Derecho Civil, Familia, Arriendos y Derecho Concursal. Atendemos también en Puerto Montt y Llanquihue."
+                description="Abogados en Puerto Varas y Puerto Montt: derecho civil, corporativo, concursal, inmobiliario y construcción, laboral y arriendos, para empresas y personas."
                 path="/"
                 jsonLd={WEBPAGE_HOME}
             />
@@ -265,7 +264,6 @@ const App: React.FC = () => {
                 <Hero />
                 <PracticeAreas />
                 <Testimonials />
-                <WhyChooseUs />
                 <ConsultationForm />
             </main>
             <Footer />

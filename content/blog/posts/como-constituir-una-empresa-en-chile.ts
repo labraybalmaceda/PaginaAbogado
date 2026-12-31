@@ -31,10 +31,10 @@ const post: Post = {
         {
             type: 'list',
             items: [
-                'Sociedad por acciones (SpA): la regulan los artículos 424 y siguientes del Código de Comercio. Puede crearla una sola persona, su capital se divide en acciones y su estatuto admite los pactos que los accionistas fijen libremente, salvo lo que la ley dispone. Es la forma más flexible para sumar socios o inversionistas.',
-                'Sociedad de responsabilidad limitada: la regula la Ley 3.918 y admite hasta cincuenta socios. Cada cambio de socio exige escritura pública y el acuerdo de todos, por lo que la propiedad es poco móvil.',
-                'Empresa individual de responsabilidad limitada (EIRL): la regula la Ley 19.857. Tiene un solo titular, que debe ser persona natural, y un giro determinado.',
-                'Sociedad anónima cerrada: la regula la Ley 18.046. Tiene directorio, juntas de accionistas y formalidades que las demás formas no exigen. Se justifica cuando hay muchos accionistas o cuando la actividad está reservada por ley a las sociedades anónimas.',
+                'Sociedad por acciones (SpA): la regulan los artículos 424 y siguientes del [Código de Comercio](https://www.bcn.cl/leychile/navegar?idNorma=1974). Puede crearla una sola persona, su capital se divide en acciones y su estatuto admite los pactos que los accionistas fijen libremente, salvo lo que la ley dispone. Es la forma más flexible para sumar socios o inversionistas.',
+                'Sociedad de responsabilidad limitada: la regula la [Ley 3.918](https://www.bcn.cl/leychile/navegar?idNorma=24349) y admite hasta cincuenta socios. Cada cambio de socio exige escritura pública y el acuerdo de todos, por lo que la propiedad es poco móvil.',
+                'Empresa individual de responsabilidad limitada (EIRL): la regula la [Ley 19.857](https://www.bcn.cl/leychile/navegar?idNorma=207588). Tiene un solo titular, que debe ser persona natural, y un giro determinado.',
+                'Sociedad anónima cerrada: la regula la [Ley 18.046](https://www.bcn.cl/leychile/navegar?idNorma=29473). Tiene directorio, juntas de accionistas y formalidades que las demás formas no exigen. Se justifica cuando hay muchos accionistas o cuando la actividad está reservada por ley a las sociedades anónimas.',
             ],
         },
         {
@@ -58,7 +58,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'La protección tiene otro límite. El dueño que firma como aval o fiador de un crédito de la empresa responde con sus bienes personales por esa deuda, porque asume una obligación propia que garantiza la ajena (art. 2335 del Código Civil).',
+            text: 'La protección tiene otro límite. El dueño que firma como aval o fiador de un crédito de la empresa responde con sus bienes personales por esa deuda, porque asume una obligación propia que garantiza la ajena (art. 2335 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)).',
         },
         {
             type: 'p',
@@ -89,7 +89,7 @@ const post: Post = {
         { type: 'h2', text: '5. Después de constituir: inicio de actividades y patente municipal' },
         {
             type: 'p',
-            text: 'Con la sociedad inscrita y con RUT, corresponde declarar el inicio de actividades ante el Servicio de Impuestos Internos dentro de los dos meses siguientes a aquel en que comiencen las actividades (art. 68 del Código Tributario). Las municipalidades y los órganos del Estado que otorgan autorizaciones para desarrollar una actividad económica deben exigir que ese trámite esté hecho.',
+            text: 'Con la sociedad inscrita y con RUT, corresponde declarar el inicio de actividades ante el Servicio de Impuestos Internos dentro de los dos meses siguientes a aquel en que comiencen las actividades (art. 68 del [Código Tributario](https://www.bcn.cl/leychile/navegar?idNorma=6374)). Las municipalidades y los órganos del Estado que otorgan autorizaciones para desarrollar una actividad económica deben exigir que ese trámite esté hecho.',
         },
         {
             type: 'p',

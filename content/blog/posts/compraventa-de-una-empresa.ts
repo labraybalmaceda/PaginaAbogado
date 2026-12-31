@@ -73,7 +73,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'La segunda es previsional. Quien adquiere un establecimiento comercial o industrial donde trabajan empleados del vendedor responde solidariamente de las cotizaciones que este adeude. Esa responsabilidad no existe si en el contrato se inserta el certificado que acredita que el vendedor pagó las cotizaciones (art. 19 de la Ley 17.322).',
+            text: 'La segunda es previsional. Quien adquiere un establecimiento comercial o industrial donde trabajan empleados del vendedor responde solidariamente de las cotizaciones que este adeude. Esa responsabilidad no existe si en el contrato se inserta el certificado que acredita que el vendedor pagó las cotizaciones (art. 19 de la [Ley 17.322](https://www.bcn.cl/leychile/navegar?idNorma=28919)).',
         },
         {
             type: 'p',
@@ -135,7 +135,7 @@ const post: Post = {
         {
             type: 'list',
             items: [
-                'Sociedad acogida a Empresa en un Día: la venta de acciones o la cesión de derechos se hace con un formulario electrónico del Registro de Empresas y Sociedades, sin escritura pública. El formulario inscrito se entiende informado al Servicio de Impuestos Internos (arts. 13, 13 bis y 14 de la Ley 20.659).',
+                'Sociedad acogida a Empresa en un Día: la venta de acciones o la cesión de derechos se hace con un formulario electrónico del Registro de Empresas y Sociedades, sin escritura pública. El formulario inscrito se entiende informado al Servicio de Impuestos Internos (arts. 13, 13 bis y 14 de la [Ley 20.659](https://www.bcn.cl/leychile/navegar?idNorma=1048718)).',
                 'SpA del régimen general: el traspaso se documenta en un contrato y se anota en el [registro de accionistas](https://www.bcn.cl/leychile/navegar?idNorma=1974) que lleva la sociedad.',
                 'Limitada del régimen general: escritura pública de cesión, cuyo extracto se inscribe en el Registro de Comercio y se publica en el Diario Oficial dentro de 60 días.',
             ],
@@ -175,7 +175,7 @@ const post: Post = {
         },
         {
             question: '¿Qué ocurre con los trabajadores cuando se vende una empresa?',
-            answer: 'Conservan sus contratos. Los cambios en el dominio, posesión o mera tenencia de la empresa no alteran los derechos y obligaciones de los contratos individuales ni de los instrumentos colectivos, que siguen vigentes con el nuevo empleador (art. 4 del Código del Trabajo). La venta, por tanto, no interrumpe la antigüedad de los trabajadores.',
+            answer: 'Conservan sus contratos. Los cambios en el dominio, posesión o mera tenencia de la empresa no alteran los derechos y obligaciones de los contratos individuales ni de los instrumentos colectivos, que siguen vigentes con el nuevo empleador (art. 4 del [Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436)). La venta, por tanto, no interrumpe la antigüedad de los trabajadores.',
         },
         {
             question: '¿Debe avisarse al SII la venta de acciones o derechos de una sociedad?',

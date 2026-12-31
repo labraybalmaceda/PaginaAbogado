@@ -11,7 +11,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'Un testamento es el acto solemne con que una persona decide qué pasa con sus bienes después de su muerte, y puede cambiarlo mientras viva (art. 999 del Código Civil). El abierto se otorga ante notario y tres testigos, o ante cinco testigos (art. 1014). Si hay hijos, cónyuge o ascendientes, solo una cuarta parte de los bienes se puede dejar libremente (art. 1184).',
+            text: 'Un testamento es el acto solemne con que una persona decide qué pasa con sus bienes después de su muerte, y puede cambiarlo mientras viva (art. 999 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)). El abierto se otorga ante notario y tres testigos, o ante cinco testigos (art. 1014). Si hay hijos, cónyuge o ascendientes, solo una cuarta parte de los bienes se puede dejar libremente (art. 1184).',
         },
         {
             type: 'p',
@@ -31,7 +31,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Cuando el difunto tiene hijos y cónyuge, el cónyuge recibe por regla general el doble de lo que corresponde a cada hijo por legítima (la parte de la herencia que la ley reserva a ciertos familiares); si hay un solo hijo, recibe lo mismo que él. Su porción no baja de la cuarta parte de la herencia o, según el caso, de la cuarta parte de la mitad legitimaria (art. 988). Si no hay descendientes pero sí cónyuge y ascendientes, la herencia se divide en tres partes: dos para el cónyuge y una para los ascendientes (art. 989). El conviviente civil concurre en la sucesión igual que un cónyuge (art. 16 de la Ley 20.830).',
+            text: 'Cuando el difunto tiene hijos y cónyuge, el cónyuge recibe por regla general el doble de lo que corresponde a cada hijo por legítima (la parte de la herencia que la ley reserva a ciertos familiares); si hay un solo hijo, recibe lo mismo que él. Su porción no baja de la cuarta parte de la herencia o, según el caso, de la cuarta parte de la mitad legitimaria (art. 988). Si no hay descendientes pero sí cónyuge y ascendientes, la herencia se divide en tres partes: dos para el cónyuge y una para los ascendientes (art. 989). El conviviente civil concurre en la sucesión igual que un cónyuge (art. 16 de la [Ley 20.830](https://www.bcn.cl/leychile/navegar?idNorma=1075210)).',
         },
         {
             type: 'p',
@@ -157,7 +157,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Los testamentos otorgados ante notario, abiertos o cerrados, y los protocolizados, deben figurar en el Registro Nacional de Testamentos del Servicio de Registro Civil e Identificación. El registro informa la fecha, el nombre y RUN del testador y la clase de testamento (art. 14 de la Ley 19.903).',
+            text: 'Los testamentos otorgados ante notario, abiertos o cerrados, y los protocolizados, deben figurar en el Registro Nacional de Testamentos del Servicio de Registro Civil e Identificación. El registro informa la fecha, el nombre y RUN del testador y la clase de testamento (art. 14 de la [Ley 19.903](https://www.bcn.cl/leychile/navegar?idNorma=215613)).',
         },
         {
             type: 'p',

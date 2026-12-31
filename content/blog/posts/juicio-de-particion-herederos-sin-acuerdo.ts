@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'Cuando los herederos no se ponen de acuerdo, cualquiera de ellos puede pedir la partición, porque nadie está obligado a permanecer en la indivisión (art. 1317 del Código Civil). Si no la hacen por sí mismos, la resuelve un juez partidor, que debe ser abogado. Antes corresponde inscribir la posesión efectiva, sin la cual no se puede disponer de los inmuebles.',
+            text: 'Cuando los herederos no se ponen de acuerdo, cualquiera de ellos puede pedir la partición, porque nadie está obligado a permanecer en la indivisión (art. 1317 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)). Si no la hacen por sí mismos, la resuelve un juez partidor, que debe ser abogado. Antes corresponde inscribir la posesión efectiva, sin la cual no se puede disponer de los inmuebles.',
         },
         {
             type: 'p',
@@ -21,7 +21,7 @@ const post: Post = {
         { type: 'h2', text: '1. Posesión efectiva: el trámite previo a la disposición de inmuebles' },
         {
             type: 'p',
-            text: 'Antes de repartir corresponde inscribir la [posesión efectiva](/blog/posesion-efectiva-herencia), que reconoce quiénes son los herederos. La sucesión intestada abierta en Chile se tramita ante el Servicio de Registro Civil e Identificación; la que tiene testamento o se abrió en el extranjero, ante el juez de letras (art. 1 de la Ley 19.903).',
+            text: 'Antes de repartir corresponde inscribir la [posesión efectiva](/blog/posesion-efectiva-herencia), que reconoce quiénes son los herederos. La sucesión intestada abierta en Chile se tramita ante el Servicio de Registro Civil e Identificación; la que tiene testamento o se abrió en el extranjero, ante el juez de letras (art. 1 de la [Ley 19.903](https://www.bcn.cl/leychile/navegar?idNorma=215613)).',
         },
         {
             type: 'p',
@@ -41,11 +41,11 @@ const post: Post = {
         { type: 'h2', text: '3. El juez partidor: quién es y cómo se designa' },
         {
             type: 'p',
-            text: 'La partición es materia de arbitraje forzoso: si los herederos no la hacen por sí mismos, la resuelve un árbitro llamado juez partidor (art. 227 N° 2 del Código Orgánico de Tribunales).',
+            text: 'La partición es materia de arbitraje forzoso: si los herederos no la hacen por sí mismos, la resuelve un árbitro llamado juez partidor (art. 227 N° 2 del [Código Orgánico de Tribunales](https://www.bcn.cl/leychile/navegar?idNorma=25563)).',
         },
         {
             type: 'p',
-            text: 'La persona fallecida puede haberlo designado por testamento. A falta de designación, los herederos lo nombran de común acuerdo. Si no concuerdan, cualquiera de ellos puede pedir al tribunal que cite a los interesados para que el juez haga el nombramiento (arts. 1324 y 1325 del Código Civil y art. 646 del Código de Procedimiento Civil).',
+            text: 'La persona fallecida puede haberlo designado por testamento. A falta de designación, los herederos lo nombran de común acuerdo. Si no concuerdan, cualquiera de ellos puede pedir al tribunal que cite a los interesados para que el juez haga el nombramiento (arts. 1324 y 1325 del Código Civil y art. 646 del [Código de Procedimiento Civil](https://www.bcn.cl/leychile/navegar?idNorma=22740)).',
         },
         { type: 'h2', text: '4. El inmueble: licitación, adjudicación y venta de la cuota' },
         {

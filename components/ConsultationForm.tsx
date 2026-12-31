@@ -20,7 +20,6 @@ type FormData = {
     telefono: string;
     area: string;
     descripcion: string;
-    consentimiento: boolean;
 };
 
 // Helper function to encode form data for Netlify
@@ -33,23 +32,24 @@ const encode = (data: { [key: string]: any }) => {
 const STEP_FIELDS = [
     ['area'],
     ['descripcion'],
-    ['nombre', 'email', 'telefono', 'consentimiento'],
+    ['nombre', 'email', 'telefono'],
 ] as const;
 
 // Valores fijos (son los que llegan a Netlify); la etiqueta cambia según el idioma.
 const areaOptions = [
-    { value: "Corporativo", es: "Corporativo", en: "Corporate" },
     { value: "Civil", es: "Litigios civiles", en: "Litigation" },
-    { value: "Insolvencia", es: "Derecho Concursal", en: "Insolvency" },
+    { value: "Corporativo", es: "Corporativo", en: "Corporate" },
     { value: "Inmobiliario", es: "Inmobiliario y Construcción", en: "Real estate & construction" },
-    { value: "Administrativo", es: "Administrativo y Regulatorio", en: "Administrative & regulatory" },
+    { value: "Insolvencia", es: "Derecho Concursal", en: "Insolvency" },
     { value: "Laboral", es: "Derecho Laboral", en: "Employment law" },
-    { value: "Arriendo", es: "Arriendo", en: "Leases" },
+    { value: "Arriendo", es: "Arriendos", en: "Leases" },
+    { value: "Administrativo", es: "Administrativo y Regulatorio", en: "Administrative & regulatory" },
     { value: "Otro", es: "Otro", en: "Other" },
 ];
 
 const TEXTOS = {
     es: {
+        // Nombre de cada paso: no se ve, lo leen los lectores de pantalla.
         pasos: ['La consulta', 'El caso', 'Sus datos'],
         // Nombre visible de cada cuadro, para el aviso "Revise el cuadro…".
         campos: {
@@ -58,7 +58,6 @@ const TEXTOS = {
             nombre: 'Nombre completo',
             email: 'Email',
             telefono: 'Teléfono',
-            consentimiento: 'Política de Privacidad',
         } as { [key: string]: string },
         titulo: 'Conversemos',
         bajada: 'Describa su consulta en tres pasos y nos comunicaremos con usted.',
@@ -71,10 +70,9 @@ const TEXTOS = {
         nombre: 'Nombre completo',
         email: 'Email',
         telefono: 'Teléfono',
-        consentimientoAntes: 'He leído la ',
+        // Aviso junto al botón de envío: enviar equivale a autorizar (reemplaza la casilla desde el 30-12-2026).
+        avisoAntes: 'Al enviar este formulario, usted autoriza el uso de sus datos para responder su consulta, según nuestra ',
         privacidad: 'Política de Privacidad',
-        consentimientoDespues: ' y acepto ser contactado para responder esta consulta.',
-        datos: 'Sus datos se utilizan únicamente para contactarlo.',
         revise: (n: number) => `Revise ${n === 1 ? 'el cuadro' : 'los cuadros'}: `,
         errorEnvio: 'No pudimos enviar su consulta. Revise su conexión e intente de nuevo, o',
         errorWhatsApp: 'escríbanos por WhatsApp',
@@ -94,7 +92,6 @@ const TEXTOS = {
             signos: 'No se permiten los signos < > { } [ ] ` \\',
             enlaces: 'Por seguridad, no incluya enlaces.',
             palabras: (max: number, n: number) => `Máximo ${max} palabras (lleva ${n}).`,
-            consentimiento: 'Debe aceptar los términos.',
         },
     },
     en: {
@@ -105,7 +102,6 @@ const TEXTOS = {
             nombre: 'Full name',
             email: 'Email',
             telefono: 'Phone',
-            consentimiento: 'Privacy Policy',
         } as { [key: string]: string },
         titulo: 'Let’s talk',
         bajada: 'Describe your matter in three steps and we will get in touch with you.',
@@ -118,10 +114,8 @@ const TEXTOS = {
         nombre: 'Full name',
         email: 'Email',
         telefono: 'Phone',
-        consentimientoAntes: 'I have read the ',
+        avisoAntes: 'By sending this form, you authorize the use of your details to respond to your inquiry, under our ',
         privacidad: 'Privacy Policy (in Spanish)',
-        consentimientoDespues: ' and agree to be contacted in response to this inquiry.',
-        datos: 'Your details are used only to contact you.',
         revise: (n: number) => `Please check ${n === 1 ? 'this field' : 'these fields'}: `,
         errorEnvio: 'We could not send your inquiry. Please check your connection and try again, or',
         errorWhatsApp: 'write to us on WhatsApp',
@@ -141,7 +135,6 @@ const TEXTOS = {
             signos: 'The characters < > { } [ ] ` \\ are not allowed',
             enlaces: 'For security reasons, please do not include links.',
             palabras: (max: number, n: number) => `Maximum ${max} words (currently ${n}).`,
-            consentimiento: 'You must accept the terms.',
         },
     },
 };
@@ -193,7 +186,6 @@ const validateField = (name: string, data: FormData, lang: Lang): string | null 
             if (palabras > MAX_PALABRAS) return e.palabras(MAX_PALABRAS, palabras);
             return data.descripcion.length > LIMITES.descripcion ? e.maximo(LIMITES.descripcion) : null;
         }
-        case 'consentimiento': return data.consentimiento ? null : e.consentimiento;
         default: return null;
     }
 };
@@ -218,7 +210,6 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
         telefono: '',
         area,
         descripcion: '',
-        consentimiento: false,
     });
     const [errors, setErrors] = useState<{ [key: string]: string }>({});
     const [status, setStatus] = useState<FormStatus>('idle');
@@ -248,12 +239,8 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
     }, [step]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-        const { name, value, type } = e.target;
-        const checked = (e.target as HTMLInputElement).checked;
-        setFormData(prev => ({
-            ...prev,
-            [name]: type === 'checkbox' ? checked : value,
-        }));
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
         if (errors[name]) setErrors(prev => { const next = { ...prev }; delete next[name]; return next; });
     };
 
@@ -307,7 +294,8 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
             telefono: formData.telefono.replace(/[^+\d\s()-]/g, '').trim(),
             area: formData.area,
             descripcion: limpiar(formData.descripcion, true),
-            consentimiento: formData.consentimiento,
+            // Constancia en Netlify de que la consulta se envió con el aviso de autorización a la vista.
+            consentimiento: true,
         };
 
         setStatus('loading');
@@ -334,6 +322,9 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
 
     return (
         <section id="consulta" className="consulta-fondo relative isolate py-16 sm:py-24 lg:py-28 overflow-hidden text-white">
+            {/* Teléfono: recorte de la misma foto (mismo encuadre y altura en píxeles), con la mitad del peso. */}
+            <picture>
+            <source media="(max-width: 559.98px)" srcSet="/lago-llanquihue-movil.webp" />
             <img
                 src={IMAGENES.llanquihue.src}
                 alt={IMAGENES.llanquihue.alt[lang]}
@@ -343,16 +334,22 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                 decoding="async"
                 className="absolute inset-0 -z-20 w-full h-full object-cover object-[30%_50%] lg:object-[50%_40%]"
             />
+            </picture>
             <div className="container mx-auto px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_34rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_38rem] xl:gap-16">
                 <div className="mb-8 lg:mb-0">
-                    <h2 className="text-4xl sm:text-5xl xl:text-6xl font-bold font-baskerville tracking-tight not-italic">
+                    {/* -ml: la «C» trae un espacio propio a la izquierda; sin esto se ve corrida respecto del párrafo. */}
+                    <h2 className="text-4xl sm:text-5xl xl:text-6xl font-normal font-baskerville tracking-tight not-italic -ml-[0.03em]">
                         {t.titulo}
                     </h2>
                     <p className="mt-4 lg:mt-6 max-w-[26rem] text-base lg:text-lg leading-relaxed">{t.bajada}</p>
+                    <address className="mt-4 lg:mt-6 not-italic text-base lg:text-lg">
+                        <a href="mailto:contacto@labraybalmaceda.cl" className="block w-fit py-1.5 hover:underline underline-offset-4">contacto@labraybalmaceda.cl</a>
+                        <a href="tel:+56977646224" className="block w-fit py-1.5 hover:underline underline-offset-4">+56 9 7764 6224</a>
+                    </address>
                 </div>
 
                 <div className="vidrio-denso rounded-2xl p-5 sm:p-10">
-                    {/* Progreso: una barra por paso, con su nombre. Se puede volver a un paso ya hecho, no saltar adelante. */}
+                    {/* Progreso: una barra por paso. Se puede volver a un paso ya hecho, no saltar adelante. */}
                     <ol className="grid grid-cols-3 gap-3 mb-8" aria-label={t.pasosAria}>
                         {t.pasos.map((label, i) => {
                             const done = i < step;
@@ -365,7 +362,7 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                                         disabled={!done}
                                         aria-current={current ? 'step' : undefined}
                                         aria-label={t.pasoAria(i + 1, label, done)}
-                                        className={`block w-full py-2 text-left ${done ? 'cursor-pointer' : 'cursor-default'}`}
+                                        className={`block w-full py-3 ${done ? 'cursor-pointer' : 'cursor-default'}`}
                                     >
                                         <span className="block h-[3px] bg-white/25 overflow-hidden">
                                             <span
@@ -373,7 +370,6 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                                                 style={{ width: done || current ? '100%' : '0%' }}
                                             />
                                         </span>
-                                        <span className={`block mt-2.5 text-[13px] sm:text-sm ${current ? 'font-semibold text-white' : 'text-white/75'}`}>{label}</span>
                                     </button>
                                 </li>
                             );
@@ -448,16 +444,10 @@ const ConsultationForm: React.FC<ConsultationFormProps> = ({ lang: langProp, are
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start gap-3 pt-1">
-                                        <input type="checkbox" id="consentimiento" name="consentimiento" checked={formData.consentimiento} onChange={handleChange} required className="mt-0.5 w-5 h-5 shrink-0 accent-brand-gold cursor-pointer" />
-                                        <div className="space-y-1">
-                                            <label htmlFor="consentimiento" className="text-sm leading-relaxed text-white cursor-pointer">
-                                                {t.consentimientoAntes}<a href="/privacidad" role="button" onClick={(e) => { e.preventDefault(); window.history.pushState({}, '', '/privacidad'); window.dispatchEvent(new PopStateEvent('popstate')); }} className="underline underline-offset-2 hover:text-white/75 transition-colors">{t.privacidad}</a>{t.consentimientoDespues}{'\u00a0'}<span className="text-white/75">*</span>
-                                            </label>
-                                            <p className="text-[13px] text-white/75">{t.datos}</p>
-                                            {errors.consentimiento && <span className="block text-red-200 text-[13px] font-normal" role="alert">{errors.consentimiento}</span>}
-                                        </div>
-                                    </div>
+                                    {/* En otra pestaña, para no perder lo escrito. */}
+                                    <p className="pt-1 text-sm leading-relaxed text-white">
+                                        {t.avisoAntes}<a href="/privacidad" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white/75 transition-colors">{t.privacidad}</a>.
+                                    </p>
                                 </>
                             )}
                         </div>

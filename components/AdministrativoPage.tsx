@@ -6,8 +6,8 @@ import Seo from './Seo';
 // Materias que pidió Renato: denuncias por la Ley de Pesca y Acuicultura, denuncias de la
 // Dirección General de Aguas, contencioso administrativo y agentes de mercados regulados.
 // Verificado en mentat-local (texto BCN): Código de Aguas (multas de la DGA y autodenuncia)
-// y Ley 19.880 (recursos de reposición y jerárquico). La Ley de Pesca y la normativa de la
-// CMF NO están en la base local: por eso el texto sobre ellas no afirma plazos, sanciones
+// y Ley 19.880 (recursos de reposición y jerárquico). La Ley de Pesca está en la base local desde el
+// 29-12-2026; la normativa de la CMF, solo en parte. El texto sobre ellas no afirma plazos, sanciones
 // ni procedimientos concretos. No se afirma experiencia ni resultados.
 // Decisión de Renato (20-11-2026): no se citan artículos en las páginas de servicio.
 
@@ -15,6 +15,10 @@ const PATH = '/abogado-administrativo-puerto-montt';
 const URL = `https://labraybalmaceda.cl${PATH}`;
 const TITLE = 'Abogado Administrativo y Regulatorio en Puerto Montt';
 const DESCRIPTION = 'Derecho administrativo y regulatorio en Puerto Montt y Puerto Varas: denuncias por la Ley de Pesca y Acuicultura, procedimientos de la Dirección General de Aguas, contencioso administrativo y mercados regulados.';
+
+// Textos oficiales en bcn.cl: el enlace va en la palabra, sin citar artículos.
+const LEY_PESCA = 'https://www.bcn.cl/leychile/navegar?idNorma=13315';
+const linkClass = 'text-[#8A6707] font-semibold underline underline-offset-2 hover:text-brand-black transition';
 
 const AdministrativoPage: React.FC = () => {
 
@@ -74,7 +78,7 @@ const AdministrativoPage: React.FC = () => {
                 <h2 className="titulo-seccion">Materias que cubrimos</h2>
                 <div className="materias text-[15px] sm:text-base leading-[1.8] text-gray-700">
                     <p>
-                        <strong>Pesca y acuicultura.</strong> Defensa de empresas del sector ante denuncias y procedimientos sancionatorios por infracciones a la Ley General de Pesca y Acuicultura: análisis de los cargos, descargos, prueba y reclamaciones posteriores.
+                        <strong>Pesca y acuicultura.</strong> Defensa de empresas del sector ante denuncias y procedimientos sancionatorios por infracciones a la <a href={LEY_PESCA} target="_blank" rel="noopener noreferrer" className={linkClass}>Ley General de Pesca y Acuicultura</a>: análisis de los cargos, descargos, prueba y reclamaciones posteriores.
                     </p>
                     <p>
                         <strong>Aguas.</strong> Defensa de titulares de derechos de agua, empresas y particulares ante denuncias y procedimientos de la Dirección General de Aguas, por ejemplo por obras ejecutadas sin autorización o por incumplimiento de obligaciones de información, y en la impugnación de las multas y medidas que se apliquen.

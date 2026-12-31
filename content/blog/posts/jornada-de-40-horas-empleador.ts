@@ -12,7 +12,7 @@ const post: Post = {
     blocks: [
         {
             type: 'summary',
-            text: 'La jornada ordinaria máxima baja por etapas hasta 40 horas semanales en abril de 2028 (art. 22 del Código del Trabajo; Ley 21.561). Desde el 26 de abril de 2026 rige el tope de 42 horas. La rebaja no puede disminuir las remuneraciones, opera por ley dentro de los contratos y obliga a la empresa a readecuar horarios, turnos y registro de asistencia.',
+            text: 'La jornada ordinaria máxima baja por etapas hasta 40 horas semanales en abril de 2028 (art. 22 del [Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436); [Ley 21.561](https://www.bcn.cl/leychile/navegar?idNorma=1191554)). Desde el 26 de abril de 2026 rige el tope de 42 horas. La rebaja no puede disminuir las remuneraciones, opera por ley dentro de los contratos y obliga a la empresa a readecuar horarios, turnos y registro de asistencia.',
         },
         {
             type: 'p',

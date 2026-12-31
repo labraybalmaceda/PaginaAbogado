@@ -5,8 +5,7 @@ import { langOf, pairOf } from './i18n';
 // deben usar siempre esta forma, nunca www.
 const BASE_URL = 'https://labraybalmaceda.cl';
 
-const DEFAULT_IMAGE =
-    'https://res.cloudinary.com/dt36zhzde/image/upload/w_1200,h_630,c_pad,b_white/v1781805477/LOGO_e4oacu.png';
+const DEFAULT_IMAGE = `${BASE_URL}/compartir-logo.png`;
 
 const DEFAULT_ROBOTS = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 

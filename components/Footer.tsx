@@ -2,25 +2,26 @@ import React, { useEffect, useRef, useState } from 'react';
 import { trackNavClick, trackExternalLink } from '../services/tracking';
 import { currentLang, conIdioma } from './i18n';
 import { isAutomatedAgent } from './automation';
+import { abrirCookies } from './CookieBanner';
 
 // Pie institucional: negro, con logo, áreas, contacto y horario.
 // Sin dirección (el estudio no tiene oficina física) y con las redes todavía ocultas.
 // `track` = nombre de seguimiento de siempre; no cambiar.
 const AREAS_ES = [
-    { path: '/abogado-corporativo-puerto-montt', label: 'Derecho Corporativo', track: 'Footer Area Corporativo' },
     { path: '/abogado-civil-puerto-montt', label: 'Litigios Civiles y Comerciales', track: 'Footer Area Civil' },
-    { path: '/abogado-insolvencia-puerto-montt', label: 'Derecho Concursal', track: 'Footer Area Insolvencia' },
+    { path: '/abogado-corporativo-puerto-montt', label: 'Derecho Corporativo', track: 'Footer Area Corporativo' },
     { path: '/abogado-inmobiliario-puerto-montt', label: 'Inmobiliario y Construcción', track: 'Footer Area Inmobiliario' },
-    { path: '/abogado-administrativo-puerto-montt', label: 'Administrativo y Regulatorio', track: 'Footer Area Administrativo' },
+    { path: '/abogado-insolvencia-puerto-montt', label: 'Derecho Concursal', track: 'Footer Area Insolvencia' },
     { path: '/abogado-laboral-puerto-montt', label: 'Derecho Laboral', track: 'Footer Area Laboral' },
     { path: '/abogado-arriendo-puerto-montt', label: 'Arriendos', track: 'Footer Area Arrendamientos' },
+    { path: '/abogado-administrativo-puerto-montt', label: 'Administrativo y Regulatorio', track: 'Footer Area Administrativo' },
 ];
 
 const AREAS_EN = [
-    { path: '/en/corporate-law', label: 'Corporate Law', track: 'Footer Area Corporativo EN' },
     { path: '/en/litigation', label: 'Civil and Commercial Litigation', track: 'Footer Area Civil EN' },
-    { path: '/en/insolvency', label: 'Insolvency Law', track: 'Footer Area Insolvencia EN' },
+    { path: '/en/corporate-law', label: 'Corporate Law', track: 'Footer Area Corporativo EN' },
     { path: '/en/real-estate-and-construction', label: 'Real Estate and Construction', track: 'Footer Area Inmobiliario EN' },
+    { path: '/en/insolvency', label: 'Insolvency Law', track: 'Footer Area Insolvencia EN' },
     { path: '/en/labor-law', label: 'Labor Law', track: 'Footer Area Laboral EN' },
 ];
 
@@ -36,6 +37,7 @@ const TEXTOS = {
         derechos: 'Todos los derechos reservados.',
         aviso: 'La información de este sitio es referencial y no constituye asesoría legal.',
         privacidad: 'Política de Privacidad',
+        cookies: 'Configurar cookies',
     },
     en: {
         contacto: 'Contact',
@@ -48,6 +50,7 @@ const TEXTOS = {
         derechos: 'All rights reserved.',
         aviso: 'The information on this site is for reference only and does not constitute legal advice.',
         privacidad: 'Privacy Policy (in Spanish)',
+        cookies: 'Cookie settings',
     },
 } as const;
 
@@ -88,7 +91,7 @@ const Footer: React.FC = () => {
         window.scrollTo(0, 0);
     };
 
-    const tituloColumna = 'text-[11px] font-bold mb-5 text-white uppercase tracking-[0.25em]';
+    const tituloColumna = 'text-[15px] font-normal mb-5 text-white';
 
     return (
         <footer
@@ -102,7 +105,7 @@ const Footer: React.FC = () => {
                     <div className="pie-item pie-logo flex flex-col">
                         <div className="flex items-center gap-4 mb-6">
                             <img
-                                src="https://res.cloudinary.com/dt36zhzde/image/upload/f_auto,q_auto,h_96/lb_monogram_white2_omlw6a"
+                                src="/logo-blanco.webp"
                                 alt="Logo LABRA & BALMACEDA Monogram"
                                 className="h-12 w-auto"
                                 width={87}
@@ -182,11 +185,13 @@ const Footer: React.FC = () => {
                 </div>
 
                 <div className="pie-item pie-legal pt-10 border-t border-white/10 text-center space-y-4">
-                    <p className="text-[10px] sm:text-xs text-gray-500 leading-relaxed max-w-2xl mx-auto uppercase tracking-wider font-medium">
-                        © 2026 <span className="font-baskerville">Labra & Balmaceda ABOGADOS</span>. {t.derechos}
+                    <p className="text-[13px] text-gray-400 leading-relaxed max-w-2xl mx-auto">
+                        © {new Date().getFullYear()} <span className="font-baskerville">Labra & Balmaceda Abogados</span>. {t.derechos}
                     </p>
-                    <p className="text-[10px] text-gray-500 italic">
-                        {t.aviso} | <a href="/privacidad" onClick={(e) => { e.preventDefault(); handleNavigate('/privacidad'); }} className="hover:text-brand-gold underline transition">{t.privacidad}</a>
+                    <p className="text-[13px] text-gray-400 leading-relaxed">{t.aviso}</p>
+                    <p className="flex flex-wrap justify-center gap-x-6 text-[13px] text-gray-400">
+                        <a href="/privacidad" onClick={(e) => { e.preventDefault(); handleNavigate('/privacidad'); }} className="py-1.5 hover:text-brand-gold underline underline-offset-2 transition">{t.privacidad}</a>
+                        <button type="button" onClick={abrirCookies} className="py-1.5 hover:text-brand-gold underline underline-offset-2 transition cursor-pointer">{t.cookies}</button>
                     </p>
                 </div>
             </div>

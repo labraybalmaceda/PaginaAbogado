@@ -49,7 +49,7 @@ const post: Post = {
             items: [
                 'Retirar fondos de la empresa para resguardarlos: en la limitada, esa sola extracción permite a los demás socios exigir el reintegro (art. 404 N° 1 del Código de Comercio).',
                 'Cambiar claves, cerraduras o firmas para dejar fuera al otro socio: no resuelve el fondo y entrega a la contraparte un reclamo propio.',
-                'Dejar de participar sin renunciar formalmente: quien se retira de hecho queda sujeto a las reglas de la renuncia (art. 2113 del Código Civil).',
+                'Dejar de participar sin renunciar formalmente: quien se retira de hecho queda sujeto a las reglas de la renuncia (art. 2113 del [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986)).',
             ],
         },
         { type: 'h2', text: '2. Cuando el socio que administra no rinde cuentas' },
@@ -59,7 +59,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'El paso siguiente es demandar la rendición de cuentas ante el árbitro o el tribunal que corresponda. Mientras dura el juicio, puede pedirse un interventor que lleve cuenta de las entradas y gastos, para que los fondos queden bajo control (art. 293 N° 3 del Código de Procedimiento Civil).',
+            text: 'El paso siguiente es demandar la rendición de cuentas ante el árbitro o el tribunal que corresponda. Mientras dura el juicio, puede pedirse un interventor que lleve cuenta de las entradas y gastos, para que los fondos queden bajo control (art. 293 N° 3 del [Código de Procedimiento Civil](https://www.bcn.cl/leychile/navegar?idNorma=22740)).',
         },
         { type: 'h2', text: '3. Salir de la sociedad: venta, cesión o renuncia' },
         {
@@ -109,7 +109,7 @@ const post: Post = {
         },
         {
             type: 'p',
-            text: 'Si el estatuto de la SpA no regula el arbitraje, resuelve un solo árbitro, en única instancia, nombrado por el tribunal del domicilio social. En la limitada depende de la escritura. Si no se pronunció sobre árbitros, las diferencias entre socios se someten igualmente a arbitraje (art. 415 del Código de Comercio, aplicable por el art. 4 de la Ley 3.918). Si dispuso que no se sometan a árbitros, conoce la justicia ordinaria.',
+            text: 'Si el estatuto de la SpA no regula el arbitraje, resuelve un solo árbitro, en única instancia, nombrado por el tribunal del domicilio social. En la limitada depende de la escritura. Si no se pronunció sobre árbitros, las diferencias entre socios se someten igualmente a arbitraje (art. 415 del Código de Comercio, aplicable por el art. 4 de la [Ley 3.918](https://www.bcn.cl/leychile/navegar?idNorma=24349)). Si dispuso que no se sometan a árbitros, conoce la justicia ordinaria.',
         },
         {
             type: 'p',
@@ -163,7 +163,7 @@ const post: Post = {
         },
         {
             question: '¿Cuánto demora resolver un conflicto entre socios?',
-            answer: 'Depende de si los socios negocian o litigan. Una salida negociada solo requiere la voluntad de las partes. En un arbitraje, si no se fijó plazo, el árbitro tiene dos años desde que acepta el cargo para cumplir su encargo (art. 235 del Código Orgánico de Tribunales). En la SpA, salvo que el estatuto diga otra cosa, resuelve en única instancia, sin apelación (art. 441 del Código de Comercio).',
+            answer: 'Depende de si los socios negocian o litigan. Una salida negociada solo requiere la voluntad de las partes. En un arbitraje, si no se fijó plazo, el árbitro tiene dos años desde que acepta el cargo para cumplir su encargo (art. 235 del [Código Orgánico de Tribunales](https://www.bcn.cl/leychile/navegar?idNorma=25563)). En la SpA, salvo que el estatuto diga otra cosa, resuelve en única instancia, sin apelación (art. 441 del Código de Comercio).',
         },
     ],
 };

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { trackCTAClick, trackNavClick } from '../services/tracking';
-import { indexablePosts } from '../content/blog';
-import { currentLang, homeOf, switchTarget, conIdioma, normalizePath, type Lang } from './i18n';
+import { listedPosts } from '../content/blog';
+import { currentLang, homeOf, switchTarget, conIdioma, type Lang } from './i18n';
 
 // Barra superior con menú de tarjetas desplegables. Hecha a mano, sin librerías.
 // Sigue recta, de ancho completo y con el logo a la izquierda (decisión del 10-11).
@@ -20,31 +20,31 @@ const VIDRIO_OPACO: React.CSSProperties = { backgroundColor: 'rgb(17 17 17 / 0.8
 
 // `track` = nombre de seguimiento de siempre; no cambiar.
 const AREAS_ES = [
-    { path: '/abogado-corporativo-puerto-montt', label: 'Derecho Corporativo', track: 'Corporativo' },
     { path: '/abogado-civil-puerto-montt', label: 'Litigios Civiles y Comerciales', track: 'Civil' },
-    { path: '/abogado-insolvencia-puerto-montt', label: 'Derecho Concursal', track: 'Insolvencia' },
+    { path: '/abogado-corporativo-puerto-montt', label: 'Derecho Corporativo', track: 'Corporativo' },
     { path: '/abogado-inmobiliario-puerto-montt', label: 'Inmobiliario y Construcción', track: 'Inmobiliario' },
-    { path: '/abogado-administrativo-puerto-montt', label: 'Administrativo y Regulatorio', track: 'Administrativo' },
+    { path: '/abogado-insolvencia-puerto-montt', label: 'Derecho Concursal', track: 'Insolvencia' },
     { path: '/abogado-laboral-puerto-montt', label: 'Derecho Laboral', track: 'Laboral' },
     { path: '/abogado-arriendo-puerto-montt', label: 'Arriendos', track: 'Arriendos' },
+    { path: '/abogado-administrativo-puerto-montt', label: 'Administrativo y Regulatorio', track: 'Administrativo' },
 ];
 
 const AREAS_EN = [
-    { path: '/en/corporate-law', label: 'Corporate Law', track: 'Corporativo EN' },
     { path: '/en/litigation', label: 'Civil and Commercial Litigation', track: 'Civil EN' },
-    { path: '/en/insolvency', label: 'Insolvency Law', track: 'Insolvencia EN' },
+    { path: '/en/corporate-law', label: 'Corporate Law', track: 'Corporativo EN' },
     { path: '/en/real-estate-and-construction', label: 'Real Estate and Construction', track: 'Inmobiliario EN' },
+    { path: '/en/insolvency', label: 'Insolvency Law', track: 'Insolvencia EN' },
     { path: '/en/labor-law', label: 'Labor Law', track: 'Laboral EN' },
 ];
 
 const TEXTOS = {
     es: {
-        cta: 'Agendar Consulta',
         menu: 'Menú',
         cerrar: 'Cerrar',
         abrir: 'Abrir menú',
         cerrarMenu: 'Cerrar menú',
         areas: 'Áreas de práctica',
+        publicaciones: 'Publicaciones',
         articulos: 'Artículos destacados',
         verTodos: 'Ver todas las publicaciones',
         contacto: 'Contacto',
@@ -54,12 +54,12 @@ const TEXTOS = {
         idioma: 'Idioma',
     },
     en: {
-        cta: 'Book a Consultation',
         menu: 'Menu',
         cerrar: 'Close',
         abrir: 'Open menu',
         cerrarMenu: 'Close menu',
         areas: 'Practice areas',
+        publicaciones: 'Publications',
         articulos: 'Publications (in Spanish)',
         verTodos: 'See all publications',
         contacto: 'Contact',
@@ -70,13 +70,20 @@ const TEXTOS = {
     },
 } as const;
 
-// Los 3 artículos más recientes, sin Familia (misma regla que la franja de la portada).
-const ARTICULOS = indexablePosts.filter((p) => p.service !== 'familia').slice(0, 3);
+// Primero el más reciente (sin Familia) y después dos fijos, elegidos por Renato el 29-12-2026.
+// Si el más reciente es uno de los fijos, no se repite: el lugar lo toma el siguiente más reciente.
+const FIJOS = ['incumplimiento-de-contrato', 'conflictos-entre-socios'];
+const ARTICULOS = [
+    ...listedPosts.filter((p) => !FIJOS.includes(p.slug)).slice(0, 1),
+    ...FIJOS.flatMap((slug) => listedPosts.find((p) => p.slug === slug) ?? []),
+];
 const tituloCorto = (title: string) => title.split(':')[0].trim();
 
 const esMovil = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
 
 const UMBRAL_SCROLL = 40;
+
+const ENLACE_BARRA = 'px-2 py-2 whitespace-nowrap text-white underline-offset-8 decoration-1 hover:underline aria-expanded:underline cursor-pointer';
 
 interface HeaderProps {
     /** "overlay": transparente sobre la foto del hero. "solid": vidrio desde el inicio. */
@@ -86,15 +93,12 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > UMBRAL_SCROLL);
+    // Lista de áreas de la barra (desde 1024 px). El menú de tarjetas es aparte: al abrir uno se cierra el otro.
+    const [areasAbiertas, setAreasAbiertas] = useState(false);
     const cabecera = useRef<HTMLElement>(null);
     const lang: Lang = currentLang();
     const t = TEXTOS[lang];
     const areas = lang === 'en' ? AREAS_EN : AREAS_ES;
-    // En la portada (/ y /en) la barra no lleva "Agendar Consulta": ya están el botón del hero
-    // y el formulario (decisión del 20-11). Tampoco en los artículos (/blog/...), que tienen sus
-    // bandas de contacto (decisión del 22-12). En el menú desplegable sí se mantiene.
-    const ruta = typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '';
-    const sinBotonConsulta = ['/', '/en'].includes(ruta) || ruta.startsWith('/blog/');
 
     useEffect(() => {
         const handleScroll = () => setIsScrolled(window.scrollY > UMBRAL_SCROLL);
@@ -105,10 +109,13 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
 
     // Cerrar con Escape o con un clic fuera del menú.
     useEffect(() => {
-        if (!isMenuOpen) return;
-        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsMenuOpen(false); };
+        if (!isMenuOpen && !areasAbiertas) return;
+        const cerrar = () => { setIsMenuOpen(false); setAreasAbiertas(false); };
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') cerrar(); };
         const onDown = (e: PointerEvent) => {
-            if (cabecera.current && !cabecera.current.contains(e.target as Node)) setIsMenuOpen(false);
+            const el = e.target as HTMLElement;
+            if (!cabecera.current?.contains(el)) cerrar();
+            else if (!el.closest('[data-areas]')) setAreasAbiertas(false);
         };
         window.addEventListener('keydown', onKey);
         document.addEventListener('pointerdown', onDown);
@@ -116,7 +123,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
             window.removeEventListener('keydown', onKey);
             document.removeEventListener('pointerdown', onDown);
         };
-    }, [isMenuOpen]);
+    }, [isMenuOpen, areasAbiertas]);
 
     // Mismos nombres de seguimiento que antes ("Civil", "Civil Mobile", "Blog"...).
     const navigateTo = (path: string, label: string) => {
@@ -124,6 +131,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
         window.dispatchEvent(new PopStateEvent('popstate'));
         trackNavClick(esMovil() ? `${label} Mobile` : label);
         setIsMenuOpen(false);
+        setAreasAbiertas(false);
     };
 
     const irAConsulta = (origen: string) => {
@@ -133,6 +141,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
         window.dispatchEvent(new PopStateEvent('popstate'));
         trackCTAClick(conIdioma(origen, lang));
         setIsMenuOpen(false);
+        setAreasAbiertas(false);
     };
 
     const cambiarIdioma = (to: Lang) => {
@@ -145,7 +154,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
     };
 
     // Vidrio: siempre en "solid"; en "overlay", al bajar o con el menú abierto.
-    const conVidrio = variant === 'solid' || isScrolled || isMenuOpen;
+    const conVidrio = variant === 'solid' || isScrolled || isMenuOpen || areasAbiertas;
 
     // Tarjetas: borde fino, entrada escalonada al abrir.
     const tarjeta = `rounded-xl p-5 sm:p-6 flex flex-col border transition-all duration-500 ease-[cubic-bezier(0.22,0.8,0.2,1)] motion-reduce:transition-none ${
@@ -190,7 +199,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                     className="flex items-center gap-2.5 sm:gap-3 hover:opacity-80 transition cursor-pointer min-w-0"
                 >
                     <img
-                        src="https://res.cloudinary.com/dt36zhzde/image/upload/f_auto,q_auto,h_96/lb_monogram_white2_omlw6a"
+                        src="/logo-blanco.webp"
                         alt="Logo LABRA & BALMACEDA"
                         className="h-9 w-auto sm:h-12 shrink-0"
                         width={87}
@@ -207,23 +216,61 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                     </div>
                 </a>
 
-                {/* A la derecha: idioma, botón de consulta (PC) y el menú desplegable */}
+                {/* A la derecha: accesos directos, idioma y el menú desplegable */}
                 <div className="flex items-center gap-1 sm:gap-4 shrink-0">
+                    {/* Accesos directos, desde 1024 px («Agendar consulta», desde 768). Más angosto, están en «Menú». */}
+                    <nav aria-label={t.menuPrincipal} className="hidden md:flex items-center gap-1 xl:gap-3 mr-1 xl:mr-3 text-sm">
+                        <div data-areas className="relative hidden lg:block">
+                            <button
+                                type="button"
+                                aria-expanded={areasAbiertas}
+                                aria-controls="lista-areas"
+                                onClick={() => { setAreasAbiertas((v) => !v); setIsMenuOpen(false); }}
+                                className={ENLACE_BARRA}
+                            >
+                                {t.areas}
+                            </button>
+                            {/* Se despliega y se recoge como el menú de tarjetas, sin la entrada escalonada. */}
+                            <div
+                                id="lista-areas"
+                                inert={!areasAbiertas}
+                                className={`absolute left-0 top-full mt-3 w-72 grid rounded-md transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,0.8,0.2,1)] motion-reduce:transition-none ${
+                                    areasAbiertas ? 'grid-rows-[1fr] opacity-100 shadow-2xl' : 'grid-rows-[0fr] opacity-0'
+                                }`}
+                            >
+                                <div className="overflow-hidden bg-brand-black border border-white/10 rounded-md">
+                                    <ul className="py-3">
+                                        {areas.map((a) => (
+                                            <li key={a.path}>
+                                                <a
+                                                    href={a.path}
+                                                    onClick={(e) => { e.preventDefault(); navigateTo(a.path, a.track); }}
+                                                    className="block px-5 py-2.5 text-[15px] text-white/90 hover:bg-white/10 hover:text-white transition-colors"
+                                                >
+                                                    {a.label}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/blog" onClick={(e) => { e.preventDefault(); navigateTo('/blog', conIdioma('Blog', lang)); window.scrollTo(0, 0); }} className={`${ENLACE_BARRA} hidden lg:inline-block`}>{t.publicaciones}</a>
+                        {/* Bajo 1280 px no cabe junto a «Agendar consulta»: queda en «Menú». */}
+                        {lang === 'es' && (
+                            <a href="/nosotros" onClick={(e) => { e.preventDefault(); navigateTo('/nosotros', 'Nosotros'); window.scrollTo(0, 0); }} className={`${ENLACE_BARRA} hidden xl:inline-block`}>Nosotros</a>
+                        )}
+                        {/* En todas las páginas; reemplaza el botón del hero y el recuadro dorado (30-12-2026). */}
+                        <a href={`${homeOf(lang)}#consulta`} onClick={(e) => { e.preventDefault(); irAConsulta('Header CTA'); }} className={ENLACE_BARRA}>{t.agendar}</a>
+                    </nav>
                     <nav aria-label={t.idioma} className="flex items-center text-sm font-normal">
                         {enlaceIdioma('es')}
                         <span aria-hidden="true" className="mx-2 h-3 w-px bg-white/40" />
                         {enlaceIdioma('en')}
                     </nav>
-                    {!sinBotonConsulta && <button
-                        type="button"
-                        onClick={() => irAConsulta('Header CTA')}
-                        className="hidden md:inline-flex text-white bg-brand-gold hover:bg-white hover:text-brand-black px-5 py-2.5 rounded-lg transition duration-300 text-xs font-normal cursor-pointer"
-                    >
-                        {t.cta}
-                    </button>}
                     <button
                         type="button"
-                        onClick={() => setIsMenuOpen((v) => !v)}
+                        onClick={() => { setIsMenuOpen((v) => !v); setAreasAbiertas(false); }}
                         aria-expanded={isMenuOpen}
                         aria-controls="menu-tarjetas"
                         aria-label={isMenuOpen ? t.cerrarMenu : t.abrir}

@@ -8,13 +8,16 @@ import { navigateTo } from './blogUtils';
  * Refuerza la autoridad temática de la "money page".
  * Si todavía no hay artículos publicados de esa área, no renderiza nada; si hay uno solo, ocupa las dos columnas.
  */
-const RelatedPosts: React.FC<{ service: ServiceKey; extraSlugs?: string[] }> = ({ service, extraSlugs = [] }) => {
+const RelatedPosts: React.FC<{ service: ServiceKey; primero?: string[]; extraSlugs?: string[] }> = ({ service, primero = [], extraSlugs = [] }) => {
+    // primero: artículos del área que van adelante, en ese orden; los demás siguen por fecha, hasta completar seis.
+    const lugar = (slug: string) => (primero.includes(slug) ? primero.indexOf(slug) : primero.length);
+    const delArea = getPostsByService(service, Infinity).sort((a, b) => lugar(a.slug) - lugar(b.slug)).slice(0, 6);
     // extraSlugs: artículos de otra área que también sirven aquí (ej. promesa de compraventa
     // en Inmobiliario). Los que no existan o sean borrador o noindex se omiten solos.
     const extra = extraSlugs
         .map((slug) => getPost(slug))
         .filter((p): p is NonNullable<typeof p> => !!p && !p.noindex);
-    const posts = [...getPostsByService(service), ...extra.filter((p) => p.service !== service)];
+    const posts = [...delArea, ...extra.filter((p) => p.service !== service)];
     if (posts.length === 0) return null;
 
     return (

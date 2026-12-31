@@ -133,7 +133,7 @@ const InmobiliarioPage: React.FC = () => {
                 <RelatedPosts service="inmobiliario" extraSlugs={ARTICULOS_EXTRA} />
 
                 <h2 className="titulo-seccion">Preguntas frecuentes</h2>
-                <div className="max-w-[50rem]"><FaqAccordion items={faqs} /></div>
+                <FaqAccordion items={faqs} normas={{ 'Ley General de Urbanismo y Construcciones': LGUC }} />
             </ServiceShell>
         </>
     );
