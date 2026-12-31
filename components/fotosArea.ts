@@ -16,6 +16,9 @@ export interface Foto extends Imagen {
     posicion: string;
     /** Altura de la foto, en %, que asoma en la franja cerrada de la portada. */
     franja?: number;
+    /** Encuadre en las tarjetas de la portada, si difiere del de su página: `posicion` en teléfono y `posicionPc` desde 1024 px.
+     *  `srcPc`: versión apaisada para el computador; la foto normal, a todo el ancho, se ve demasiado cerca. */
+    tarjeta?: { posicion: string; posicionPc: string; srcPc?: string };
     /** Ampliación y punto desde el que se amplía: muestra una parte distinta de una foto repetida. */
     escala?: number;
     origen?: string;
@@ -95,11 +98,11 @@ export const srcSet = (foto: Imagen) =>
 export const FOTOS: Record<string, Foto> = {
     Corporativo: { ...IMAGENES.edificioPiedra, posicion: '70% 60%', franja: 55 },
     Civil: { ...IMAGENES.bahia, posicion: '0% 45%', franja: 45 },
-    Insolvencia: { ...IMAGENES.puerto, posicion: '25% 60%', franja: 60 },
-    Inmobiliario: { ...IMAGENES.gruas, posicion: '40% 35%', franja: 50 },
+    Insolvencia: { ...IMAGENES.puerto, posicion: '25% 60%', franja: 60, tarjeta: { posicion: '50% 100%', posicionPc: '100% 50%', srcPc: '/puerto-contenedores-ancha.webp' } },
+    Inmobiliario: { ...IMAGENES.gruas, posicion: '40% 35%', franja: 54, tarjeta: { posicion: '0% 92%', posicionPc: '100% 85%', srcPc: '/gruas-construccion-ancha.webp' } },
     Administrativo: { ...IMAGENES.caleta, posicion: '35% 70%', franja: 60 },
     Laboral: { ...IMAGENES.iglesia, posicion: '60% 55%', franja: 50 },
-    Arriendo: { ...IMAGENES.departamentos, posicion: '60% 40%' },
+    Arriendo: { ...IMAGENES.departamentos, posicion: '60% 40%', tarjeta: { posicion: '60% 15%', posicionPc: '100% 30%', srcPc: '/departamentos-blancos-ancha.webp' } },
     Otro: { ...IMAGENES.osornoRio, posicion: '50% 12%', escala: 1.4, origen: '50% 25%' },
 };
 /** /nosotros. */

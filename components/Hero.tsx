@@ -28,12 +28,13 @@ const REJILLA = 'md:grid md:grid-cols-[44px_minmax(0,1fr)_44px] md:gap-x-3';
 const COLUMNA = 'md:col-start-2 max-w-[60rem]';
 const FOCO = 'focus-visible:outline-2 focus-visible:outline-white';
 
+// El eslogan va apenas más grande que los títulos del blog (28, 38 y 46 px, en LaminaArticulo).
 const LaminaInicial: React.FC<{ lang: Lang }> = ({ lang }) => (
     <>
-        <p className="font-baskerville font-normal text-[34px] max-md:[@media(max-height:620px)]:text-[28px] md:text-5xl lg:text-6xl 2xl:text-7xl leading-[1.12] md:leading-[1.12] lg:leading-[1.12] 2xl:leading-[1.12] tracking-[-0.02em] text-balance">
+        <p className="font-baskerville font-normal text-[30px] md:text-[42px] lg:text-[49px] leading-[1.15] tracking-[-0.02em] text-balance">
             {TEXTOS[lang].frase}
         </p>
-        <h1 className="mt-5 md:mt-7 font-baskerville font-normal text-xl md:text-[26px] lg:text-3xl 2xl:text-[32px] leading-[1.35] md:leading-[1.35] lg:leading-[1.35] 2xl:leading-[1.35]">
+        <h1 className="mt-4 md:mt-5 font-baskerville font-normal text-[18px] md:text-[24px] lg:text-[28px] leading-[1.35]">
             {TEXTOS[lang].h1}
         </h1>
     </>
