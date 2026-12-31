@@ -14,11 +14,11 @@ const INTERVALO_MS = 10000;
 const TEXTOS = {
     es: {
         h1: <>Abogados en <span className="whitespace-nowrap">Puerto Varas</span> y <span className="whitespace-nowrap">Puerto Montt</span>.</>,
-        frase: 'Dedicados a la defensa de sus intereses.',
+        frase: 'Dedicados a la defensa de sus intereses',
     },
     en: {
         h1: <>Lawyers in <span className="whitespace-nowrap">Puerto Varas</span> and <span className="whitespace-nowrap">Puerto Montt</span>.</>,
-        frase: 'Dedicated to defending your interests.',
+        frase: 'Dedicated to defending your interests',
     },
 };
 
@@ -125,7 +125,7 @@ const Giro: React.FC = () => {
         >
             <Flecha lado="izq" onClick={() => mover(-1)} className="hidden md:flex h-16 self-center" />
 
-            {/* Todas las láminas ocupan la misma celda, alineadas abajo: no salta el alto. */}
+            {/* Todas las láminas ocupan la misma celda, alineadas abajo: no salta el alto. El eslogan, más corto, va al medio desde 768 px, a la altura de las flechas. */}
             <div
                 ref={celda}
                 tabIndex={-1}
@@ -147,7 +147,7 @@ const Giro: React.FC = () => {
                             // (salvo si el título ocupa dos líneas, porque entonces el bloque usa todo el ancho).
                             onPointerEnter={(e) => { if (e.pointerType === 'mouse') setMouseEncima(true); }}
                             onPointerLeave={() => setMouseEncima(false)}
-                            className={`[grid-area:1/1] self-end w-fit transition-[opacity,transform] motion-reduce:transition-none ${visible ? 'opacity-100 duration-300 delay-200' : 'opacity-0 duration-200 pointer-events-none'}`}
+                            className={`[grid-area:1/1] ${post ? 'self-end' : 'self-end md:self-center'} w-fit transition-[opacity,transform] motion-reduce:transition-none ${visible ? 'opacity-100 duration-300 delay-200' : 'opacity-0 duration-200 pointer-events-none'}`}
                             style={visible && drag.dragging ? estiloArrastre : undefined}
                         >
                             {post ? <LaminaArticulo post={post} /> : <LaminaInicial lang="es" />}
@@ -178,11 +178,11 @@ const Giro: React.FC = () => {
 };
 
 // En teléfono el contenido parte a 100 px del borde y, si la pantalla es muy baja, hasta 20 px más
-// arriba, para que el aviso de cookies no tape las flechas.
+// arriba, para que el aviso de cookies no tape las flechas. Desde 768 px va bajo el centro, fuera de la nieve del volcán.
 const Hero: React.FC<{ lang?: Lang }> = ({ lang = 'es' }) => (
     <section
         id="hero"
-        className="hero-fondo relative min-h-[100svh] flex items-start md:items-center overflow-x-clip pt-[clamp(80px,100svh-490px,100px)] pb-16 md:pt-[120px] md:pb-[128px] text-white"
+        className="hero-fondo relative min-h-[100svh] flex items-start md:items-center overflow-x-clip pt-[clamp(80px,100svh-490px,100px)] pb-16 md:pt-[200px] md:pb-[80px] text-white"
     >
         <div className="container mx-auto px-4 sm:px-6">
             {lang === 'es' ? <Giro /> : (
