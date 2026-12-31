@@ -13,12 +13,12 @@ const INTERVALO_MS = 10000;
 
 const TEXTOS = {
     es: {
-        h1: <>Abogados en <span className="font-light whitespace-nowrap">Puerto Varas</span> y <span className="font-light whitespace-nowrap">Puerto Montt</span>.</>,
-        frase: 'Asesoría legal para empresas y personas en el sur de Chile.',
+        h1: <>Abogados en <span className="whitespace-nowrap">Puerto Varas</span> y <span className="whitespace-nowrap">Puerto Montt</span>.</>,
+        frase: 'Dedicados a la defensa de sus intereses.',
     },
     en: {
-        h1: <>Lawyers in <span className="font-light whitespace-nowrap">Puerto Varas</span> and <span className="font-light whitespace-nowrap">Puerto Montt</span>.</>,
-        frase: 'Legal counsel for companies and individuals in southern Chile.',
+        h1: <>Lawyers in <span className="whitespace-nowrap">Puerto Varas</span> and <span className="whitespace-nowrap">Puerto Montt</span>.</>,
+        frase: 'Dedicated to defending your interests.',
     },
 };
 
@@ -33,7 +33,7 @@ const LaminaInicial: React.FC<{ lang: Lang }> = ({ lang }) => (
         <p className="font-baskerville font-normal text-[34px] max-md:[@media(max-height:620px)]:text-[28px] md:text-5xl lg:text-6xl 2xl:text-7xl leading-[1.12] md:leading-[1.12] lg:leading-[1.12] 2xl:leading-[1.12] tracking-[-0.02em] text-balance">
             {TEXTOS[lang].frase}
         </p>
-        <h1 className="mt-5 md:mt-7 font-fina font-light text-xl md:text-[26px] lg:text-3xl 2xl:text-[32px] leading-[1.35] md:leading-[1.35] lg:leading-[1.35] 2xl:leading-[1.35]">
+        <h1 className="mt-5 md:mt-7 font-baskerville font-normal text-xl md:text-[26px] lg:text-3xl 2xl:text-[32px] leading-[1.35] md:leading-[1.35] lg:leading-[1.35] 2xl:leading-[1.35]">
             {TEXTOS[lang].h1}
         </h1>
     </>

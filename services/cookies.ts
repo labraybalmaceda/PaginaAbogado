@@ -25,16 +25,12 @@ export const leerEleccion = (): Eleccion => {
     }
 };
 
+/** Se miden visitas y anuncios. Personalizar anuncios (volver a mostrarlos a quien visitó el sitio) queda siempre negado: la política lo dice así. */
 const permisos = (valor: 'granted' | 'denied') =>
-    ({ ad_storage: valor, ad_user_data: valor, ad_personalization: valor, analytics_storage: valor });
+    ({ ad_storage: valor, ad_user_data: valor, ad_personalization: 'denied', analytics_storage: valor });
 
 const cargarGoogle = () => {
-    if (googleCargado) {
-        // Ya estaba en la página, detenido desde otra pestaña: se reanuda.
-        w[`ga-disable-${ANALYTICS}`] = false;
-        w.gtag('consent', 'update', permisos('granted'));
-        return;
-    }
+    if (googleCargado) return;
     googleCargado = true;
     w.dataLayer = w.dataLayer || [];
     w.gtag = function () { w.dataLayer.push(arguments); };
@@ -63,11 +59,16 @@ const borrarDatosDeGoogle = () => {
 };
 
 const detenerGoogle = () => {
-    if (googleCargado) {
-        w[`ga-disable-${ANALYTICS}`] = true;
-        w.gtag('consent', 'update', permisos('denied'));
+    if (!googleCargado) {
+        borrarDatosDeGoogle();
+        return;
     }
+    w[`ga-disable-${ANALYTICS}`] = true;
+    w.gtag('consent', 'update', permisos('denied'));
     borrarDatosDeGoogle();
+    // Un programa ya cargado no se puede retirar de la página: se recarga, y vuelve sin nada de Google.
+    // shortcut: si en otra pestaña había una consulta a medio escribir, se pierde; guardarla en sessionStorage si llega a ocurrir.
+    window.location.reload();
 };
 
 /** Guarda la elección y la aplica en el momento. */
@@ -81,8 +82,6 @@ export const elegirCookies = (aceptaTodas: boolean) => {
         return;
     }
     detenerGoogle();
-    // Un programa ya cargado no se puede retirar de la página: se recarga, y vuelve sin nada de Google.
-    if (googleCargado) window.location.reload();
 };
 
 /** Al abrir el sitio (index.tsx, antes de dibujar la página). */

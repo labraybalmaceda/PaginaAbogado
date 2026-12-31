@@ -1,7 +1,6 @@
 export const BASE_URL = 'https://labraybalmaceda.cl';
 
-export const LOGO_URL =
-    'https://res.cloudinary.com/dt36zhzde/image/upload/w_1200,h_630,c_pad,b_white/v1781805477/LOGO_e4oacu.png';
+export const LOGO_URL = `${BASE_URL}/compartir-logo.png`;
 
 /** Navegación interna, mismo patrón que el resto del sitio (SPA sin router). */
 export const navigateTo = (path: string) => {

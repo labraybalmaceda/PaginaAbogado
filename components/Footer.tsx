@@ -105,7 +105,7 @@ const Footer: React.FC = () => {
                     <div className="pie-item pie-logo flex flex-col">
                         <div className="flex items-center gap-4 mb-6">
                             <img
-                                src="https://res.cloudinary.com/dt36zhzde/image/upload/f_auto,q_auto,h_96/lb_monogram_white2_omlw6a"
+                                src="/logo-blanco.webp"
                                 alt="Logo LABRA & BALMACEDA Monogram"
                                 className="h-12 w-auto"
                                 width={87}

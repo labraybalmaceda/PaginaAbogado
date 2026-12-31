@@ -194,6 +194,8 @@ const AREAS: Record<Lang, Area[]> = {
 
 const TITULOS: Record<Lang, string> = { es: 'Áreas de Práctica', en: 'Practice Areas' };
 
+const VER_MAS: Record<Lang, string> = { es: 'Ver más', en: 'See more' };
+
 const ESCRITORIO = '(min-width: 64rem)';
 // Tiempo que el mouse debe quedarse en una franja para abrirla: así no se abren todas al pasar de largo.
 const ESPERA_MOUSE_MS = 140;
@@ -233,92 +235,93 @@ const PracticeAreas: React.FC<{ lang?: Lang }> = ({ lang = 'es' }) => {
     };
 
     return (
-        <section id="practicas" className="py-20 sm:py-28 bg-white">
-            <div className="container mx-auto px-4 sm:px-6">
-                <h2 className="mb-8 sm:mb-12 text-3xl sm:text-4xl md:text-[2.75rem] font-normal text-brand-black tracking-tight font-baskerville not-italic">
-                    {TITULOS[lang]}
-                </h2>
+        <section id="practicas" className="pt-20 sm:pt-28 pb-3 bg-white">
+            <h2 className="container mx-auto px-4 sm:px-6 mb-8 sm:mb-12 text-3xl sm:text-4xl md:text-[2.75rem] font-normal text-brand-black tracking-tight font-baskerville not-italic">
+                {TITULOS[lang]}
+            </h2>
 
-                {/* Alto en PC: 26rem de la franja abierta más 4.25rem por cada cerrada y 0.5rem entre franjas. */}
-                <div
-                    className="flex flex-col gap-2 lg:h-(--alto)"
-                    style={{ '--alto': `calc(26rem + ${areas.length - 1} * 4.75rem)` } as React.CSSProperties}
-                    onPointerLeave={() => window.clearTimeout(espera.current)}
-                >
-                    {areas.map((area, i) => {
-                        const visible = abiertas.includes(i);
-                        return (
-                            <div
-                                key={area.path}
-                                onPointerEnter={(e) => alEntrar(e, i)}
-                                className={`group relative isolate overflow-hidden rounded-md lg:shrink-0 lg:basis-17 lg:transition-[flex-grow] ${MOVIMIENTO} ${visible ? 'lg:grow' : 'lg:grow-0'}`}
-                            >
-                                {/* Foto: mide siempre lo mismo y la franja deja ver más o menos de ella. */}
-                                <div className={`absolute inset-x-0 top-0 -z-10 overflow-hidden bg-brand-black transition-[height] ${MOVIMIENTO} ${visible ? 'h-52' : 'h-22'} lg:h-full`}>
-                                    <img
-                                        src={area.foto.src}
-                                        srcSet={srcSet(area.foto)}
-                                        alt={area.foto.alt[lang]}
-                                        width={area.foto.width}
-                                        height={area.foto.height}
-                                        loading="lazy"
-                                        decoding="async"
-                                        className={`absolute left-0 top-1/2 w-full h-52 lg:h-[26rem] object-cover transition-[filter,translate] ${MOVIMIENTO} ${visible ? '' : 'saturate-[0.35] group-hover:saturate-100'}`}
-                                        style={{ objectPosition: area.foto.posicion, translate: `0 -${visible ? 50 : area.foto.franja ?? 50}%` }}
-                                    />
-                                    {/* Dos sombras, porque un degradado no se anima: la de la franja cerrada y la de la abierta. */}
-                                    <div className={`absolute inset-0 bg-linear-to-r from-brand-black/85 via-brand-black/60 to-brand-black/50 transition-opacity ${MOVIMIENTO} ${visible ? 'opacity-0' : 'group-hover:opacity-80'}`} />
-                                    <div className={`absolute inset-0 bg-linear-to-t from-brand-black/90 via-brand-black/45 to-transparent lg:bg-[linear-gradient(90deg,rgb(17_17_17/0.95),rgb(17_17_17/0.88)_40%,rgb(17_17_17/0.25)_75%,transparent)] transition-opacity ${MOVIMIENTO} ${visible ? '' : 'opacity-0'}`} />
-                                </div>
+            {/* Las franjas van de borde a borde; su texto sigue los márgenes del resto de la página (container).
+                Alto en PC: 27rem de la franja abierta más 5.25rem por cada cerrada y 0.75rem entre franjas. */}
+            <div
+                className="flex flex-col gap-3 lg:h-(--alto)"
+                style={{ '--alto': `calc(27rem + ${areas.length - 1} * 6rem)` } as React.CSSProperties}
+                onPointerLeave={() => window.clearTimeout(espera.current)}
+            >
+                {areas.map((area, i) => {
+                    const visible = abiertas.includes(i);
+                    return (
+                        <div
+                            key={area.path}
+                            onPointerEnter={(e) => alEntrar(e, i)}
+                            className={`group relative isolate overflow-hidden lg:shrink-0 lg:basis-21 lg:transition-[flex-grow] ${MOVIMIENTO} ${visible ? 'lg:grow' : 'lg:grow-0'}`}
+                        >
+                            {/* Foto: mide siempre lo mismo y la franja deja ver más o menos de ella. */}
+                            <div className={`absolute inset-x-0 top-0 -z-10 overflow-hidden bg-brand-black transition-[height] ${MOVIMIENTO} ${visible ? 'h-52' : 'h-25'} lg:h-full`}>
+                                <img
+                                    src={area.foto.src}
+                                    srcSet={srcSet(area.foto)}
+                                    alt={area.foto.alt[lang]}
+                                    width={area.foto.width}
+                                    height={area.foto.height}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className={`absolute left-0 top-1/2 w-full h-52 lg:h-[27rem] object-cover transition-[filter,translate] ${MOVIMIENTO} ${visible ? '' : 'saturate-[0.35] group-hover:saturate-100'}`}
+                                    style={{ objectPosition: area.foto.posicion, translate: `0 -${visible ? 50 : area.foto.franja ?? 50}%` }}
+                                />
+                                {/* Dos sombras, porque un degradado no se anima: la de la franja cerrada y la de la abierta. */}
+                                <div className={`absolute inset-0 bg-linear-to-r from-brand-black/85 via-brand-black/60 to-brand-black/50 transition-opacity ${MOVIMIENTO} ${visible ? 'opacity-0' : 'group-hover:opacity-80'}`} />
+                                <div className={`absolute inset-0 bg-linear-to-t from-brand-black/90 via-brand-black/45 to-transparent lg:bg-[linear-gradient(90deg,rgb(17_17_17/0.95),rgb(17_17_17/0.88)_40%,rgb(17_17_17/0.25)_75%,transparent)] transition-opacity ${MOVIMIENTO} ${visible ? 'opacity-90' : 'opacity-0'}`} />
+                            </div>
 
-                                <h3>
-                                    <button
-                                        type="button"
-                                        id={`area-${i}`}
-                                        aria-expanded={visible}
-                                        aria-controls={`area-${i}-detalle`}
-                                        onClick={() => alPulsar(i)}
-                                        className={`flex flex-col justify-end w-full rounded-md text-left text-white font-baskerville font-bold text-lg sm:text-xl lg:text-2xl leading-snug cursor-pointer transition-[height] ${MOVIMIENTO} ${visible ? 'h-52' : 'h-22'} lg:h-17 focus-visible:outline-2 focus-visible:outline-white focus-visible:-outline-offset-4`}
-                                    >
-                                        <span className="flex items-center justify-between gap-4 h-22 lg:h-17 px-5 lg:px-8">
-                                            {area.title}
-                                            <svg className={`shrink-0 w-4 h-4 text-[#E8B321] ${visible ? 'lg:invisible' : ''}`} viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                                                <path d="M1 8h14" />
-                                                <path d="M8 1v14" className={`origin-center transition-transform ${MOVIMIENTO} ${visible ? 'scale-y-0' : ''}`} />
+                            <h3>
+                                <button
+                                    type="button"
+                                    id={`area-${i}`}
+                                    aria-expanded={visible}
+                                    aria-controls={`area-${i}-detalle`}
+                                    onClick={() => alPulsar(i)}
+                                    className={`flex flex-col justify-end w-full text-left text-white font-baskerville font-bold text-lg sm:text-xl lg:text-2xl leading-snug cursor-pointer transition-[height] ${MOVIMIENTO} ${visible ? 'h-52' : 'h-25'} lg:h-21 focus-visible:outline-2 focus-visible:outline-white focus-visible:-outline-offset-4`}
+                                >
+                                    <span className="container mx-auto flex items-center justify-between gap-4 h-25 lg:h-21 px-4 sm:px-6">
+                                        {area.title}
+                                        <span className={`shrink-0 flex items-center gap-3 font-sans font-normal text-[15px] transition-opacity ${MOVIMIENTO} ${visible ? 'lg:opacity-0' : ''}`} aria-hidden="true">
+                                            <span className={`hidden sm:inline ${visible ? 'invisible' : ''}`}>{VER_MAS[lang]}</span>
+                                            <svg className={`w-5 h-5 text-[#E8B321] transition-transform ${MOVIMIENTO} ${visible ? '-scale-y-100' : ''}`} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+                                                <path d="M3 7l7 7 7-7" />
                                             </svg>
                                         </span>
-                                    </button>
-                                </h3>
+                                    </span>
+                                </button>
+                            </h3>
 
-                                <div
-                                    id={`area-${i}-detalle`}
-                                    role="region"
-                                    aria-labelledby={`area-${i}`}
-                                    inert={!visible}
-                                    className={`grid transition-[grid-template-rows] ${MOVIMIENTO} ${visible ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'} lg:absolute lg:inset-x-0 lg:top-17 lg:h-[21.75rem] lg:grid-rows-[1fr] lg:text-white lg:transition-opacity ${visible ? 'lg:opacity-100 lg:delay-150' : 'lg:opacity-0 lg:duration-200'}`}
-                                >
-                                    <div className="overflow-hidden">
-                                        <div className="flex flex-col h-full px-5 pt-6 pb-8 lg:pt-1 lg:px-8 lg:max-w-[48rem]">
-                                            <p className="text-base lg:text-lg leading-relaxed text-gray-700 lg:text-white lg:max-w-[38rem]">{area.promise}</p>
-                                            <ul className="mt-5 mb-7 lg:mb-0 lg:grid lg:grid-cols-2 lg:gap-x-10 border-b border-gray-200 lg:border-0">
-                                                {area.services.map((service) => (
-                                                    <li key={service} className="border-t border-gray-200 lg:border-white/25 py-3 text-[15px] leading-snug text-gray-700 lg:text-white/90">{service}</li>
-                                                ))}
-                                            </ul>
-                                            <a
-                                                href={area.path}
-                                                className="lg:mt-auto self-start inline-block py-3.5 px-6 rounded-md font-bold text-sm bg-brand-black text-white lg:ring-1 lg:ring-white/35 hover:bg-brand-gold hover:text-brand-black transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-brand-black lg:focus-visible:outline-white focus-visible:outline-offset-4"
-                                                onClick={(e) => { e.preventDefault(); trackServiceClick(area.trackingId); navigateTo(area.path); }}
-                                            >
-                                                {area.ctaText}
-                                            </a>
-                                        </div>
+                            <div
+                                id={`area-${i}-detalle`}
+                                role="region"
+                                aria-labelledby={`area-${i}`}
+                                inert={!visible}
+                                className={`grid transition-[grid-template-rows] ${MOVIMIENTO} ${visible ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'} lg:absolute lg:inset-x-0 lg:top-21 lg:h-[21.75rem] lg:grid-rows-[1fr] lg:text-white lg:transition-opacity ${visible ? 'lg:opacity-100 lg:delay-150' : 'lg:opacity-0 lg:duration-200'}`}
+                            >
+                                <div className="overflow-hidden container mx-auto px-4 sm:px-6">
+                                    <div className="flex flex-col h-full pt-6 pb-8 lg:pt-1 lg:max-w-[44rem]">
+                                        <p className="text-base lg:text-lg leading-relaxed text-gray-700 lg:text-white lg:max-w-[38rem]">{area.promise}</p>
+                                        <ul className="mt-5 mb-7 lg:mb-0 lg:grid lg:grid-cols-2 lg:gap-x-10 border-b border-gray-200 lg:border-0">
+                                            {area.services.map((service) => (
+                                                <li key={service} className="border-t border-gray-200 lg:border-white/25 py-3 text-[15px] leading-snug text-gray-700 lg:text-white/90">{service}</li>
+                                            ))}
+                                        </ul>
+                                        <a
+                                            href={area.path}
+                                            className="lg:mt-auto self-start inline-block py-3.5 px-6 rounded-md font-bold text-sm bg-brand-black text-white lg:ring-1 lg:ring-white/35 hover:bg-brand-gold hover:text-brand-black transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-brand-black lg:focus-visible:outline-white focus-visible:outline-offset-4"
+                                            onClick={(e) => { e.preventDefault(); trackServiceClick(area.trackingId); navigateTo(area.path); }}
+                                        >
+                                            {area.ctaText}
+                                        </a>
                                     </div>
                                 </div>
                             </div>
-                        );
-                    })}
-                </div>
+                        </div>
+                    );
+                })}
             </div>
         </section>
     );

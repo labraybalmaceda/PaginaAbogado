@@ -128,7 +128,7 @@ const BlogIndex: React.FC = () => {
                     </p>
                 </CabeceraFoto>
 
-                <div className="container mx-auto px-4 sm:px-6 max-w-6xl py-12 sm:py-16">
+                <div className="abre abre-2 container mx-auto px-4 sm:px-6 max-w-6xl py-12 sm:py-16">
                     {posts.length === 0 ? (
                         <p className="text-gray-600 text-[15px] leading-relaxed">
                             Estamos preparando los primeros artículos. Vuelva pronto.

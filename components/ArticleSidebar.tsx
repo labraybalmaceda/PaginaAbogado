@@ -153,7 +153,7 @@ const ArticleSidebar: React.FC<{ items: SidebarItem[]; articleId: string; varian
     return (
         <>
             {/* Escritorio: tarjeta fija a la derecha */}
-            <aside className="hidden lg:block sticky top-28">
+            <aside className="abre abre-3 hidden lg:block sticky top-28">
                 <div className="overflow-y-auto max-h-[calc(100vh-8rem)]">
                     <div className="h-px bg-gray-200" role="presentation">
                         <div

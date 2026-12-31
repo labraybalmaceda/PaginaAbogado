@@ -199,7 +199,7 @@ const Header: React.FC<HeaderProps> = ({ variant = 'overlay' }) => {
                     className="flex items-center gap-2.5 sm:gap-3 hover:opacity-80 transition cursor-pointer min-w-0"
                 >
                     <img
-                        src="https://res.cloudinary.com/dt36zhzde/image/upload/f_auto,q_auto,h_96/lb_monogram_white2_omlw6a"
+                        src="/logo-blanco.webp"
                         alt="Logo LABRA & BALMACEDA"
                         className="h-9 w-auto sm:h-12 shrink-0"
                         width={87}
